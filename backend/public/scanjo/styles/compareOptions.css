@@ -1,7 +1,7 @@
 @import url("./discoverCenters.css");
 
 .page-header {
-  padding: 66px 0 34px;
+  padding: 48px 0 26px;
   text-align: center;
 }
 
@@ -27,10 +27,10 @@
 }
 
 .page-header h1 {
-  margin: 14px 0 10px;
+  margin: 10px 0 8px;
   color: var(--ink);
-  font: 600 clamp(36px, 5vw, 58px)/1.1 "Space Grotesk", sans-serif;
-  letter-spacing: -2px;
+  font: 600 clamp(34px, 4.5vw, 52px)/1.12 "Space Grotesk", sans-serif;
+  letter-spacing: -1.5px;
 }
 
 .page-header p {
@@ -47,11 +47,26 @@
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  padding: 22px;
+  padding: 20px 24px;
   border: 1px solid var(--border);
-  border-radius: 18px;
-  background: rgba(249, 250, 255, .92);
-  box-shadow: 0 10px 26px rgba(23, 27, 47, .06);
+  border-radius: 20px;
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+
+.compare-summary h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  margin-top: 4px;
+  color: var(--ink);
+  font: 600 28px/1.2 "Space Grotesk", sans-serif;
+  direction: ltr;
+}
+
+.compare-summary h2 small {
+  color: var(--muted);
+  font: 500 14px/1 "DM Sans", sans-serif;
 }
 
 .procedure-label {
@@ -83,7 +98,7 @@
 }
 
 .comparison-section {
-  padding: 18px 0 80px;
+  padding: 14px 0 76px;
 }
 
 .comparison-scroll {
@@ -104,7 +119,7 @@
 .comparison-table td {
   padding: 17px 18px;
   border-bottom: 1px solid var(--border);
-  text-align: left;
+  text-align: start;
   vertical-align: middle;
 }
 
@@ -124,11 +139,11 @@
 }
 
 .center-head h3 {
-  max-width: 190px;
+  max-width: 240px;
   margin-bottom: 10px;
-  padding-right: 28px;
   color: var(--ink);
   font: 600 16px/1.25 "Space Grotesk", sans-serif;
+  overflow-wrap: anywhere;
 }
 
 .remove-btn {
@@ -247,6 +262,151 @@
   text-align: center;
 }
 
+.compare-picker {
+  display: grid;
+  gap: 20px;
+  margin: 0 0 22px;
+  padding: 24px;
+  border: 1px solid var(--border);
+  background: var(--white);
+  box-shadow: var(--shadow);
+  text-align: start;
+}
+
+.picker-heading,
+.picker-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.picker-heading h2 {
+  margin-bottom: 3px;
+  color: var(--ink);
+  font: 600 20px/1.3 "Space Grotesk", sans-serif;
+}
+
+.picker-heading p,
+.picker-actions p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.selection-count {
+  display: inline-flex;
+  min-width: 86px;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  direction: ltr;
+}
+
+.selection-count span {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.center-options {
+  display: grid;
+  max-height: 264px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  overflow-y: auto;
+  padding: 2px;
+}
+
+.center-option {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 11px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: #fff;
+  cursor: pointer;
+  transition: border-color .2s ease, background-color .2s ease, box-shadow .2s ease;
+}
+
+.center-option:hover:not(.is-disabled) {
+  border-color: rgba(36, 95, 212, .55);
+  box-shadow: 0 5px 16px rgba(36, 95, 212, .08);
+}
+
+.center-option:focus-within {
+  outline: 3px solid rgba(36, 95, 212, .3);
+  outline-offset: 2px;
+}
+
+.center-option.is-selected {
+  border-color: var(--accent);
+  background: #f1f5ff;
+  box-shadow: inset 0 0 0 1px rgba(36, 95, 212, .08);
+}
+
+.center-option.is-disabled {
+  cursor: not-allowed;
+  opacity: .58;
+}
+
+.center-option input {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.center-option input:disabled {
+  cursor: not-allowed;
+}
+
+.center-option-copy {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+}
+
+.center-option-copy strong {
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.center-option-copy small {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.picker-empty {
+  padding: 24px 12px;
+  border: 1px dashed #b8c2dc;
+  border-radius: 12px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.picker-actions {
+  padding-top: 3px;
+  border-top: 1px solid var(--border);
+}
+
+.picker-actions p {
+  margin-top: 12px;
+}
+
 .add-btn {
   display: inline-flex;
   align-items: center;
@@ -266,15 +426,92 @@
   color: white;
 }
 
-.add-center p {
+.compare-button {
+  justify-content: center;
+  min-width: 190px;
+  min-height: 44px;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+}
+
+.compare-button:hover {
+  background: #174cae;
+}
+
+.compare-button:disabled {
+  border-color: #c4ccdc;
+  background: #e7eaf1;
+  color: #858da0;
+  cursor: not-allowed;
+}
+
+.compare-button:focus-visible {
+  outline: 3px solid rgba(36, 95, 212, .35);
+  outline-offset: 3px;
+}
+
+.compare-footer p {
   margin-top: 9px;
   color: var(--muted);
   font-size: 11px;
+}
+
+.compare-footer {
+  margin-top: 24px;
+  border-color: var(--border);
+  background: rgba(249, 250, 255, .72);
 }
 
 @media (max-width: 768px) {
   .procedure-card {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  .picker-heading,
+  .picker-actions {
+    align-items: flex-start;
+  }
+
+  .center-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .picker-actions {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .compare-button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 520px) {
+  .page-header {
+    padding: 36px 0 20px;
+  }
+
+  .page-header h1 {
+    letter-spacing: -1px;
+  }
+
+  .procedure-card {
+    padding: 18px;
+  }
+
+  .compare-picker {
+    padding: 17px;
+  }
+
+  .picker-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .center-options {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

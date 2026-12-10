@@ -1,10 +1,46 @@
 import { useState } from 'react'
-import { Navigate, useNavigate, useParams } from 'react-router-dom'
+import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import { getErrorMessage, getFieldErrors } from '../api'
 import { useAuth } from '../auth/useAuth'
 import { AuthLayout } from '../components/SiteLayout'
 
 const iconBubbles = ['flask', 'heart', 'stethoscope', 'bone', 'pills', 'dna', 'x-ray', 'syringe', 'notes-medical']
+
+function repelAuthCircles(event) {
+  if (event.pointerType === 'touch' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+  const circles = event.currentTarget.querySelectorAll('.icon-bubble, .central-bubble')
+  const radius = 150
+  const maxDisplacement = 34
+
+  circles.forEach((circle) => {
+    const bounds = circle.getBoundingClientRect()
+    const currentX = Number.parseFloat(circle.style.getPropertyValue('--repel-x')) || 0
+    const currentY = Number.parseFloat(circle.style.getPropertyValue('--repel-y')) || 0
+    const deltaX = bounds.left + bounds.width / 2 - currentX - event.clientX
+    const deltaY = bounds.top + bounds.height / 2 - currentY - event.clientY
+    const distance = Math.hypot(deltaX, deltaY)
+
+    if (distance >= radius) {
+      circle.style.setProperty('--repel-x', '0px')
+      circle.style.setProperty('--repel-y', '0px')
+      return
+    }
+
+    const strength = (radius - distance) / radius
+    const directionX = distance ? deltaX / distance : 0
+    const directionY = distance ? deltaY / distance : -1
+    circle.style.setProperty('--repel-x', `${directionX * strength * maxDisplacement}px`)
+    circle.style.setProperty('--repel-y', `${directionY * strength * maxDisplacement}px`)
+  })
+}
+
+function resetAuthCircleRepulsion(event) {
+  event.currentTarget.querySelectorAll('.icon-bubble, .central-bubble').forEach((circle) => {
+    circle.style.setProperty('--repel-x', '0px')
+    circle.style.setProperty('--repel-y', '0px')
+  })
+}
 
 const registerFields = [
   { name: 'name', label: 'Full name', placeholder: 'Your full name', icon: 'user', type: 'text', autoComplete: 'name' },
@@ -87,7 +123,11 @@ export default function PatientAuthPage() {
 
   return (
     <AuthLayout>
-      <div className={`auth-screen${isRegister ? ' is-register' : ' is-login'}`}>
+      <div
+        className={`auth-screen${isRegister ? ' is-register' : ' is-login'}`}
+        onPointerMove={repelAuthCircles}
+        onPointerLeave={resetAuthCircleRepulsion}
+      >
         <FloatingIcons />
         <div className="auth-panels">
           <section
@@ -95,7 +135,7 @@ export default function PatientAuthPage() {
             aria-hidden={!isRegister}
             inert={!isRegister}
           >
-            <div className="auth-brand"><div className="logo-text">Scan<span>JO</span></div><div className="logo-mark"><i className="fas fa-stethoscope" /></div></div>
+            <Link to="/" className="auth-brand" aria-label="ScanJO home"><div className="logo-text">Scan<span>JO</span></div><div className="logo-mark"><i className="fas fa-stethoscope" /></div></Link>
             <div className="tagline"><i className="fas fa-circle-radiation" /> Create your account and make your healthcare journey clearer.</div>
             {registerError && <p className="auth-form-error" role="alert">{registerError}</p>}
             <form id="signupForm" onSubmit={submitRegister}>
@@ -132,7 +172,7 @@ export default function PatientAuthPage() {
             aria-hidden={isRegister}
             inert={isRegister}
           >
-            <div className="auth-brand"><div className="logo-text">Scan<span>JO</span></div><div className="logo-mark"><i className="fas fa-stethoscope" /></div></div>
+            <Link to="/" className="auth-brand" aria-label="ScanJO home"><div className="logo-text">Scan<span>JO</span></div><div className="logo-mark"><i className="fas fa-stethoscope" /></div></Link>
             <div className="tagline"><i className="fas fa-circle-radiation" /> Your health, simplified. Sign in to continue your healthcare journey.</div>
             {loginError && <p className="auth-form-error" role="alert">{loginError}</p>}
             <form id="loginForm" onSubmit={submitLogin}>

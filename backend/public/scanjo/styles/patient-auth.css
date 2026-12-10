@@ -84,6 +84,12 @@ body {
   -webkit-backdrop-filter: blur(5px);
 }
 
+.icon-bubble,
+.central-bubble {
+  translate: var(--repel-x, 0px) var(--repel-y, 0px);
+  transition: translate 160ms ease-out;
+}
+
 .icon-bubble:nth-child(1) { top: 16%; left: 17%; width: 60px; height: 60px; }
 .icon-bubble:nth-child(2) { top: 10%; left: 70%; width: 70px; height: 70px; animation-delay: 1.5s; }
 .icon-bubble:nth-child(3) { top: 27%; left: 80%; width: 50px; height: 50px; animation-delay: 3s; }
@@ -211,6 +217,7 @@ html[dir="ltr"] .auth-panel {
   align-items: center;
   gap: .7rem;
   margin-bottom: 1rem;
+  text-decoration: none;
 }
 
 .auth-brand .logo-text {
@@ -523,6 +530,12 @@ html[dir="ltr"] .auth-panel {
 
   .icon-bubble {
     animation: none;
+  }
+
+  .icon-bubble,
+  .central-bubble {
+    translate: none;
+    transition: none;
   }
 
   .auth-panel,

@@ -50,12 +50,50 @@ const questions = [
   ['Is ScanJO free to use?', 'Yes, the platform is designed to help patients explore scan and center information quickly and with no extra hassle.'],
 ]
 
+function repelBubbles(event) {
+  if (event.pointerType === 'touch' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+  const bubblesContainer = event.currentTarget.querySelector('.medical-bubbles')
+  if (!bubblesContainer) return
+
+  const bounds = bubblesContainer.getBoundingClientRect()
+  const pointerX = event.clientX - bounds.left
+  const pointerY = event.clientY - bounds.top
+  const radius = 150
+  const maxDisplacement = 34
+
+  bubblesContainer.querySelectorAll('.medical-bubble').forEach((bubble) => {
+    const deltaX = bubble.offsetLeft + bubble.offsetWidth / 2 - pointerX
+    const deltaY = bubble.offsetTop + bubble.offsetHeight / 2 - pointerY
+    const distance = Math.hypot(deltaX, deltaY)
+
+    if (distance >= radius) {
+      bubble.style.setProperty('--repel-x', '0px')
+      bubble.style.setProperty('--repel-y', '0px')
+      return
+    }
+
+    const strength = (radius - distance) / radius
+    const directionX = distance ? deltaX / distance : 0
+    const directionY = distance ? deltaY / distance : -1
+    bubble.style.setProperty('--repel-x', `${directionX * strength * maxDisplacement}px`)
+    bubble.style.setProperty('--repel-y', `${directionY * strength * maxDisplacement}px`)
+  })
+}
+
+function resetBubbleRepulsion(event) {
+  event.currentTarget.querySelectorAll('.medical-bubble').forEach((bubble) => {
+    bubble.style.setProperty('--repel-x', '0px')
+    bubble.style.setProperty('--repel-y', '0px')
+  })
+}
+
 export default function HomePage() {
   const { user } = useAuth()
 
   return (
     <SiteLayout>
-      <section className="hero">
+      <section className="hero" onPointerMove={repelBubbles} onPointerLeave={resetBubbleRepulsion}>
         <div className="hero-visual" aria-label="Medical services preview">
           <div className="visual-glow" />
           <div className="preview-card">

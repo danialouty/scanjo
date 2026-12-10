@@ -384,6 +384,8 @@ html[dir="ltr"] .services-dropdown {
     color: var(--accent);
     font-size: 19px;
     animation: bubble-float 5s ease-in-out infinite;
+    translate: var(--repel-x, 0px) var(--repel-y, 0px);
+    transition: translate 160ms ease-out;
 }
 
 .bubble-one { top: 8%; inset-inline-start: 24%; animation-delay: -1s; }
@@ -722,6 +724,14 @@ html[dir="ltr"] .services-dropdown {
 @keyframes title-glow {
     0%, 100% { filter: drop-shadow(0 0 2px rgba(36, 95, 212, .04)); }
     50% { filter: drop-shadow(0 0 16px rgba(36, 95, 212, .2)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .medical-bubble {
+        animation: none;
+        translate: none;
+        transition: none;
+    }
 }
 
 @media (max-width: 1000px) {
