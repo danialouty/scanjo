@@ -3,20 +3,20 @@
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\PatientPortalController;
-use App\Http\Controllers\PublicSiteController;
+use App\Http\Controllers\PublicAppController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', [PublicSiteController::class, 'home'])->name('public.home');
-Route::get('/find-scan', [PublicSiteController::class, 'findScans'])->name('public.find-scans');
-Route::get('/discover-centers', [PublicSiteController::class, 'centers'])->name('public.centers');
-Route::get('/compare-options', [PublicSiteController::class, 'compare'])->name('public.compare');
-Route::get('/device-info/{centerDevice}', [PublicSiteController::class, 'deviceInfo'])->name('public.device-info');
-Route::get('/understand-prescription', [PublicSiteController::class, 'prescription'])->name('public.prescription');
+Route::get('/', [PublicAppController::class, 'show'])->name('public.home');
+Route::get('/find-scan', [PublicAppController::class, 'show'])->name('public.find-scans');
+Route::get('/discover-centers', [PublicAppController::class, 'show'])->name('public.centers');
+Route::get('/compare-options', [PublicAppController::class, 'show'])->name('public.compare');
+Route::get('/device-info/{centerDevice}', [PublicAppController::class, 'show'])->name('public.device-info');
+Route::get('/understand-prescription', [PublicAppController::class, 'show'])->name('public.prescription');
 
 Route::middleware('guest')->group(function () {
-    Route::get('/patient/login', [PatientPortalController::class, 'showLogin'])->name('patient.login');
+    Route::get('/patient/login', [PublicAppController::class, 'show'])->name('patient.login');
     Route::post('/patient/login', [PatientPortalController::class, 'login'])->name('patient.login.store');
-    Route::get('/patient/register', [PatientPortalController::class, 'showRegister'])->name('patient.register');
+    Route::get('/patient/register', [PublicAppController::class, 'show'])->name('patient.register');
     Route::post('/patient/register', [PatientPortalController::class, 'register'])->name('patient.register.store');
 });
 

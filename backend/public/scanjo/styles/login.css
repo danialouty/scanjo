@@ -500,20 +500,24 @@ body::before {
 /* Balanced split-screen layout */
 @media (min-width: 769px) {
   body {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: center;
-    justify-content: stretch;
-    gap: 0;
+    display: block;
     min-height: 100vh;
     padding: 0;
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  #root {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    min-height: 100vh;
   }
 
   .floating-icons {
     position: relative;
     inset: auto;
-    grid-column: 1;
+    grid-column: 2;
     grid-row: 1;
     width: 100%;
     height: 100vh;
@@ -522,7 +526,7 @@ body::before {
   }
 
   .login-card {
-    grid-column: 2;
+    grid-column: 1;
     grid-row: 1;
     width: min(460px, calc(100% - 64px));
     margin: 0 auto;

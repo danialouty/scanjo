@@ -8,6 +8,7 @@ use App\Models\Patient;
 use App\Models\Prescription;
 use App\Models\User;
 use Illuminate\Auth\Events\Registered;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -15,22 +16,15 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
-use Illuminate\View\View;
 
 class PatientPortalController extends Controller
 {
-    public function showLogin(): View
+    public function login(Request $request): RedirectResponse|JsonResponse
     {
-        return view('public.patient-login');
-    }
+        if (Auth::guard('web')->check()) {
+            return response()->json(['message' => 'You are already signed in.'], 409);
+        }
 
-    public function showRegister(): View
-    {
-        return view('public.patient-register');
-    }
-
-    public function login(Request $request): RedirectResponse
-    {
         $credentials = $request->validate([
             'email' => ['required', 'email'],
             'password' => ['required', 'string'],
@@ -65,20 +59,28 @@ class PatientPortalController extends Controller
         RateLimiter::clear($key);
         $request->session()->regenerate();
 
+        if ($request->expectsJson()) {
+            return response()->json(['user' => Auth::guard('web')->user()]);
+        }
+
         return redirect()->intended(route('public.find-scans'));
     }
 
-    public function register(Request $request): RedirectResponse
+    public function register(Request $request): RedirectResponse|JsonResponse
     {
+        if (Auth::guard('web')->check()) {
+            return response()->json(['message' => 'You are already signed in.'], 409);
+        }
+
         $data = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'national_number' => ['required', 'string', 'max:255', 'unique:patients,national_number'],
             'date_of_birth' => ['required', 'date', 'before:today'],
-            'sex' => ['required', 'in:male,female'],
+            'sex' => ['nullable', 'in:male,female'],
             'email' => ['required', 'email', 'max:255', 'unique:users,email'],
             'phone' => ['required', 'string', 'max:30'],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
-            'address' => ['required', 'string', 'max:255'],
+            'address' => ['nullable', 'string', 'max:255'],
         ], [
             'national_number.unique' => 'هذا الرقم الوطني مسجل من قبل.',
             'email.unique' => 'هذا البريد الإلكتروني مسجل من قبل.',
@@ -98,8 +100,8 @@ class PatientPortalController extends Controller
                 'national_number' => $data['national_number'],
                 'phone' => $data['phone'],
                 'date_of_birth' => $data['date_of_birth'],
-                'sex' => $data['sex'],
-                'address' => $data['address'],
+                'sex' => $data['sex'] ?? null,
+                'address' => $data['address'] ?? null,
             ]);
 
             event(new Registered($user));
@@ -110,10 +112,14 @@ class PatientPortalController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
+        if ($request->expectsJson()) {
+            return response()->json(['user' => $user], 201);
+        }
+
         return redirect()->route('public.find-scans')->with('status', 'تم إنشاء حسابك بنجاح. يمكنك الآن تصفح الفحوصات وحجز موعد.');
     }
 
-    public function bookAppointment(Request $request): RedirectResponse
+    public function bookAppointment(Request $request): RedirectResponse|JsonResponse
     {
         abort_unless($request->user()->patient()->exists(), 403, 'يجب ربط الحساب بملف مريض لإتمام الحجز.');
 
@@ -156,10 +162,14 @@ class PatientPortalController extends Controller
             $slot->update(['status' => 'booked']);
         });
 
+        if ($request->expectsJson()) {
+            return response()->json(['message' => 'تم إرسال طلب الحجز للمركز، وسيظهر بانتظار التأكيد.']);
+        }
+
         return redirect()->route('public.find-scans')->with('status', 'تم إرسال طلب الحجز للمركز، وسيظهر بانتظار التأكيد.');
     }
 
-    public function uploadPrescription(Request $request): RedirectResponse
+    public function uploadPrescription(Request $request): RedirectResponse|JsonResponse
     {
         abort_unless($request->user()->patient()->exists(), 403, 'يجب ربط الحساب بملف مريض لرفع الإحالة.');
 
@@ -180,6 +190,10 @@ class PatientPortalController extends Controller
             'ai_result' => $data['scan_name'] ?? null,
             'analysis_status' => 'pending',
         ]);
+
+        if ($request->expectsJson()) {
+            return response()->json(['message' => 'تم حفظ الإحالة بأمان. سيبقى تحليلها بانتظار المعالجة، ويمكنك البحث عن اسم الفحص يدويًا.'], 201);
+        }
 
         return redirect()->route('public.prescription')->with('status', 'تم حفظ الإحالة بأمان. سيبقى تحليلها بانتظار المعالجة، ويمكنك البحث عن اسم الفحص يدويًا.');
     }

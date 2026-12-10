@@ -328,3 +328,18 @@ body::before {
     animation: none;
   }
 }
+
+@media (min-width: 769px) {
+  body {
+    display: block;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  #root {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    min-height: 100vh;
+  }
+}

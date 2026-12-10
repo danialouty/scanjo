@@ -19,10 +19,10 @@
     'Understand Your Prescription': 'افهم وصفتك الطبية', 'Not sure what your doctor ordered? Upload your referral to help identify the scan, understand medical terms, and discover your next step.': 'لست متأكدًا من الفحص المطلوب؟ ارفع الإحالة الطبية لمعرفة اسم الفحص وفهم المصطلحات الطبية والخطوة التالية.',
     "Upload Your Doctor's Referral": 'ارفع الإحالة الطبية', 'Upload a clear photo or PDF of your medical referral (maximum 10 MB).': 'ارفع صورة واضحة أو ملف PDF للإحالة الطبية (بحد أقصى 10 ميغابايت).', 'Choose a File': 'اختر ملفًا', 'Scan name (optional)': 'اسم الفحص (اختياري)', 'Save referral': 'حفظ الإحالة', 'Private referrals': 'إحالات خاصة', 'Your saved referrals will appear here after you sign in and upload one.': 'ستظهر إحالاتك المحفوظة هنا بعد تسجيل الدخول ورفع إحالة.', 'Uploaded:': 'تاريخ الرفع:', 'Scan name:': 'اسم الفحص:', 'Status:': 'الحالة:', 'Already know the scan name?': 'هل تعرف اسم الفحص؟', 'Search': 'بحث', 'e.g. MRI Lumbar Spine': 'مثال: رنين مغناطيسي للعمود الفقري القطني', 'Referral analysis is not enabled yet. You can enter a known scan name to search the catalog.': 'تحليل الإحالات غير مفعّل حاليًا. يمكنك كتابة اسم الفحص للبحث عنه.', 'How It Works': 'كيف تعمل الخدمة', 'Upload': 'ارفع', 'Understand': 'افهم', 'Find Your Scan': 'اعثر على فحصك', 'Share a clear image or PDF of your referral.': 'شارك صورة واضحة أو ملف PDF للإحالة.', 'Referral analysis is not enabled yet. You can enter a known scan name to search the catalog.': 'تحليل الإحالات غير مفعّل حاليًا. اكتب اسم الفحص للبحث عنه.', 'Confirm the scan details and explore medical centers that offer it.': 'تأكد من تفاصيل الفحص واستكشف المراكز التي توفره.', 'Your Scan, Explained': 'فحصك موضحًا', 'Uploaded referrals are stored privately. ScanJO does not currently analyze their contents; confirm medical instructions with your healthcare provider.': 'تُحفظ الإحالات بسرية. لا يحلل ScanJO محتواها حاليًا؛ يرجى تأكيد التعليمات الطبية مع مقدم الرعاية الصحية.', 'Ready to Find Your Scan?': 'هل أنت مستعد للعثور على فحصك؟', 'Use your confirmed scan name to explore medical centers and equipment availability.': 'استخدم اسم الفحص للعثور على المراكز والأجهزة المتاحة.', 'Find Available Centers': 'اعثر على المراكز المتاحة', 'ScanJO helps explain medical terminology and locate healthcare services. It does not provide diagnoses or replace medical advice. Confirm your referral details and preparation instructions with your healthcare provider.': 'يساعدك ScanJO على فهم المصطلحات الطبية والعثور على الخدمات الصحية. لا يقدم تشخيصًا ولا يغني عن المشورة الطبية. أكد تفاصيل الإحالة وتعليمات التحضير مع مقدم الرعاية الصحية.',
     'Email or Patient ID': 'البريد الإلكتروني', 'Password': 'كلمة المرور', 'Keep me signed in': 'تذكرني', 'Forgot password?': 'هل نسيت كلمة المرور؟', 'Login to ScanJO': 'تسجيل الدخول إلى ScanJO', 'or continue with': 'أو تابع باستخدام', 'Create account': 'إنشاء حساب', 'Admin login': 'دخول الإدارة',
-    'Create your account and make your healthcare journey clearer.': 'أنشئ حسابك واجعل رحلتك الصحية أوضح.', 'Full name': 'الاسم الكامل', 'Your full name': 'اسمك الكامل', 'National number': 'الرقم الوطني', 'Date of birth': 'تاريخ الميلاد', 'Sex': 'الجنس', 'Select sex': 'اختر الجنس', 'Female': 'أنثى', 'Male': 'ذكر', 'Email': 'البريد الإلكتروني', 'Phone number': 'رقم الهاتف', 'Confirm password': 'تأكيد كلمة المرور', 'Confirm your password': 'أعد كتابة كلمة المرور', 'Address': 'العنوان', 'City, area, and street': 'المدينة والمنطقة والشارع', 'Create ScanJO account': 'إنشاء حساب ScanJO', 'Already have an account?': 'لديك حساب بالفعل؟', 'log in': 'سجّل الدخول',
+    'Create your account and make your healthcare journey clearer.': 'أنشئ حسابك واجعل رحلتك الصحية أوضح.', 'Full name': 'الاسم الكامل', 'Your full name': 'اسمك الكامل', 'National number': 'الرقم الوطني', 'Date of birth': 'تاريخ الميلاد', 'Sex': 'الجنس', 'Select sex': 'اختر الجنس', 'Female': 'أنثى', 'Male': 'ذكر', 'Email': 'البريد الإلكتروني', 'Phone number': 'رقم الهاتف', 'Confirm password': 'تأكيد كلمة المرور', 'Confirm your password': 'أعد كتابة كلمة المرور', 'Address': 'العنوان', 'City, area, and street': 'المدينة والمنطقة والشارع',     'Create ScanJO account': 'إنشاء حساب ScanJO', 'Already have an account?': 'لديك حساب بالفعل؟', "Don't have an account?": 'ليس لديك حساب؟', 'log in': 'سجّل الدخول',
     'Back to top': 'العودة للأعلى', 'All rights reserved.': 'جميع الحقوق محفوظة.', 'Explore': 'استكشف', 'Connect with us': 'تواصل معنا', 'Follow ScanJO for clearer healthcare guidance.': 'تابع ScanJO للحصول على إرشادات صحية أوضح.', 'Find a scan': 'ابحث عن فحص',
-    'Get started': 'ابدأ الآن', 'Switch to Arabic': 'التبديل إلى الإنجليزية', 'Switch to English': 'التبديل إلى العربية',
-    'ABOUT SCANJO': 'عن ScanJO', 'Your healthcare journey, made simpler.': 'رحلتك الصحية أصبحت أسهل.',
+    'Get started': 'ابدأ الآن', 'Log in': 'تسجيل الدخول', 'Sign up': 'إنشاء حساب', 'Switch to Arabic': 'التبديل إلى الإنجليزية', 'Switch to English': 'التبديل إلى العربية',
+    'ABOUT SCANJO': 'عن ScanJO', 'Care that fits your needs': 'رعاية تناسب احتياجاتك', 'Your healthcare journey, made simpler.': 'رحلتك الصحية أصبحت أسهل.',
     "Finding the right medical service shouldn't be complicated.": 'العثور على الخدمة الطبية المناسبة لا يجب أن يكون معقدًا.',
     'ScanJo is designed to help people across Jordan navigate their healthcare journey with greater clarity and confidence. From finding the right medical service and exploring available appointments to understanding preparation requirements, we bring essential information together in one place.': 'صُمم ScanJO لمساعدة الناس في الأردن على متابعة رحلتهم الصحية بوضوح وثقة أكبر. من العثور على الخدمة الطبية المناسبة والمواعيد المتاحة إلى فهم متطلبات التحضير، نجمع المعلومات الأساسية في مكان واحد.',
     'Why we created ScanJo': 'لماذا أنشأنا ScanJO',
@@ -54,6 +54,7 @@
 
   const originals = new WeakMap();
   const language = () => localStorage.getItem('scanjo-language') || 'ar';
+  let activeLanguage = language();
 
   function translatePage(lng) {
     const english = lng === 'en';
@@ -72,8 +73,10 @@
       if (element.matches('.language-button')) {
         const active = element.querySelector('.language-active');
         const options = [...element.querySelectorAll('span')].filter((span) => !span.classList.contains('language-divider'));
-        if (active) active.textContent = english ? 'EN' : 'ع';
-        if (options[1]) options[1].textContent = english ? 'ع' : 'EN';
+        const activeText = english ? 'EN' : 'ع';
+        const alternateText = english ? 'ع' : 'EN';
+        if (active && active.textContent !== activeText) active.textContent = activeText;
+        if (options[1] && options[1].textContent !== alternateText) options[1].textContent = alternateText;
         element.setAttribute('aria-label', english ? 'Switch to Arabic' : 'Switch to English');
       }
     });
@@ -93,16 +96,22 @@
   }
 
   function setLanguage(lng) {
+    activeLanguage = lng;
     localStorage.setItem('scanjo-language', lng);
     if (window.i18next) window.i18next.changeLanguage(lng).then(() => translatePage(lng));
     else translatePage(lng);
   }
 
+  window.scanJoSetLanguage = setLanguage;
+  window.scanJoTranslatePage = (lng) => translatePage(lng || activeLanguage);
+
   document.addEventListener('DOMContentLoaded', () => {
-    document.querySelectorAll('.language-button').forEach((button) => button.addEventListener('click', () => setLanguage(language() === 'ar' ? 'en' : 'ar')));
-    const initial = language();
+    const initial = activeLanguage;
     if (window.i18next) {
       window.i18next.init({ lng: initial, fallbackLng: 'en', resources: { ar: { translation: translations }, en: { translation: {} } } }, () => translatePage(initial));
     } else translatePage(initial);
+
+    new MutationObserver(() => translatePage(activeLanguage))
+      .observe(document.body, { childList: true, subtree: true });
   });
 })();

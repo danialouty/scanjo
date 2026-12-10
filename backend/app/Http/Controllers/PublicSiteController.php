@@ -6,23 +6,18 @@ use App\Models\AppointmentSlot;
 use App\Models\CenterDevice;
 use App\Models\MedicalCenter;
 use App\Models\MedicalProcedure;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\View\View;
 
 class PublicSiteController extends Controller
 {
-    public function home(): View
-    {
-        return view('public.landing');
-    }
-
-    public function findScans(Request $request): View
+    public function findScans(Request $request): JsonResponse
     {
         $filters = $request->validate([
-            'search' => ['sometimes', 'string', 'max:100'],
-            'city' => ['sometimes', 'string', 'max:255'],
-            'procedure_id' => ['sometimes', 'integer', 'exists:medical_procedures,id'],
-            'center_id' => ['sometimes', 'integer', 'exists:medical_centers,id'],
+            'search' => ['sometimes', 'nullable', 'string', 'max:100'],
+            'city' => ['sometimes', 'nullable', 'string', 'max:255'],
+            'procedure_id' => ['sometimes', 'nullable', 'integer', 'exists:medical_procedures,id'],
+            'center_id' => ['sometimes', 'nullable', 'integer', 'exists:medical_centers,id'],
         ]);
 
         $results = CenterDevice::query()
@@ -53,21 +48,41 @@ class PublicSiteController extends Controller
             ->paginate(12)
             ->withQueryString();
 
-        return view('public.find-scans', [
-            'results' => $results,
-            'cities' => MedicalCenter::query()->whereNotNull('city')->distinct()->orderBy('city')->pluck('city'),
-            'procedures' => MedicalProcedure::query()->orderBy('name')->get(['id', 'name']),
+        $cities = MedicalCenter::query()->whereNotNull('city')->distinct()->orderBy('city')->pluck('city');
+        $procedures = MedicalProcedure::query()->orderBy('name')->get(['id', 'name']);
+
+        return response()->json([
+            'data' => $results->getCollection()->map(fn (CenterDevice $result) => [
+                'id' => $result->id,
+                'medical_center' => [
+                    'id' => $result->medicalCenter->id,
+                    'name' => $result->medicalCenter->name,
+                    'city' => $result->medicalCenter->city,
+                    'address' => $result->medicalCenter->address,
+                ],
+                'medical_device' => [
+                    'name' => $result->medicalDevice->name,
+                    'type' => $result->medicalDevice->type,
+                    'description' => $result->medicalDevice->description,
+                    'preparation_instructions' => $result->medicalDevice->preparation_instructions,
+                ],
+            ]),
+            'current_page' => $results->currentPage(),
+            'last_page' => $results->lastPage(),
+            'total' => $results->total(),
+            'cities' => $cities,
+            'procedures' => $procedures,
             'filters' => $filters,
         ]);
     }
 
-    public function centers(Request $request): View
+    public function centers(Request $request): JsonResponse
     {
         $filters = $request->validate([
-            'search' => ['sometimes', 'string', 'max:100'],
-            'city' => ['sometimes', 'string', 'max:255'],
-            'procedure_id' => ['sometimes', 'integer', 'exists:medical_procedures,id'],
-            'availability' => ['sometimes', 'in:available,any'],
+            'search' => ['sometimes', 'nullable', 'string', 'max:100'],
+            'city' => ['sometimes', 'nullable', 'string', 'max:255'],
+            'procedure_id' => ['sometimes', 'nullable', 'integer', 'exists:medical_procedures,id'],
+            'availability' => ['sometimes', 'nullable', 'in:available,any'],
         ]);
 
         $centers = MedicalCenter::query()
@@ -92,15 +107,33 @@ class PublicSiteController extends Controller
             ->paginate(9)
             ->withQueryString();
 
-        return view('public.centers', [
-            'centers' => $centers,
-            'cities' => MedicalCenter::query()->whereNotNull('city')->distinct()->orderBy('city')->pluck('city'),
-            'procedures' => MedicalProcedure::query()->orderBy('name')->get(['id', 'name']),
+        $cities = MedicalCenter::query()->whereNotNull('city')->distinct()->orderBy('city')->pluck('city');
+        $procedures = MedicalProcedure::query()->orderBy('name')->get(['id', 'name']);
+
+        return response()->json([
+            'data' => $centers->getCollection()->map(fn (MedicalCenter $center) => [
+                'id' => $center->id,
+                'name' => $center->name,
+                'city' => $center->city,
+                'address' => $center->address,
+                'phone' => $center->phone,
+                'procedures' => $center->procedures->map(fn (MedicalProcedure $procedure) => [
+                    'id' => $procedure->id,
+                    'name' => $procedure->name,
+                ]),
+                'available_devices_count' => $center->available_devices_count,
+                'available_slots_count' => $center->available_slots_count,
+            ]),
+            'current_page' => $centers->currentPage(),
+            'last_page' => $centers->lastPage(),
+            'total' => $centers->total(),
+            'cities' => $cities,
+            'procedures' => $procedures,
             'filters' => $filters,
         ]);
     }
 
-    public function compare(Request $request): View
+    public function compare(Request $request): JsonResponse
     {
         $selectedIds = collect((array) $request->query('centers', []))
             ->filter(fn ($id) => filter_var($id, FILTER_VALIDATE_INT))
@@ -120,14 +153,26 @@ class PublicSiteController extends Controller
             ? $centerQuery->orderBy('name')->limit(3)->get()
             : $centerQuery->whereIn('id', $selectedIds)->get())->values();
 
-        return view('public.compare', [
-            'centers' => $centers,
-            'allCenters' => MedicalCenter::query()->orderBy('name')->get(['id', 'name']),
-            'procedures' => MedicalProcedure::query()->orderBy('name')->get(['id', 'name']),
+        $allCenters = MedicalCenter::query()->orderBy('name')->get(['id', 'name']);
+        $procedures = MedicalProcedure::query()->orderBy('name')->get(['id', 'name']);
+
+        return response()->json([
+            'centers' => $centers->map(fn (MedicalCenter $center) => [
+                'id' => $center->id,
+                'name' => $center->name,
+                'city' => $center->city,
+                'address' => $center->address,
+                'phone' => $center->phone,
+                'procedures' => $center->procedures->map(fn (MedicalProcedure $procedure) => $procedure->name),
+                'available_devices_count' => $center->available_devices_count,
+                'available_slots_count' => $center->available_slots_count,
+            ]),
+            'all_centers' => $allCenters,
+            'procedures' => $procedures,
         ]);
     }
 
-    public function deviceInfo(CenterDevice $centerDevice, Request $request): View
+    public function deviceInfo(CenterDevice $centerDevice, Request $request): JsonResponse
     {
         $centerDevice->load([
             'medicalCenter:id,name,city,address,phone,email',
@@ -145,20 +190,51 @@ class PublicSiteController extends Controller
                 ->where('status', 'available')->where('starts_at', '>', now())->orderBy('starts_at')->get()
             : collect();
 
-        return view('public.device-info', [
-            'centerDevice' => $centerDevice,
-            'procedures' => $procedures,
-            'slots' => $slots,
-            'selectedProcedureId' => $request->integer('procedure_id') ?: $procedures->first()?->id,
+        $selectedProcedureId = $request->integer('procedure_id') ?: $procedures->first()?->id;
+
+        return response()->json([
+            'center_device' => [
+                'id' => $centerDevice->id,
+                'status' => $centerDevice->status,
+                'medical_center' => [
+                    'name' => $centerDevice->medicalCenter->name,
+                    'city' => $centerDevice->medicalCenter->city,
+                    'address' => $centerDevice->medicalCenter->address,
+                    'phone' => $centerDevice->medicalCenter->phone,
+                ],
+                'medical_device' => [
+                    'name' => $centerDevice->medicalDevice->name,
+                    'type' => $centerDevice->medicalDevice->type,
+                    'description' => $centerDevice->medicalDevice->description,
+                    'preparation_instructions' => $centerDevice->medicalDevice->preparation_instructions,
+                ],
+            ],
+            'procedures' => $procedures->map(fn (MedicalProcedure $procedure) => [
+                'id' => $procedure->id,
+                'name' => $procedure->name,
+            ]),
+            'slots' => $slots            ->map(fn ($slot) => [
+                'id' => $slot->id,
+                'starts_at' => $slot->starts_at->toISOString(),
+            ]),
+            'selected_procedure_id' => $selectedProcedureId,
         ]);
     }
 
-    public function prescription(): View
+    public function prescription(Request $request): JsonResponse
     {
-        $prescriptions = auth()->user()?->role === 'patient'
-            ? auth()->user()->patient?->prescriptions()->latest()->limit(5)->get() ?? collect()
+        $user = $request->user();
+        $prescriptions = $user?->role === 'patient'
+            ? $user->patient?->prescriptions()->latest()->limit(5)->get() ?? collect()
             : collect();
 
-        return view('public.prescription', compact('prescriptions'));
+        return response()->json([
+            'prescriptions' => $prescriptions->map(fn ($prescription) => [
+                'id' => $prescription->id,
+                'created_at' => $prescription->created_at->toDateString(),
+                'ai_result' => $prescription->ai_result,
+                'analysis_status' => $prescription->analysis_status,
+            ]),
+        ]);
     }
 }

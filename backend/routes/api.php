@@ -11,9 +11,36 @@ use App\Http\Controllers\MedicalDeviceController;
 use App\Http\Controllers\MedicalProcedureController;
 use App\Http\Controllers\PatientController;
 use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\PatientPortalController;
+use App\Http\Controllers\PublicSiteController;
+use Illuminate\Support\Facades\Auth;
 
 Route::get('/user', function (Request $request) {
-    return $request->user();
+    return response()->json($request->user());
+})->middleware('auth:sanctum');
+
+Route::prefix('public')->group(function () {
+    Route::get('/find-scans', [PublicSiteController::class, 'findScans']);
+    Route::get('/centers', [PublicSiteController::class, 'centers']);
+    Route::get('/compare', [PublicSiteController::class, 'compare']);
+    Route::get('/device-info/{centerDevice}', [PublicSiteController::class, 'deviceInfo']);
+    Route::get('/prescriptions', [PublicSiteController::class, 'prescription'])->middleware('auth:sanctum');
+});
+
+Route::post('/patient/login', [PatientPortalController::class, 'login']);
+Route::post('/patient/register', [PatientPortalController::class, 'register']);
+
+Route::middleware(['auth:sanctum', 'role:patient'])->group(function () {
+    Route::post('/patient/appointments', [PatientPortalController::class, 'bookAppointment']);
+    Route::post('/patient/prescriptions', [PatientPortalController::class, 'uploadPrescription']);
+});
+
+Route::post('/logout', function (Request $request) {
+    Auth::guard('web')->logout();
+    $request->session()->invalidate();
+    $request->session()->regenerateToken();
+
+    return response()->noContent();
 })->middleware('auth:sanctum');
 
 Route::middleware(['auth:sanctum', 'role:admin,super_admin'])
