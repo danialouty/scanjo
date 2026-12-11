@@ -254,6 +254,13 @@ html[dir="ltr"] .auth-panel {
   margin-inline-end: 6px;
 }
 
+.auth-input-hint {
+  margin: -.45rem 0 .7rem;
+  color: var(--auth-muted);
+  font-size: .68rem;
+  line-height: 1.35;
+}
+
 .form-group {
   margin-bottom: .6rem;
 }
@@ -426,6 +433,15 @@ html[dir="ltr"] .auth-panel {
   border-radius: 10px;
   background: #fff1f1;
   color: #8c2525;
+}
+
+.auth-form-success {
+  margin: 0 0 12px;
+  padding: 12px 14px;
+  border: 1px solid #9bd1ad;
+  border-radius: 10px;
+  background: #effaf2;
+  color: #21643a;
 }
 
 @keyframes auth-float {

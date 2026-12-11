@@ -32,8 +32,12 @@ export function AuthProvider({ children }) {
     register: async (details) => {
       await prepareCsrf()
       const { data } = await api.post('/patient/register', details)
+      return data
+    },
+    updateProfile: async (details) => {
+      const { data } = await api.put('/patient/profile', details)
       setUser(data.user)
-      setAuthError('')
+      return data
     },
     logout: async () => {
       await prepareCsrf()

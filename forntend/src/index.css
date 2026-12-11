@@ -49,3 +49,20 @@ button.nav-button {
   font-family: inherit;
   cursor: pointer;
 }
+
+.nav-profile {
+  gap: 9px;
+}
+
+.nav-profile-avatar {
+  display: inline-grid;
+  width: 26px;
+  height: 26px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 2px solid rgba(255, 255, 255, .45);
+  border-radius: 50%;
+  background: linear-gradient(145deg, rgba(255, 255, 255, .3), rgba(255, 255, 255, .12));
+  color: white;
+  font: 700 .8rem 'Space Grotesk', 'DM Sans', sans-serif;
+}

@@ -31,6 +31,10 @@ Route::post('/patient/login', [PatientPortalController::class, 'login']);
 Route::post('/patient/register', [PatientPortalController::class, 'register']);
 
 Route::middleware(['auth:sanctum', 'role:patient'])->group(function () {
+    Route::get('/patient/profile', [PatientPortalController::class, 'profile']);
+    Route::put('/patient/profile', [PatientPortalController::class, 'updateProfile']);
+    Route::get('/patient/appointments', [PatientPortalController::class, 'myAppointments']);
+    Route::get('/patient/payments', [PatientPortalController::class, 'myPayments']);
     Route::post('/patient/appointments', [PatientPortalController::class, 'bookAppointment']);
     Route::post('/patient/prescriptions', [PatientPortalController::class, 'uploadPrescription']);
 });

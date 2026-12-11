@@ -12,6 +12,7 @@ Route::get('/discover-centers', [PublicAppController::class, 'show'])->name('pub
 Route::get('/compare-options', [PublicAppController::class, 'show'])->name('public.compare');
 Route::get('/device-info/{centerDevice}', [PublicAppController::class, 'show'])->name('public.device-info');
 Route::get('/understand-prescription', [PublicAppController::class, 'show'])->name('public.prescription');
+Route::get('/patient/profile', [PublicAppController::class, 'show'])->name('patient.profile');
 
 Route::middleware('guest')->group(function () {
     Route::get('/patient/login', [PublicAppController::class, 'show'])->name('patient.login');

@@ -7,6 +7,7 @@ import ComparePage from './pages/ComparePage'
 import DeviceInfoPage from './pages/DeviceInfoPage'
 import PrescriptionPage from './pages/PrescriptionPage'
 import PatientAuthPage from './pages/PatientAuthPage'
+import ProfilePage from './pages/ProfilePage'
 
 function AppRoutes() {
   return (
@@ -18,6 +19,7 @@ function AppRoutes() {
       <Route path="/device-info/:centerDeviceId" element={<DeviceInfoPage />} />
       <Route path="/understand-prescription" element={<PrescriptionPage />} />
       <Route path="/patient/:mode" element={<PatientAuthPage />} />
+      <Route path="/patient/profile" element={<ProfilePage />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   )

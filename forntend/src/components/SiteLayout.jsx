@@ -10,6 +10,7 @@ const stylesByPath = [
   [/^\/device-info\/\d+\/?$/, 'device_info.css'],
   [/^\/understand-prescription\/?$/, 'prescription.css'],
   [/^\/patient\/(?:login|register)\/?$/, 'patient-auth.css'],
+  [/^\/patient\/profile\/?$/, 'profile.css'],
 ]
 
 function PageStyles() {
@@ -31,6 +32,8 @@ function PageStyles() {
       ? 'ScanJO · Sign in'
       : pathname.startsWith('/patient/register')
         ? 'ScanJO · Create account'
+        : pathname.startsWith('/patient/profile')
+          ? 'ScanJO · Profile'
         : 'ScanJO | Healthcare made simple'
 
     if (window.scanJoTranslatePage) {
@@ -76,6 +79,7 @@ function LanguageButton({ floating = false }) {
 function Header() {
   const { user, logout, authError, clearAuthError } = useAuth()
   const [logoutError, setLogoutError] = useState('')
+  const userInitial = Array.from(user?.name?.trim() || '?')[0].toLocaleUpperCase()
 
   async function handleLogout() {
     setLogoutError('')
@@ -111,7 +115,9 @@ function Header() {
           <div className="nav-actions">
             <LanguageButton />
             {user
-              ? <button className="nav-button" type="button" onClick={handleLogout}>Sign out</button>
+              ? user.role === 'patient'
+                ? <Link to="/patient/profile" className="nav-button nav-profile"><span className="nav-profile-avatar" aria-hidden="true">{userInitial}</span>Profile</Link>
+                : <button className="nav-button" type="button" onClick={handleLogout}>Sign out</button>
               : <>
                   <Link to="/patient/login" className="nav-login">Log in</Link>
                   <Link to="/patient/register" className="nav-button nav-signup">Sign up</Link>

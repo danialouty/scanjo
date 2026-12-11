@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Appointment;
 use App\Models\AppointmentSlot;
 use App\Models\Patient;
+use App\Models\Payment;
 use App\Models\Prescription;
 use App\Models\User;
 use Illuminate\Auth\Events\Registered;
@@ -15,6 +16,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 
 class PatientPortalController extends Controller
@@ -109,14 +111,102 @@ class PatientPortalController extends Controller
             return $user;
         });
 
-        Auth::login($user);
-        $request->session()->regenerate();
-
         if ($request->expectsJson()) {
             return response()->json(['user' => $user], 201);
         }
 
-        return redirect()->route('public.find-scans')->with('status', 'تم إنشاء حسابك بنجاح. يمكنك الآن تصفح الفحوصات وحجز موعد.');
+        return redirect()->route('patient.login')->with('status', 'تم إنشاء الحساب بنجاح. سجّلي الدخول للمتابعة.');
+    }
+
+    public function profile(Request $request): JsonResponse
+    {
+        $user = $request->user()->load('patient');
+
+        return response()->json([
+            'user' => $user->only(['id', 'name', 'email', 'role']),
+            'patient' => $user->patient,
+        ]);
+    }
+
+    public function updateProfile(Request $request): JsonResponse
+    {
+        $user = $request->user();
+        $patient = $user->patient;
+
+        abort_unless($patient, 404, 'Patient profile not found.');
+
+        $data = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'email', 'max:255', Rule::unique('users', 'email')->ignore($user->id)],
+            'national_number' => ['required', 'string', 'max:255', Rule::unique('patients', 'national_number')->ignore($patient->id)],
+            'date_of_birth' => ['required', 'date', 'before:today'],
+            'sex' => ['nullable', Rule::in(['male', 'female'])],
+            'phone' => ['required', 'string', 'max:30'],
+            'address' => ['nullable', 'string', 'max:255'],
+            'current_password' => ['required_with:password', 'current_password'],
+            'password' => ['nullable', 'string', 'min:8', 'confirmed'],
+        ]);
+
+        DB::transaction(function () use ($data, $user, $patient): void {
+            $user->name = $data['name'];
+            $user->email = Str::lower(trim($data['email']));
+            if (! empty($data['password'])) {
+                $user->password = $data['password'];
+            }
+            $user->save();
+
+            $patient->fill([
+                'national_number' => $data['national_number'],
+                'date_of_birth' => $data['date_of_birth'],
+                'sex' => $data['sex'] ?? null,
+                'phone' => $data['phone'],
+                'address' => $data['address'] ?? null,
+            ])->save();
+        });
+
+        return response()->json([
+            'user' => $user->fresh()->only(['id', 'name', 'email', 'role']),
+            'patient' => $patient->fresh(),
+        ]);
+    }
+
+    public function myAppointments(Request $request): JsonResponse
+    {
+        $patient = $request->user()->patient;
+        abort_unless($patient, 404, 'Patient profile not found.');
+
+        $appointments = $patient->appointments()
+            ->with([
+                'procedure:id,name',
+                'slot:id,center_device_id,starts_at,ends_at',
+                'slot.centerDevice:id,medical_center_id,medical_device_id',
+                'slot.centerDevice.medicalCenter:id,name,city,address,phone',
+                'slot.centerDevice.medicalDevice:id,name,type',
+            ])
+            ->latest()
+            ->get();
+
+        return response()->json(['data' => $appointments]);
+    }
+
+    public function myPayments(Request $request): JsonResponse
+    {
+        $patient = $request->user()->patient;
+        abort_unless($patient, 404, 'Patient profile not found.');
+
+        $payments = Payment::query()
+            ->whereHas('appointment', fn ($query) => $query->where('patient_id', $patient->id))
+            ->with([
+                'appointment:id,patient_id,appointment_slot_id,medical_procedure_id',
+                'appointment.procedure:id,name',
+                'appointment.slot:id,center_device_id,starts_at',
+                'appointment.slot.centerDevice:id,medical_center_id',
+                'appointment.slot.centerDevice.medicalCenter:id,name',
+            ])
+            ->latest()
+            ->get(['id', 'appointment_id', 'amount', 'currency', 'payment_method', 'status', 'transaction_reference', 'created_at']);
+
+        return response()->json(['data' => $payments]);
     }
 
     public function bookAppointment(Request $request): RedirectResponse|JsonResponse

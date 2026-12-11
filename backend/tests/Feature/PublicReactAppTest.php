@@ -53,7 +53,7 @@ class PublicReactAppTest extends TestCase
             ->assertJsonStructure(['data', 'current_page', 'last_page', 'total']);
     }
 
-    public function test_patient_registration_creates_a_sanctum_stateful_session(): void
+    public function test_patient_registration_creates_an_account_without_signing_in(): void
     {
         $this->withHeaders([
             'Origin' => 'http://localhost:5173',
@@ -69,6 +69,11 @@ class PublicReactAppTest extends TestCase
         ])->assertCreated()
             ->assertJsonPath('user.role', 'patient');
 
+        $this->assertDatabaseHas('users', [
+            'email' => 'patient@example.test',
+            'role' => 'patient',
+        ]);
+
         $this->assertDatabaseHas('patients', [
             'national_number' => '1234567890',
             'sex' => null,
@@ -79,7 +84,6 @@ class PublicReactAppTest extends TestCase
             'Origin' => 'http://localhost:5173',
             'Referer' => 'http://localhost:5173/',
         ])->getJson('/api/user')
-            ->assertOk()
-            ->assertJsonPath('role', 'patient');
+            ->assertUnauthorized();
     }
 }

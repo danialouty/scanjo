@@ -17,6 +17,6 @@
 </head>
 <body>
     <div id="root"></div>
-    <script type="module" src="{{ asset('scanjo-react/assets/app.js') }}"></script>
+    <script type="module" src="{{ asset('scanjo-react/assets/app.js') }}?v={{ filemtime(public_path('scanjo-react/assets/app.js')) }}"></script>
 </body>
 </html>

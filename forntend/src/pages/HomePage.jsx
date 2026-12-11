@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useAuth } from '../auth/useAuth'
 import { SiteLayout } from '../components/SiteLayout'
+import HeroLiquidReveal from '../components/HeroLiquidReveal'
 
 const bubbles = [
   ['prescription-bottle', 'one'], ['heart', 'two'], ['bone', 'three'], ['x-ray', 'four'],
@@ -96,7 +97,7 @@ export default function HomePage() {
       <section className="hero" onPointerMove={repelBubbles} onPointerLeave={resetBubbleRepulsion}>
         <div className="hero-visual" aria-label="Medical services preview">
           <div className="visual-glow" />
-          <div className="preview-card">
+          <HeroLiquidReveal>
             <div className="preview-center">
               <div className="preview-copy">
                 <span className="eyebrow">YOUR HEALTH, SIMPLIFIED</span>
@@ -115,7 +116,7 @@ export default function HomePage() {
                 ))}
               </div>
             </div>
-          </div>
+          </HeroLiquidReveal>
         </div>
       </section>
 

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
+import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { getErrorMessage, getFieldErrors } from '../api'
 import { useAuth } from '../auth/useAuth'
 import { AuthLayout } from '../components/SiteLayout'
@@ -43,13 +43,13 @@ function resetAuthCircleRepulsion(event) {
 }
 
 const registerFields = [
-  { name: 'name', label: 'Full name', placeholder: 'Your full name', icon: 'user', type: 'text', autoComplete: 'name' },
-  { name: 'national_number', label: 'National number', placeholder: '1234567890', icon: 'id-card', type: 'text', inputMode: 'numeric' },
+  { name: 'name', label: 'Full name', placeholder: 'e.g. Dana Ahmad', icon: 'user', type: 'text', autoComplete: 'name' },
+  { name: 'national_number', label: 'National number', placeholder: 'e.g. 1234567890', icon: 'id-card', type: 'text', inputMode: 'numeric', autoComplete: 'off' },
   { name: 'date_of_birth', label: 'Date of birth', icon: 'calendar', type: 'date', autoComplete: 'bday' },
-  { name: 'email', label: 'Email', placeholder: 'you@example.com', icon: 'envelope', type: 'email', autoComplete: 'email' },
-  { name: 'phone', label: 'Phone number', placeholder: '+962 7X XXX XXXX', icon: 'phone', type: 'tel', autoComplete: 'tel' },
-  { name: 'password', label: 'Password', placeholder: 'Create a password', icon: 'lock', type: 'password', autoComplete: 'new-password' },
-  { name: 'password_confirmation', label: 'Confirm password', placeholder: 'Confirm your password', icon: 'lock', type: 'password', autoComplete: 'new-password' },
+  { name: 'email', label: 'Email', placeholder: 'e.g. name@example.com', icon: 'envelope', type: 'email', autoComplete: 'email' },
+  { name: 'phone', label: 'Phone number', placeholder: 'e.g. +962 7X XXX XXXX', icon: 'phone', type: 'tel', autoComplete: 'tel' },
+  { name: 'password', label: 'Password', placeholder: 'Choose a password (8+ characters)', icon: 'lock', type: 'password', autoComplete: 'new-password' },
+  { name: 'password_confirmation', label: 'Confirm password', placeholder: 'Type the same password again', icon: 'lock', type: 'password', autoComplete: 'new-password' },
 ]
 
 function FloatingIcons() {
@@ -63,6 +63,7 @@ function FloatingIcons() {
 
 export default function PatientAuthPage() {
   const { mode } = useParams()
+  const location = useLocation()
   const navigate = useNavigate()
   const { login, register } = useAuth()
   const isRegister = mode === 'register'
@@ -112,7 +113,7 @@ export default function PatientAuthPage() {
 
     try {
       await register(Object.fromEntries(new FormData(form)))
-      navigate('/find-scan')
+      navigate('/patient/login', { replace: true, state: { registered: true } })
     } catch (error) {
       setRegisterError(getErrorMessage(error, 'Could not create your account. Please try again.'))
       setRegisterFieldErrors(getFieldErrors(error))
@@ -137,6 +138,7 @@ export default function PatientAuthPage() {
           >
             <Link to="/" className="auth-brand" aria-label="ScanJO home"><div className="logo-text">Scan<span>JO</span></div><div className="logo-mark"><i className="fas fa-stethoscope" /></div></Link>
             <div className="tagline"><i className="fas fa-circle-radiation" /> Create your account and make your healthcare journey clearer.</div>
+            <p className="auth-input-hint">Enter your own details. Any “e.g.” text is only an example and will not be submitted.</p>
             {registerError && <p className="auth-form-error" role="alert">{registerError}</p>}
             <form id="signupForm" onSubmit={submitRegister}>
               <div className="auth-form-grid">
@@ -174,16 +176,17 @@ export default function PatientAuthPage() {
           >
             <Link to="/" className="auth-brand" aria-label="ScanJO home"><div className="logo-text">Scan<span>JO</span></div><div className="logo-mark"><i className="fas fa-stethoscope" /></div></Link>
             <div className="tagline"><i className="fas fa-circle-radiation" /> Your health, simplified. Sign in to continue your healthcare journey.</div>
+            {location.state?.registered && <p className="auth-form-success" role="status">Account created successfully. Please log in to continue.</p>}
             {loginError && <p className="auth-form-error" role="alert">{loginError}</p>}
             <form id="loginForm" onSubmit={submitLogin}>
               <div className="form-group">
                 <label htmlFor="login-email">Email or Patient ID</label>
-                <div className="input-wrapper"><i className="fas fa-envelope" /><input type="email" id="login-email" name="email" placeholder="you@example.com" autoComplete="email" required /></div>
+                <div className="input-wrapper"><i className="fas fa-envelope" /><input type="email" id="login-email" name="email" placeholder="e.g. name@example.com" autoComplete="email" required /></div>
                 {loginFieldErrors.email && <small className="field-error" role="alert">{loginFieldErrors.email[0]}</small>}
               </div>
               <div className="form-group">
                 <label htmlFor="login-password">Password</label>
-                <div className="input-wrapper"><i className="fas fa-lock" /><input type="password" id="login-password" name="password" placeholder="••••••••" autoComplete="current-password" required /></div>
+                <div className="input-wrapper"><i className="fas fa-lock" /><input type="password" id="login-password" name="password" placeholder="Enter your password" autoComplete="current-password" required /></div>
                 {loginFieldErrors.password && <small className="field-error" role="alert">{loginFieldErrors.password[0]}</small>}
               </div>
               <div className="form-options">
