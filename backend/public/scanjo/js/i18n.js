@@ -98,14 +98,17 @@
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     let node;
     while ((node = walker.nextNode())) {
-      if (!originals.has(node)) originals.set(node, node.nodeValue);
-      const original = originals.get(node);
+      const current = node.nodeValue;
+      const previous = originals.get(node);
+      const original = previous && current === previous.translated ? previous.original : current;
       const trimmed = original.replace(/\s+/g, ' ').trim();
       if (!trimmed) continue;
       const translated = english ? trimmed : (window.i18next?.t(trimmed) || translations[trimmed] || trimmed);
       const leading = original.match(/^\s*/)?.[0] || '';
       const trailing = original.match(/\s*$/)?.[0] || '';
-      node.nodeValue = `${leading}${translated}${trailing}`;
+      const translatedValue = `${leading}${translated}${trailing}`;
+      originals.set(node, { original, translated: translatedValue });
+      if (current !== translatedValue) node.nodeValue = translatedValue;
     }
   }
 
