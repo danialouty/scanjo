@@ -60,7 +60,7 @@ export default function FindScansPage() {
         <div className="container intro-content">
           <div className="intro-text">
             <h1>Find Your Scan</h1>
-            <p>Discover medical centers that offer the scan or procedure you need. Explore equipment availability and find your next step with confidence.</p>
+            <p>Find Jordanian medical centers that list the scan or procedure you need. Contact the center to confirm current appointment availability.</p>
           </div>
           <div className="intro-illustration"><div className="pulse-ring" /><i className="fa-solid fa-wave-square" /></div>
         </div>
@@ -82,7 +82,7 @@ export default function FindScansPage() {
                 <label htmlFor="procedure">Procedure</label>
                 <div className="input-icon"><i className="fa-solid fa-list" /><select key={`${query}-${results.procedures.length}`} id="procedure" name="procedure_id" defaultValue={filters.procedure_id || ''}><option value="">Any procedure</option>{results.procedures.map((procedure) => <option key={procedure.id} value={procedure.id}>{procedure.name}</option>)}</select></div>
               </div>
-              <button type="submit" className="btn-search"><i className="fa-solid fa-magnifying-glass" /> Find Available Centers</button>
+              <button type="submit" className="btn-search"><i className="fa-solid fa-magnifying-glass" /> Find Centers</button>
             </form>
           </div>
         </div>
@@ -91,7 +91,7 @@ export default function FindScansPage() {
       <section id="searchResults" className="results-section" aria-live="polite">
         <div className="container">
           <div className="results-heading">
-            <div><span className="results-label">LIVE RESULTS</span><h2>Available centers</h2></div>
+            <div><span className="results-label">SCAN PROVIDERS</span><h2>Centers offering scans</h2></div>
             <p>{loading ? 'Loading…' : `${results.total} results found`}</p>
           </div>
           {error && <p className="error-message" role="alert">{error}</p>}
@@ -105,19 +105,21 @@ export default function FindScansPage() {
                     <div className="device-visual-overlay"><strong>About this device</strong><p>{device.description || 'Medical imaging equipment available at this center.'}</p></div>
                   </div>
                   <div className="result-card-top">
-                    <div><span className="availability"><i className="fa-solid fa-circle" /> Available appointments</span><h3>{center.name}</h3><p className="result-location"><i className="fa-solid fa-location-dot" /> {center.city}{center.address ? `, ${center.address}` : ''}</p></div>
+                    <div><span className={`availability ${result.available_slots_count ? '' : 'availability-unconfirmed'}`}><i className="fa-solid fa-circle" /> {result.available_slots_count ? `${result.available_slots_count} appointment slots` : 'Contact center to confirm availability'}</span><h3>{center.name}</h3><p className="result-location"><i className="fa-solid fa-location-dot" /> {center.city}{center.address ? `, ${center.address}` : ''}</p>{center.phone && <p className="result-location"><i className="fa-solid fa-phone" /> {center.phone}</p>}</div>
                     <span className="scan-badge">{device.type}</span>
                   </div>
                   <div className="device-details"><div className="device-detail"><span>Device name</span><strong>{device.name}</strong></div></div>
                   <div className="preparation"><strong><i className="fa-solid fa-clipboard-check" /> Preparation instructions</strong><p>{device.preparation_instructions || 'Ask the center about preparation instructions for your appointment.'}</p></div>
                   <div className="result-actions">
-                    <Link className="result-action" to={`/discover-centers?search=${encodeURIComponent(center.name)}`}>View center details <span>↗</span></Link>
-                    <Link className="booking-action" to={`/device-info/${result.id}`}><i className="fa-solid fa-calendar-check" /> Book this device</Link>
+                    <Link className="result-action" to={`/centers/${center.id}`}>View center details <span>↗</span></Link>
+                    {result.available_slots_count > 0
+                      ? <Link className="booking-action" to={`/device-info/${result.id}`}><i className="fa-solid fa-calendar-check" /> Book this device</Link>
+                      : <Link className="booking-action" to={`/device-info/${result.id}`}><i className="fa-solid fa-circle-info" /> View service details</Link>}
                   </div>
                 </article>
               )
             })}
-            {!loading && !error && results.data.length === 0 && <p className="empty-state">No available appointments match these filters. Try a different city or search term.</p>}
+            {!loading && !error && results.data.length === 0 && <p className="empty-state">No centers match these filters. Try a different city or search term.</p>}
           </div>
           <Pagination currentPage={results.current_page} lastPage={results.last_page} query={query} />
         </div>

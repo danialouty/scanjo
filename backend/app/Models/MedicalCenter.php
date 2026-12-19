@@ -12,7 +12,7 @@ class MedicalCenter extends Model
     /** @use HasFactory<\Database\Factories\MedicalCenterFactory> */
     use HasFactory;
 
-    protected $fillable = ['name', 'city', 'address', 'phone', 'email', 'latitude', 'longitude', 'description'];
+    protected $fillable = ['name', 'city', 'address', 'phone', 'email', 'latitude', 'longitude', 'description', 'image_url', 'website_url'];
 
     public function centerDevices(): HasMany { return $this->hasMany(CenterDevice::class); }
     public function devices(): BelongsToMany
@@ -22,7 +22,7 @@ class MedicalCenter extends Model
     public function centerProcedures(): HasMany { return $this->hasMany(CenterProcedure::class); }
     public function procedures(): BelongsToMany
     {
-        return $this->belongsToMany(MedicalProcedure::class, 'center_procedures')->withPivot('id')->withTimestamps();
+        return $this->belongsToMany(MedicalProcedure::class, 'center_procedures')->withPivot(['id', 'full_price', 'deposit_percentage'])->withTimestamps();
     }
     public function admins(): HasMany { return $this->hasMany(CenterAdmin::class); }
     public function adminUsers(): BelongsToMany

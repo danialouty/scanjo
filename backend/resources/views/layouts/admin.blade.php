@@ -5,16 +5,31 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'لوحة الإدارة') · {{ config('app.name', 'Masterpiece') }}</title>
-    <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
-        :root { color-scheme: light; }
-        body { background: #eef4f9; font-family: Figtree, Tahoma, sans-serif; }
-        .admin-card { border: 1px solid #e4edf5; border-radius: 1.5rem; background: #fff; box-shadow: 0 4px 14px rgba(38, 74, 110, .07); }
+        :root { color-scheme: light; --scanjo-blue: #2563eb; --scanjo-navy: #111827; --scanjo-light: #eff6ff; }
+        body { background: #f7f9fc; color: var(--scanjo-navy); font-family: 'DM Sans', Tahoma, sans-serif; }
+        .admin-card { border: 1px solid #e5eaf2; border-radius: 1.35rem; background: #fff; box-shadow: 0 8px 28px rgba(17, 24, 39, .045); }
         .admin-nav-link { display:flex; align-items:center; gap:.8rem; border-radius:0 999px 999px 0; padding:.85rem 1rem; color:#344256; font-weight:600; transition:.15s; }
-        .admin-nav-link:hover, .admin-nav-link.active { background:#e2f3fd; color:#0089dc; }
+        .admin-nav-link:hover, .admin-nav-link.active { background:#eff6ff; color:#2563eb; }
         .admin-nav-link svg { width:1.3rem; height:1.3rem; flex:none; }
+        .admin-brand { display:flex; align-items:center; gap:.75rem; }
+        .admin-brand-name { color:#111827; font:700 1.65rem/1 'Space Grotesk', 'DM Sans', sans-serif; letter-spacing:-.07em; }
+        .admin-brand-name span { color:#2563eb; }
+        .admin-brand-mark { display:grid; width:2.55rem; height:2.55rem; place-items:center; border:1px solid #dbeafe; border-radius:.85rem; background:#eff6ff; color:#2563eb; }
+        .admin-brand-mark svg { width:1.55rem; height:1.55rem; }
+        .text-sky-500,.text-sky-600,.text-sky-700,.text-indigo-600,.text-violet-600 { color:#2563eb!important; }
+        .bg-sky-500,.bg-sky-600,.bg-indigo-600 { background-color:#2563eb!important; }
+        .bg-sky-50,.bg-sky-100,.bg-violet-50 { background-color:#eff6ff!important; }
+        .border-sky-200 { border-color:#bfdbfe!important; }
+        .focus\:border-indigo-500:focus { border-color:#2563eb!important; }
+        .focus\:ring-indigo-500:focus { --tw-ring-color:#2563eb!important; }
+        .hover\:bg-sky-700:hover,.hover\:bg-sky-500:hover,.hover\:bg-indigo-500:hover { background-color:#1d4ed8!important; }
+        .hover\:text-sky-900:hover,.hover\:text-sky-800:hover { color:#1e40af!important; }
+        .focus\:ring-sky-500:focus { --tw-ring-color:#2563eb!important; }
         [x-cloak] { display:none!important; }
     </style>
 </head>
@@ -22,8 +37,9 @@
     <div x-data="{ sidebarOpen: false }" class="min-h-screen">
         <div x-show="sidebarOpen" x-cloak @click="sidebarOpen=false" class="fixed inset-0 z-40 bg-slate-900/40 lg:hidden"></div>
         <aside :class="sidebarOpen ? 'translate-x-0' : 'translate-x-full'" class="fixed inset-y-0 right-0 z-50 flex w-72 flex-col rounded-l-[2rem] bg-white shadow-xl transition-transform duration-200 lg:translate-x-0 lg:my-4 lg:mr-4 lg:h-[calc(100vh-2rem)] lg:rounded-[1.7rem]">
-            <a href="{{ route('dashboard') }}" class="flex h-24 items-center gap-3 px-6">
-                <span><strong class="block text-2xl font-black tracking-tight text-slate-900"><span class="text-sky-600">SCAN</span> JO</strong><small class="text-slate-500">لوحة الإدارة الطبية</small></span>
+            <a href="{{ route('dashboard') }}" class="admin-brand h-24 px-6">
+                <span class="admin-brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v6a4 4 0 0 0 8 0V3M4 3h4M12 3h4M10 13v2a5 5 0 0 0 10 0v-1"/><circle cx="20" cy="12" r="1.5"/></svg></span>
+                <span><strong class="admin-brand-name block">Scan<span>JO</span></strong><small class="text-slate-500">لوحة الإدارة الطبية</small></span>
             </a>
             <nav class="flex-1 space-y-1 overflow-y-auto py-4" aria-label="التنقل الرئيسي">
                 <p class="px-7 pb-2 pt-3 text-xs font-bold tracking-wide text-slate-400">الرئيسية</p>

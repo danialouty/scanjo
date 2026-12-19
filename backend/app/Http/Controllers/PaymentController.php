@@ -20,17 +20,21 @@ class PaymentController extends Controller
             'payment_method' => ['sometimes', 'string', 'max:255'],
         ]);
 
-        return Payment::query()
+        $query = Payment::query()
             ->with([
                 'appointment:id,patient_id,appointment_slot_id,medical_procedure_id,status',
-                'appointment.patient:id,user_id,national_number',
-                'appointment.patient.user:id,name,email',
+                'appointment.patient:id,user_id',
+                'appointment.patient.user:id,name',
                 'appointment.procedure:id,name',
                 'appointment.slot:id,center_device_id,starts_at,ends_at',
                 'appointment.slot.centerDevice:id,medical_center_id,medical_device_id',
                 'appointment.slot.centerDevice.medicalCenter:id,name',
             ])
-            ->when($filters['status'] ?? null, fn ($query, string $status) => $query->where('status', $status))
+            ->when($filters['status'] ?? null, fn ($query, string $status) => $query->where('status', $status));
+
+        $this->scopeCenterAdmin($request, $query);
+
+        return $query
             ->when($filters['date_from'] ?? null, fn ($query, string $date) => $query->whereDate('created_at', '>=', $date))
             ->when($filters['date_to'] ?? null, fn ($query, string $date) => $query->whereDate('created_at', '<=', $date))
             ->when($filters['payment_method'] ?? null, fn ($query, string $method) => $query->where('payment_method', $method))
@@ -47,12 +51,25 @@ class PaymentController extends Controller
             ->paginate(15);
     }
 
-    public function show(Payment $payment): JsonResponse
+    public function show(Request $request, Payment $payment): JsonResponse
     {
+        if ($request->user()->role !== 'super_admin') {
+            $payment->loadMissing('appointment.slot.centerDevice');
+            abort_unless($request->user()->managedMedicalCenters()->whereKey($payment->appointment->slot->centerDevice->medical_center_id)->exists(), 403);
+        }
+
         return response()->json(['data' => $payment->load([
             'appointment.patient.user',
             'appointment.procedure',
             'appointment.slot.centerDevice.medicalCenter',
         ])]);
+    }
+
+    private function scopeCenterAdmin(Request $request, $query): void
+    {
+        if ($request->user()->role === 'super_admin') return;
+        $centerIds = $request->user()->managedMedicalCenters()->pluck('medical_centers.id');
+        abort_if($centerIds->isEmpty(), 403, 'No medical center is assigned to this account.');
+        $query->whereHas('appointment.slot.centerDevice', fn ($devices) => $devices->whereIn('medical_center_id', $centerIds));
     }
 }

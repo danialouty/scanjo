@@ -20,6 +20,10 @@ class PublicSiteController extends Controller
             'center_id' => ['sometimes', 'nullable', 'integer', 'exists:medical_centers,id'],
         ]);
 
+        $publicCenterIds = MedicalCenter::query()
+            ->where('name', 'not like', 'مركز طبي تجريبي %')
+            ->pluck('id');
+
         $results = CenterDevice::query()
             ->with([
                 'medicalCenter:id,name,city,address,phone,email,latitude,longitude',
@@ -27,8 +31,9 @@ class PublicSiteController extends Controller
                 'medicalDevice.procedures:id,name',
                 'appointmentSlots' => fn ($slots) => $slots->where('status', 'available')->where('starts_at', '>', now())->orderBy('starts_at'),
             ])
-            ->where('status', 'available')
-            ->whereHas('appointmentSlots', fn ($slots) => $slots->where('status', 'available')->where('starts_at', '>', now()))
+            ->withCount(['appointmentSlots as available_slots_count' => fn ($slots) => $slots->where('status', 'available')->where('starts_at', '>', now())])
+            ->where('status', '!=', 'maintenance')
+            ->whereIn('medical_center_id', $publicCenterIds)
             ->when($filters['search'] ?? null, fn ($query, string $search) => $query->where(function ($query) use ($search) {
                 $query->whereHas('medicalDevice', fn ($devices) => $devices
                     ->where('name', 'like', "%{$search}%")
@@ -48,8 +53,11 @@ class PublicSiteController extends Controller
             ->paginate(12)
             ->withQueryString();
 
-        $cities = MedicalCenter::query()->whereNotNull('city')->distinct()->orderBy('city')->pluck('city');
-        $procedures = MedicalProcedure::query()->orderBy('name')->get(['id', 'name']);
+        $cities = MedicalCenter::query()->whereIn('id', $publicCenterIds)->whereNotNull('city')->distinct()->orderBy('city')->pluck('city');
+        $procedures = MedicalProcedure::query()
+            ->whereHas('centers', fn ($centers) => $centers->whereIn('medical_centers.id', $publicCenterIds))
+            ->orderBy('name')
+            ->get(['id', 'name']);
 
         return response()->json([
             'data' => $results->getCollection()->map(fn (CenterDevice $result) => [
@@ -59,7 +67,9 @@ class PublicSiteController extends Controller
                     'name' => $result->medicalCenter->name,
                     'city' => $result->medicalCenter->city,
                     'address' => $result->medicalCenter->address,
+                    'phone' => $result->medicalCenter->phone,
                 ],
+                'available_slots_count' => $result->available_slots_count,
                 'medical_device' => [
                     'name' => $result->medicalDevice->name,
                     'type' => $result->medicalDevice->type,
@@ -86,6 +96,7 @@ class PublicSiteController extends Controller
         ]);
 
         $centers = MedicalCenter::query()
+            ->where('name', 'not like', 'مركز طبي تجريبي %')
             ->with(['procedures:id,name'])
             ->withCount([
                 'centerDevices as available_devices_count' => fn ($devices) => $devices->where('status', 'available'),
@@ -107,8 +118,11 @@ class PublicSiteController extends Controller
             ->paginate(9)
             ->withQueryString();
 
-        $cities = MedicalCenter::query()->whereNotNull('city')->distinct()->orderBy('city')->pluck('city');
-        $procedures = MedicalProcedure::query()->orderBy('name')->get(['id', 'name']);
+        $cities = MedicalCenter::query()->where('name', 'not like', 'مركز طبي تجريبي %')->whereNotNull('city')->distinct()->orderBy('city')->pluck('city');
+        $procedures = MedicalProcedure::query()
+            ->whereHas('centers', fn ($centers) => $centers->where('name', 'not like', 'مركز طبي تجريبي %'))
+            ->orderBy('name')
+            ->get(['id', 'name']);
 
         return response()->json([
             'data' => $centers->getCollection()->map(fn (MedicalCenter $center) => [
@@ -130,6 +144,31 @@ class PublicSiteController extends Controller
             'cities' => $cities,
             'procedures' => $procedures,
             'filters' => $filters,
+        ]);
+    }
+
+    public function centerProfile(MedicalCenter $center): JsonResponse
+    {
+        $center->load([
+            'procedures:id,name,description',
+            'centerDevices' => fn ($devices) => $devices->where('status', '!=', 'maintenance'),
+            'centerDevices.medicalDevice:id,name,type,description',
+            'centerDevices.appointmentSlots' => fn ($slots) => $slots->where('status', 'available')->where('starts_at', '>', now())->orderBy('starts_at'),
+        ]);
+
+        return response()->json([
+            'center' => $center->only(['id', 'name', 'city', 'address', 'phone', 'email', 'description', 'latitude', 'longitude', 'image_url', 'website_url']),
+            'services' => $center->procedures->unique('id')->values()->map(fn ($procedure) => [
+                'id' => $procedure->id,
+                'name' => $procedure->name,
+                'description' => $procedure->description,
+            ]),
+            'devices' => $center->centerDevices->map(fn ($centerDevice) => [
+                'name' => $centerDevice->medicalDevice->name,
+                'type' => $centerDevice->medicalDevice->type,
+                'description' => $centerDevice->medicalDevice->description,
+                'available_slots_count' => $centerDevice->appointmentSlots->count(),
+            ])->values(),
         ]);
     }
 
@@ -185,12 +224,20 @@ class PublicSiteController extends Controller
             ->whereIn('id', $centerDevice->medicalCenter->procedures->pluck('id'))
             ->values();
 
+        $isGenericProcedure = fn (MedicalProcedure $procedure): bool => str_contains(mb_strtolower($procedure->name), 'diagnostic radiology')
+            || str_contains($procedure->name, 'الأشعة التشخيصية');
+        $specificProcedures = $procedures->reject($isGenericProcedure)->values();
+        if ($specificProcedures->isNotEmpty()) $procedures = $specificProcedures;
+
         $slots = $centerDevice->status === 'available'
             ? AppointmentSlot::query()->where('center_device_id', $centerDevice->id)
                 ->where('status', 'available')->where('starts_at', '>', now())->orderBy('starts_at')->get()
             : collect();
 
-        $selectedProcedureId = $request->integer('procedure_id') ?: $procedures->first()?->id;
+        $requestedProcedureId = $request->integer('procedure_id');
+        $selectedProcedureId = $procedures->contains('id', $requestedProcedureId)
+            ? $requestedProcedureId
+            : $procedures->first()?->id;
 
         return response()->json([
             'center_device' => [
@@ -209,10 +256,23 @@ class PublicSiteController extends Controller
                     'preparation_instructions' => $centerDevice->medicalDevice->preparation_instructions,
                 ],
             ],
-            'procedures' => $procedures->map(fn (MedicalProcedure $procedure) => [
-                'id' => $procedure->id,
-                'name' => $procedure->name,
-            ]),
+            'procedures' => $procedures->map(function (MedicalProcedure $procedure) use ($centerDevice, $isGenericProcedure): array {
+                $pricing = $centerDevice->medicalCenter->procedures->firstWhere('id', $procedure->id)?->pivot;
+                $fullPrice = $pricing?->full_price;
+                $depositPercentage = $pricing?->deposit_percentage;
+
+                return [
+                    'id' => $procedure->id,
+                    'name' => $procedure->name,
+                    'is_generic' => $isGenericProcedure($procedure),
+                    'full_price' => $fullPrice,
+                    'deposit_percentage' => $depositPercentage,
+                    'deposit_amount' => $fullPrice !== null && $depositPercentage !== null
+                        ? number_format((float) $fullPrice * (float) $depositPercentage / 100, 3, '.', '')
+                        : null,
+                    'currency' => 'JOD',
+                ];
+            }),
             'slots' => $slots            ->map(fn ($slot) => [
                 'id' => $slot->id,
                 'starts_at' => $slot->starts_at->toISOString(),

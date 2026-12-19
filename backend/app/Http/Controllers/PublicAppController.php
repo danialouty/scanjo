@@ -3,25 +3,20 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use Illuminate\View\View;
+use Illuminate\Http\RedirectResponse;
 
 class PublicAppController extends Controller
 {
-    public function show(Request $request): View
+    public function show(Request $request): RedirectResponse
     {
-        $path = $request->path();
+        $frontendUrl = rtrim(config('app.frontend_url', 'http://localhost:5173'), '/');
+        $path = trim($request->path(), '/');
+        $url = $frontendUrl.($path === '' ? '/' : '/'.$path);
 
-        $stylesheet = match (true) {
-            $path === 'find-scan' => 'findScan.css',
-            $path === 'discover-centers' => 'discoverCenters.css',
-            $path === 'compare-options' => 'compareOptions.css',
-            str_starts_with($path, 'device-info/') => 'device_info.css',
-            $path === 'understand-prescription' => 'prescription.css',
-            $path === 'patient/login' => 'login.css',
-            $path === 'patient/register' => 'signup.css',
-            default => 'landingpage.css',
-        };
+        if ($request->getQueryString()) {
+            $url .= '?'.$request->getQueryString();
+        }
 
-        return view('public.react-app', compact('stylesheet'));
+        return redirect()->away($url);
     }
 }

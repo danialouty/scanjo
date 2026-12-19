@@ -1,6 +1,6 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router-dom'
-import { getErrorMessage, getFieldErrors } from '../api'
+import { backendUrl, getErrorMessage, getFieldErrors } from '../api'
 import { useAuth } from '../auth/useAuth'
 import { AuthLayout } from '../components/SiteLayout'
 
@@ -65,7 +65,7 @@ export default function PatientAuthPage() {
   const { mode } = useParams()
   const location = useLocation()
   const navigate = useNavigate()
-  const { login, register } = useAuth()
+  const { user, authLoading, login, register } = useAuth()
   const isRegister = mode === 'register'
   const [loginError, setLoginError] = useState('')
   const [loginFieldErrors, setLoginFieldErrors] = useState({})
@@ -74,8 +74,40 @@ export default function PatientAuthPage() {
   const [registerFieldErrors, setRegisterFieldErrors] = useState({})
   const [registerSubmitting, setRegisterSubmitting] = useState(false)
 
+  useEffect(() => {
+    if (authLoading || !user) return
+
+    if (['admin', 'super_admin'].includes(user.role)) {
+      window.location.replace(`${backendUrl}/dashboard`)
+      return
+    }
+
+    navigate('/find-scan', { replace: true })
+  }, [authLoading, user, navigate])
+
   if (mode !== 'login' && mode !== 'register') {
     return <Navigate to="/patient/login" replace />
+  }
+
+  if (authLoading || user) {
+    const message = authLoading
+      ? 'Checking your sign-in…'
+      : ['admin', 'super_admin'].includes(user.role)
+        ? 'You are already signed in. Opening your dashboard…'
+        : 'You are already signed in. Taking you to ScanJO…'
+
+    return (
+      <AuthLayout>
+        <div className="auth-screen is-login">
+          <div className="auth-panels">
+            <section className="auth-panel login-panel is-active" role="status" aria-live="polite">
+              <Link to="/" className="auth-brand" aria-label="ScanJO home"><div className="logo-text">Scan<span>JO</span></div><div className="logo-mark"><i className="fas fa-stethoscope" /></div></Link>
+              <p className="tagline"><i className="fas fa-circle-radiation" /> {message}</p>
+            </section>
+          </div>
+        </div>
+      </AuthLayout>
+    )
   }
 
   function switchMode(nextMode) {
@@ -94,8 +126,12 @@ export default function PatientAuthPage() {
     const form = event.currentTarget
 
     try {
-      await login(Object.fromEntries(new FormData(form)))
-      navigate('/find-scan')
+      const signedInUser = await login(Object.fromEntries(new FormData(form)))
+      if (['admin', 'super_admin'].includes(signedInUser.role)) {
+        window.location.assign(`${backendUrl}/dashboard`)
+      } else {
+        navigate('/find-scan')
+      }
     } catch (error) {
       setLoginError(getErrorMessage(error, 'Could not sign in. Please try again.'))
       setLoginFieldErrors(getFieldErrors(error))
@@ -175,7 +211,7 @@ export default function PatientAuthPage() {
             inert={isRegister}
           >
             <Link to="/" className="auth-brand" aria-label="ScanJO home"><div className="logo-text">Scan<span>JO</span></div><div className="logo-mark"><i className="fas fa-stethoscope" /></div></Link>
-            <div className="tagline"><i className="fas fa-circle-radiation" /> Your health, simplified. Sign in to continue your healthcare journey.</div>
+            <div className="tagline"><i className="fas fa-circle-radiation" /> Your health, simplified. Sign in to continue to your ScanJO account.</div>
             {location.state?.registered && <p className="auth-form-success" role="status">Account created successfully. Please log in to continue.</p>}
             {loginError && <p className="auth-form-error" role="alert">{loginError}</p>}
             <form id="loginForm" onSubmit={submitLogin}>
@@ -198,7 +234,6 @@ export default function PatientAuthPage() {
                 <i className="fas fa-arrow-right" />
               </button>
               <p className="auth-switch"><span>Don't have an account?</span> <button type="button" className="auth-switch-button" onClick={() => switchMode('register')}>Create account</button></p>
-              <a href="/login" className="auth-admin-link"><i className="fas fa-user-shield" /> Admin login</a>
             </form>
           </section>
         </div>

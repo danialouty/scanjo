@@ -3,6 +3,7 @@
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\PatientPortalController;
+use App\Http\Controllers\StripeCheckoutController;
 use App\Http\Controllers\PublicAppController;
 use Illuminate\Support\Facades\Route;
 
@@ -22,11 +23,11 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::middleware(['auth', 'role:patient'])->group(function () {
-    Route::post('/patient/appointments', [PatientPortalController::class, 'bookAppointment'])->name('patient.appointments.store');
+    Route::post('/patient/appointments', [StripeCheckoutController::class, 'create'])->name('patient.appointments.store');
     Route::post('/patient/prescriptions', [PatientPortalController::class, 'uploadPrescription'])->name('patient.prescriptions.store');
 });
 
-Route::middleware(['auth', 'role:admin,super_admin'])->group(function () {
+Route::middleware(['auth', 'role:super_admin'])->group(function () {
     Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
     Route::view('/dashboard/medical-centers', 'admin.medical-centers.index')->name('admin.centers');
     Route::view('/dashboard/users', 'admin.users.index')->name('admin.users');

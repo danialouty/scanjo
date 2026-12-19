@@ -12,9 +12,9 @@ class Patient extends Model
     /** @use HasFactory<\Database\Factories\PatientFactory> */
     use HasFactory;
 
-    protected $fillable = ['user_id', 'national_number', 'phone', 'date_of_birth', 'sex', 'address'];
+    protected $fillable = ['user_id', 'national_number', 'phone', 'date_of_birth', 'sex', 'address', 'medical_conditions', 'surgeries', 'medications'];
 
-    protected function casts(): array { return ['date_of_birth' => 'date']; }
+    protected function casts(): array { return ['date_of_birth' => 'date', 'medical_conditions' => 'array', 'surgeries' => 'array', 'medications' => 'array']; }
 
     public function user(): BelongsTo { return $this->belongsTo(User::class); }
     public function appointments(): HasMany { return $this->hasMany(Appointment::class); }

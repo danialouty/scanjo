@@ -23,14 +23,18 @@ class AppointmentSlotController extends Controller
             'date_to' => ['sometimes', 'date'],
         ]);
 
-        return AppointmentSlot::query()
+        $query = AppointmentSlot::query()
             ->with([
                 'centerDevice.medicalCenter:id,name',
                 'centerDevice.medicalDevice:id,name,type',
-                'appointments.patient.user:id,name,email',
+                'appointments.patient.user:id,name',
                 'appointments.procedure:id,name',
             ])
-            ->when($filters['status'] ?? null, fn ($query, string $status) => $query->where('status', $status))
+            ->when($filters['status'] ?? null, fn ($query, string $status) => $query->where('status', $status));
+
+        $this->scopeCenterAdmin($request, $query);
+
+        return $query
             ->when($filters['center_device_id'] ?? null, fn ($query, int $id) => $query->where('center_device_id', $id))
             ->when($filters['center_id'] ?? null, fn ($query, int $id) => $query->whereHas('centerDevice', fn ($devices) => $devices->where('medical_center_id', $id)))
             ->when($filters['search'] ?? null, fn ($query, string $search) => $query->whereHas('centerDevice', fn ($devices) => $devices
@@ -51,6 +55,9 @@ class AppointmentSlotController extends Controller
             'status' => ['sometimes', Rule::in(['available', 'booked', 'blocked'])],
         ]);
 
+        $centerDevice = \App\Models\CenterDevice::query()->findOrFail($data['center_device_id']);
+        abort_unless($this->canManageCenter($request, $centerDevice->medical_center_id), 403);
+
         if ($this->hasOverlap($data['center_device_id'], $data['starts_at'], $data['ends_at'])) {
             return response()->json(['message' => 'This device already has an overlapping appointment slot.'], 409);
         }
@@ -58,8 +65,10 @@ class AppointmentSlotController extends Controller
         return response()->json(['data' => AppointmentSlot::create($data)->load('centerDevice.medicalCenter', 'centerDevice.medicalDevice')], 201);
     }
 
-    public function show(AppointmentSlot $appointmentSlot): JsonResponse
+    public function show(Request $request, AppointmentSlot $appointmentSlot): JsonResponse
     {
+        $appointmentSlot->loadMissing('centerDevice');
+        abort_unless($this->canManageCenter($request, $appointmentSlot->centerDevice->medical_center_id), 403);
         return response()->json(['data' => $appointmentSlot->load([
             'centerDevice.medicalCenter',
             'centerDevice.medicalDevice',
@@ -70,6 +79,8 @@ class AppointmentSlotController extends Controller
 
     public function update(Request $request, AppointmentSlot $appointmentSlot): JsonResponse
     {
+        $appointmentSlot->loadMissing('centerDevice');
+        abort_unless($this->canManageCenter($request, $appointmentSlot->centerDevice->medical_center_id), 403);
         $data = $request->validate([
             'center_device_id' => ['sometimes', 'required', 'integer', 'exists:center_devices,id'],
             'starts_at' => ['sometimes', 'required', 'date'],
@@ -99,8 +110,10 @@ class AppointmentSlotController extends Controller
         return response()->json(['data' => $appointmentSlot->fresh()->load('centerDevice.medicalCenter', 'centerDevice.medicalDevice')]);
     }
 
-    public function destroy(AppointmentSlot $appointmentSlot): Response|JsonResponse
+    public function destroy(Request $request, AppointmentSlot $appointmentSlot): Response|JsonResponse
     {
+        $appointmentSlot->loadMissing('centerDevice');
+        abort_unless($this->canManageCenter($request, $appointmentSlot->centerDevice->medical_center_id), 403);
         if ($appointmentSlot->appointments()->exists()) {
             return response()->json(['message' => 'A slot with appointments cannot be deleted.'], 409);
         }
@@ -118,5 +131,19 @@ class AppointmentSlotController extends Controller
             ->where('ends_at', '>', $startsAt)
             ->when($ignoreId, fn ($query) => $query->whereKeyNot($ignoreId))
             ->exists();
+    }
+
+    private function scopeCenterAdmin(Request $request, $query): void
+    {
+        if ($request->user()->role === 'super_admin') return;
+        $centerIds = $request->user()->managedMedicalCenters()->pluck('medical_centers.id');
+        abort_if($centerIds->isEmpty(), 403, 'No medical center is assigned to this account.');
+        $query->whereHas('centerDevice', fn ($devices) => $devices->whereIn('medical_center_id', $centerIds));
+    }
+
+    private function canManageCenter(Request $request, int $centerId): bool
+    {
+        return $request->user()->role === 'super_admin'
+            || $request->user()->managedMedicalCenters()->whereKey($centerId)->exists();
     }
 }

@@ -24,7 +24,11 @@ class PatientPortalController extends Controller
     public function login(Request $request): RedirectResponse|JsonResponse
     {
         if (Auth::guard('web')->check()) {
-            return response()->json(['message' => 'You are already signed in.'], 409);
+            if ($request->expectsJson()) {
+                return response()->json(['user' => Auth::guard('web')->user()]);
+            }
+
+            return redirect()->intended(route('public.find-scans'));
         }
 
         $credentials = $request->validate([
@@ -51,11 +55,11 @@ class PatientPortalController extends Controller
             throw ValidationException::withMessages(['email' => 'البريد الإلكتروني أو كلمة المرور غير صحيحة.']);
         }
 
-        if (Auth::guard('web')->user()->role !== 'patient') {
+        if (! in_array(Auth::guard('web')->user()->role, ['patient', 'admin', 'super_admin'], true)) {
             Auth::guard('web')->logout();
             RateLimiter::hit($key);
 
-            throw ValidationException::withMessages(['email' => 'هذا الدخول مخصص لحسابات المرضى. استخدمي صفحة دخول الإدارة لحساب الأدمن.']);
+            throw ValidationException::withMessages(['email' => 'لا يملك هذا الحساب صلاحية تسجيل الدخول.']);
         }
 
         RateLimiter::clear($key);
@@ -120,7 +124,7 @@ class PatientPortalController extends Controller
 
     public function profile(Request $request): JsonResponse
     {
-        $user = $request->user()->load('patient');
+        $user = $request->user()->load('patient.allergies');
 
         return response()->json([
             'user' => $user->only(['id', 'name', 'email', 'role']),
@@ -143,6 +147,14 @@ class PatientPortalController extends Controller
             'sex' => ['nullable', Rule::in(['male', 'female'])],
             'phone' => ['required', 'string', 'max:30'],
             'address' => ['nullable', 'string', 'max:255'],
+            'medical_conditions' => ['nullable', 'array', 'max:30'],
+            'medical_conditions.*' => ['required', 'string', 'max:255'],
+            'allergies' => ['nullable', 'array', 'max:30'],
+            'allergies.*' => ['required', 'string', 'max:255'],
+            'surgeries' => ['nullable', 'array', 'max:30'],
+            'surgeries.*' => ['required', 'string', 'max:255'],
+            'medications' => ['nullable', 'array', 'max:30'],
+            'medications.*' => ['required', 'string', 'max:255'],
             'current_password' => ['required_with:password', 'current_password'],
             'password' => ['nullable', 'string', 'min:8', 'confirmed'],
         ]);
@@ -161,12 +173,26 @@ class PatientPortalController extends Controller
                 'sex' => $data['sex'] ?? null,
                 'phone' => $data['phone'],
                 'address' => $data['address'] ?? null,
+                'medical_conditions' => $data['medical_conditions'] ?? $patient->medical_conditions ?? [],
+                'surgeries' => $data['surgeries'] ?? $patient->surgeries ?? [],
+                'medications' => $data['medications'] ?? $patient->medications ?? [],
             ])->save();
+
+            if (array_key_exists('allergies', $data)) {
+                $allergies = collect($data['allergies'] ?? [])
+                    ->map(fn (string $allergy) => trim($allergy))
+                    ->filter()
+                    ->unique(fn (string $allergy) => mb_strtolower($allergy))
+                    ->values();
+
+                $patient->allergies()->delete();
+                $patient->allergies()->createMany($allergies->map(fn (string $allergy) => ['allergy_name' => $allergy])->all());
+            }
         });
 
         return response()->json([
             'user' => $user->fresh()->only(['id', 'name', 'email', 'role']),
-            'patient' => $patient->fresh(),
+            'patient' => $patient->fresh()->load('allergies'),
         ]);
     }
 

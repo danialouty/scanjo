@@ -58,13 +58,38 @@ h1 { margin:12px 0 8px; font:600 clamp(36px,5vw,58px)/1.1 "Space Grotesk",sans-s
 .image-caption i { margin-right:5px; color:var(--accent); }
 .booking-panel { display:grid; grid-template-columns:.8fr 1.2fr; gap:30px; margin-top:42px; padding:30px; border:1px solid var(--border); border-radius:20px; background:rgba(249,250,255,.9); box-shadow:0 14px 34px rgba(23,27,47,.07); }
 .booking-panel h2 { margin:8px 0 5px; font:600 25px "Space Grotesk",sans-serif; }
-.booking-panel form { display:grid; gap:13px; }
-.form-row { display:grid; grid-template-columns:1fr 1fr; gap:13px; }
+.booking-panel form { display:grid; gap:15px; min-width:0; }
+.form-row { display:grid; grid-template-columns:1fr 1fr; align-items:start; gap:13px; }
 .form-row label { display:grid; gap:6px; color:var(--ink); font-size:11px; font-weight:700; }
-.form-row input,.form-row select { width:100%; padding:11px 12px; border:1px solid #cbd4e7; border-radius:10px; outline:0; background:white; color:var(--ink); font-size:13px; }
+.form-row input,.form-row select { width:100%; min-height:46px; align-self:start; padding:11px 12px; border:1px solid #cbd4e7; border-radius:10px; outline:0; background:white; color:var(--ink); font-size:13px; }
 .form-row input:focus,.form-row select:focus { border-color:var(--accent); box-shadow:0 0 0 4px rgba(36,95,212,.12); }
-.confirm-button { min-height:44px; background:var(--accent); font-size:11px; }
+.booking-slot-picker { display:grid; min-width:0; gap:9px; }
+.booking-field-label { color:var(--ink); font-size:11px; font-weight:700; }
+.booking-day-list,.booking-time-list { display:flex; flex-wrap:wrap; gap:8px; }
+.booking-day,.booking-time { border:1px solid #cbd4e7; background:#fff; color:var(--ink); cursor:pointer; transition:border-color .16s ease,background .16s ease,box-shadow .16s ease,transform .16s ease; }
+.booking-day { display:grid; min-width:88px; gap:1px; padding:8px 10px; border-radius:12px; text-align:start; }
+.booking-day span,.booking-day small { color:var(--muted); font-size:10px; font-weight:500; }
+.booking-day strong { font-size:12px; }
+.booking-day:hover,.booking-time:hover { border-color:var(--accent); transform:translateY(-1px); }
+.booking-day.is-selected,.booking-time.is-selected { border-color:var(--accent); background:#eff6ff; box-shadow:0 0 0 2px rgba(37,99,235,.12); color:#1d4ed8; }
+.booking-time { display:inline-flex; align-items:center; gap:7px; padding:8px 11px; border-radius:999px; font-size:12px; font-weight:700; }
+.booking-time i { color:var(--accent); }
+.demo-availability-note { display:flex; align-items:flex-start; gap:8px; padding:10px 12px; border:1px solid #fde68a; border-radius:11px; background:#fffbeb; color:#854d0e !important; font-size:11px !important; }
+.demo-availability-note i { margin-top:3px; }
+.deposit-summary { display:grid; gap:5px; }
+.deposit-summary strong { color:var(--ink); font-size:14px; }
+.deposit-summary span { display:block; }
+.deposit-summary .online-payment-only { margin-top:5px; color:#1d4ed8; font-weight:700; }
+.test-payment-note { color:#64748b; font-size:11px; }
+.booking-notes { display:grid; gap:6px; color:var(--ink); font-size:11px; font-weight:700; }
+.booking-notes textarea { width:100%; min-height:84px; resize:vertical; padding:11px 12px; border:1px solid #cbd4e7; border-radius:10px; outline:0; background:#fff; color:var(--ink); font:400 13px/1.5 "DM Sans",sans-serif; }
+.booking-notes textarea:focus { border-color:var(--accent); box-shadow:0 0 0 4px rgba(36,95,212,.12); }
+.booking-error { color:#a12626 !important; font-weight:600; }
+.booking-empty { padding:12px 14px; border:1px dashed #cbd4e7; border-radius:11px; background:rgba(255,255,255,.65); }
+.booking-empty a { color:var(--accent); font-weight:700; text-decoration:underline; }
+.confirm-button { min-height:48px; padding:0 18px; background:var(--accent); font-size:12px; }
 .confirm-button:hover { background:#1d4eaf; }
+.deposit-summary { padding:11px 13px; border:1px solid #bfdbfe; border-radius:12px; background:#eff6ff; color:#334155 !important; }
 .confirmation { grid-column:1 / -1; padding:14px; border-radius:10px; background:#dcebdc; color:#397144 !important; font-weight:700; }
 .confirmation i { margin-right:6px; }
 .footer { padding:24px 8%; background:var(--ink); color:var(--white); }
@@ -81,5 +106,6 @@ h1 { margin:12px 0 8px; font:600 clamp(36px,5vw,58px)/1.1 "Space Grotesk",sans-s
   .device-page { padding-top:34px; }
   .information-grid,.form-row { grid-template-columns:1fr; }
   .booking-panel { padding:22px; }
+  .booking-day { min-width:calc(33.333% - 6px); }
   .footer-bottom { align-items:flex-start; flex-direction:column; }
 }

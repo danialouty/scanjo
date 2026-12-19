@@ -1,16 +1,21 @@
-import { useEffect, useLayoutEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { getErrorMessage } from '../api'
 import { useAuth } from '../auth/useAuth'
+import SiteFooter from './SiteFooter'
 
 const stylesByPath = [
   [/^\/find-scan\/?$/, 'findScan.css'],
   [/^\/discover-centers\/?$/, 'discoverCenters.css'],
+  [/^\/centers\/\d+\/?$/, 'center-profile.css'],
   [/^\/compare-options\/?$/, 'compareOptions.css'],
   [/^\/device-info\/\d+\/?$/, 'device_info.css'],
+  [/^\/center\/manage\/?$/, 'center-management.css'],
+  [/^\/checkout-result\/?$/, 'center-management.css'],
   [/^\/understand-prescription\/?$/, 'prescription.css'],
   [/^\/patient\/(?:login|register)\/?$/, 'patient-auth.css'],
   [/^\/patient\/profile\/?$/, 'profile.css'],
+  [/^\/patient\/settings\/?$/, 'profile.css'],
 ]
 
 function PageStyles() {
@@ -18,6 +23,7 @@ function PageStyles() {
 
   useLayoutEffect(() => {
     const stylesheet = stylesByPath.find(([pattern]) => pattern.test(pathname))?.[1] ?? 'landingpage.css'
+    const needsSharedShellStyles = /^\/(?:centers\/\d+|center\/manage|checkout-result)\/?$/.test(pathname)
     let link = document.getElementById('page-style')
 
     if (!link) {
@@ -27,13 +33,31 @@ function PageStyles() {
       document.head.append(link)
     }
 
+    let shellStyles = document.getElementById('site-shell-style')
+    if (needsSharedShellStyles) {
+      if (!shellStyles) {
+        shellStyles = document.createElement('link')
+        shellStyles.id = 'site-shell-style'
+        shellStyles.rel = 'stylesheet'
+      }
+      shellStyles.href = '/scanjo/styles/landingpage.css'
+      document.head.append(shellStyles)
+    } else {
+      shellStyles?.remove()
+    }
+
     link.href = `/scanjo/styles/${stylesheet}`
+    document.head.append(link)
     document.title = pathname.startsWith('/patient/login')
       ? 'ScanJO · Sign in'
       : pathname.startsWith('/patient/register')
         ? 'ScanJO · Create account'
         : pathname.startsWith('/patient/profile')
           ? 'ScanJO · Profile'
+          : pathname.startsWith('/patient/settings')
+            ? 'ScanJO · Settings'
+        : /^\/centers\/\d+\/?$/.test(pathname)
+          ? 'ScanJO · Center profile'
         : 'ScanJO | Healthcare made simple'
 
     if (window.scanJoTranslatePage) {
@@ -79,9 +103,31 @@ function LanguageButton({ floating = false }) {
 function Header() {
   const { user, logout, authError, clearAuthError } = useAuth()
   const [logoutError, setLogoutError] = useState('')
+  const [profileMenuOpen, setProfileMenuOpen] = useState(false)
+  const profileMenuRef = useRef(null)
   const userInitial = Array.from(user?.name?.trim() || '?')[0].toLocaleUpperCase()
 
+  useEffect(() => {
+    if (!profileMenuOpen) return undefined
+
+    function closeOnOutsideClick(event) {
+      if (!profileMenuRef.current?.contains(event.target)) setProfileMenuOpen(false)
+    }
+
+    function closeOnEscape(event) {
+      if (event.key === 'Escape') setProfileMenuOpen(false)
+    }
+
+    document.addEventListener('pointerdown', closeOnOutsideClick)
+    document.addEventListener('keydown', closeOnEscape)
+    return () => {
+      document.removeEventListener('pointerdown', closeOnOutsideClick)
+      document.removeEventListener('keydown', closeOnEscape)
+    }
+  }, [profileMenuOpen])
+
   async function handleLogout() {
+    setProfileMenuOpen(false)
     setLogoutError('')
     clearAuthError()
     try {
@@ -116,8 +162,32 @@ function Header() {
             <LanguageButton />
             {user
               ? user.role === 'patient'
-                ? <Link to="/patient/profile" className="nav-button nav-profile"><span className="nav-profile-avatar" aria-hidden="true">{userInitial}</span>Profile</Link>
-                : <button className="nav-button" type="button" onClick={handleLogout}>Sign out</button>
+                ? <div className="nav-profile-menu" ref={profileMenuRef}>
+                    <button
+                      className="nav-button nav-profile nav-profile-trigger"
+                      type="button"
+                      aria-haspopup="menu"
+                      aria-expanded={profileMenuOpen}
+                      aria-label="Open profile menu"
+                      onClick={() => setProfileMenuOpen((open) => !open)}
+                    >
+                      <span className="nav-profile-avatar" aria-hidden="true">{userInitial}</span>
+                      <span>Profile</span>
+                      <i className="fa-solid fa-chevron-down nav-profile-caret" aria-hidden="true" />
+                    </button>
+                    {profileMenuOpen && <div className="nav-profile-dropdown" role="menu">
+                      <Link to="/patient/profile" role="menuitem" onClick={() => setProfileMenuOpen(false)}>
+                        <i className="fa-regular fa-user" aria-hidden="true" />Profile
+                      </Link>
+                      <Link to="/patient/settings" role="menuitem" onClick={() => setProfileMenuOpen(false)}>
+                        <i className="fa-solid fa-gear" aria-hidden="true" />Settings
+                      </Link>
+                      <button type="button" role="menuitem" onClick={handleLogout}>
+                        <i className="fa-solid fa-arrow-right-from-bracket" aria-hidden="true" />Logout
+                      </button>
+                    </div>}
+                  </div>
+                : <><Link to="/center/manage" className="nav-login">Center schedule</Link><button className="nav-button" type="button" onClick={handleLogout}>Sign out</button></>
               : <>
                   <Link to="/patient/login" className="nav-login">Log in</Link>
                   <Link to="/patient/register" className="nav-button nav-signup">Sign up</Link>
@@ -129,47 +199,14 @@ function Header() {
   )
 }
 
-function Footer({ description = 'Care that feels clear. Find your next step with confidence.' }) {
-  return (
-    <footer className="footer">
-      <div className="footer-main">
-        <div className="footer-brand">
-          <Link to="/" className="logo">Scan<span>JO</span></Link>
-          <p>{description}</p>
-        </div>
-        <div className="footer-column">
-          <h2>Explore</h2>
-          <Link to="/">Home</Link>
-          <Link to="/find-scan">Find a scan</Link>
-          <Link to="/#about-us">About us</Link>
-          <Link to="/#faq">FAQ</Link>
-        </div>
-        <div className="footer-column">
-          <h2>Connect with us</h2>
-          <p>Follow ScanJO for clearer healthcare guidance.</p>
-          <div className="socials">
-            <a href="#" aria-label="Facebook"><i className="fa-brands fa-facebook" /></a>
-            <a href="#" aria-label="Twitter"><i className="fa-brands fa-twitter" /></a>
-            <a href="#" aria-label="Instagram"><i className="fa-brands fa-instagram" /></a>
-          </div>
-        </div>
-      </div>
-      <div className="footer-bottom">
-        <p>&copy; {new Date().getFullYear()} ScanJO. All rights reserved.</p>
-        <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
-      </div>
-    </footer>
-  )
-}
-
 export function SiteLayout({ children, footerDescription }) {
   return (
-    <>
+    <div className="site-layout">
       <PageStyles />
       <Header />
-      <main>{children}</main>
-      <Footer description={footerDescription} />
-    </>
+      <div className="site-layout-main">{children}</div>
+      <SiteFooter description={footerDescription} />
+    </div>
   )
 }
 

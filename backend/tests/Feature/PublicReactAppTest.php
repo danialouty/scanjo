@@ -9,7 +9,7 @@ class PublicReactAppTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_public_page_routes_serve_the_react_shell(): void
+    public function test_public_page_routes_redirect_to_the_standalone_react_frontend(): void
     {
         foreach ([
             '/',
@@ -22,8 +22,7 @@ class PublicReactAppTest extends TestCase
             '/patient/register',
         ] as $path) {
             $this->get($path)
-                ->assertOk()
-                ->assertSee('scanjo-react/assets/app.js');
+                ->assertRedirect('http://localhost:5173'.$path);
         }
     }
 

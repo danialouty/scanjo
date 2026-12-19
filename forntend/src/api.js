@@ -1,14 +1,16 @@
 import axios from 'axios'
 
+export const backendUrl = (import.meta.env.VITE_BACKEND_URL || '').replace(/\/$/, '')
+
 const api = axios.create({
-  baseURL: '/api',
+  baseURL: backendUrl ? `${backendUrl}/api` : '/api',
   withCredentials: true,
   withXSRFToken: true,
   headers: { Accept: 'application/json' },
 })
 
 export async function prepareCsrf() {
-  await axios.get('/sanctum/csrf-cookie', {
+  await axios.get(`${backendUrl}/sanctum/csrf-cookie`, {
     withCredentials: true,
     withXSRFToken: true,
   })

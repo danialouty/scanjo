@@ -18,6 +18,14 @@ return [
         'key' => env('POSTMARK_API_KEY'),
     ],
 
+    'stripe' => [
+        'secret' => env('STRIPE_SECRET'),
+        'webhook_secret' => env('STRIPE_WEBHOOK_SECRET'),
+        'test_mode' => env('STRIPE_TEST_MODE', true),
+        'currency' => 'jod',
+        'minor_unit' => 1000,
+    ],
+
     'resend' => [
         'key' => env('RESEND_API_KEY'),
     ],

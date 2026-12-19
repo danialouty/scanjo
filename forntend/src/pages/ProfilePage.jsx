@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Navigate, useNavigate } from 'react-router-dom'
-import api, { getErrorMessage, getFieldErrors } from '../api'
+import { Link, Navigate } from 'react-router-dom'
+import api, { getErrorMessage } from '../api'
 import { useAuth } from '../auth/useAuth'
 import { SiteLayout } from '../components/SiteLayout'
 
@@ -15,15 +15,10 @@ const emptyProfile = {
 }
 
 export default function ProfilePage() {
-  const { user, authLoading, updateProfile, logout } = useAuth()
-  const navigate = useNavigate()
+  const { user, authLoading } = useAuth()
   const [profile, setProfile] = useState(emptyProfile)
   const [loading, setLoading] = useState(true)
-  const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
-  const [logoutError, setLogoutError] = useState('')
-  const [fieldErrors, setFieldErrors] = useState({})
-  const [success, setSuccess] = useState('')
   const [appointments, setAppointments] = useState([])
   const [appointmentsLoading, setAppointmentsLoading] = useState(true)
   const [appointmentsError, setAppointmentsError] = useState('')
@@ -43,6 +38,10 @@ export default function ProfilePage() {
         sex: data.patient.sex ?? '',
         phone: data.patient.phone ?? '',
         address: data.patient.address ?? '',
+        medical_conditions: data.patient.medical_conditions ?? [],
+        allergies: data.patient.allergies ?? [],
+        surgeries: data.patient.surgeries ?? [],
+        medications: data.patient.medications ?? [],
       }))
       .catch((requestError) => setError(getErrorMessage(requestError, 'Could not load your profile.')))
       .finally(() => setLoading(false))
@@ -64,57 +63,6 @@ export default function ProfilePage() {
 
   if (!user || user.role !== 'patient') {
     return <Navigate to="/patient/login" replace state={{ from: '/patient/profile' }} />
-  }
-
-  function updateField(event) {
-    setProfile((current) => ({ ...current, [event.target.name]: event.target.value }))
-  }
-
-  async function saveProfile(event) {
-    event.preventDefault()
-    setSaving(true)
-    setError('')
-    setSuccess('')
-    setFieldErrors({})
-
-    const form = event.currentTarget
-    const details = Object.fromEntries(new FormData(form))
-    if (!details.password) {
-      delete details.password
-      delete details.password_confirmation
-      delete details.current_password
-    }
-
-    try {
-      const data = await updateProfile(details)
-      setProfile((current) => ({
-        ...current,
-        name: data.user.name,
-        email: data.user.email,
-        national_number: data.patient.national_number,
-        date_of_birth: data.patient.date_of_birth?.slice(0, 10) ?? '',
-        sex: data.patient.sex ?? '',
-        phone: data.patient.phone ?? '',
-        address: data.patient.address ?? '',
-      }))
-      form.querySelectorAll('input[type="password"]').forEach((input) => { input.value = '' })
-      setSuccess('Your profile has been saved.')
-    } catch (requestError) {
-      setError(getErrorMessage(requestError, 'Could not save your profile. Please try again.'))
-      setFieldErrors(getFieldErrors(requestError))
-    } finally {
-      setSaving(false)
-    }
-  }
-
-  async function signOut() {
-    setLogoutError('')
-    try {
-      await logout()
-      navigate('/patient/login', { replace: true })
-    } catch (requestError) {
-      setLogoutError(getErrorMessage(requestError, 'Could not sign out. Please try again.'))
-    }
   }
 
   function formatAppointmentDate(value) {
@@ -143,11 +91,41 @@ export default function ProfilePage() {
             <div>
               <p className="profile-eyebrow">YOUR ACCOUNT</p>
               <h1>My profile</h1>
-              <p>View and update your personal and patient information.</p>
+              <p>Your account overview, bookings, and payments.</p>
             </div>
           </div>
-          <button className="profile-signout" type="button" onClick={signOut}>Sign out</button>
         </div>
+
+        {error && <p className="profile-message profile-message-error" role="alert">{error}</p>}
+
+        <section className="profile-card account-summary" aria-labelledby="account-summary-title">
+          <div className="bookings-heading">
+            <div><p className="profile-eyebrow">YOUR DETAILS</p><h2 id="account-summary-title">Account information</h2></div>
+            <Link className="settings-back-link" to="/patient/settings"><i className="fa-solid fa-gear" aria-hidden="true" />Edit settings</Link>
+          </div>
+          <dl className="booking-details">
+            <div><dt>Full name</dt><dd>{profile.name || '—'}</dd></div>
+            <div><dt>Email address</dt><dd>{profile.email || '—'}</dd></div>
+            <div><dt>National number</dt><dd>{profile.national_number || '—'}</dd></div>
+            <div><dt>Date of birth</dt><dd>{profile.date_of_birth || '—'}</dd></div>
+            <div><dt>Phone number</dt><dd>{profile.phone || '—'}</dd></div>
+            <div><dt>Address</dt><dd>{profile.address || '—'}</dd></div>
+          </dl>
+        </section>
+
+        <section className="profile-card account-summary" aria-labelledby="medical-history-title">
+          <div className="bookings-heading">
+            <div><p className="profile-eyebrow">YOUR HEALTH</p><h2 id="medical-history-title">Medical history</h2></div>
+            <Link className="settings-back-link" to="/patient/settings#medical-history"><i className="fa-solid fa-pen" aria-hidden="true" />Edit medical history</Link>
+          </div>
+          <dl className="booking-details">
+            <div><dt>Conditions and diseases</dt><dd>{profile.medical_conditions?.length ? profile.medical_conditions.join(', ') : 'None added'}</dd></div>
+            <div><dt>Allergies</dt><dd>{profile.allergies?.length ? profile.allergies.map((allergy) => allergy.allergy_name).join(', ') : 'None added'}</dd></div>
+            <div><dt>Previous surgeries</dt><dd>{profile.surgeries?.length ? profile.surgeries.join(', ') : 'None added'}</dd></div>
+            <div><dt>Current medications</dt><dd>{profile.medications?.length ? profile.medications.join(', ') : 'None added'}</dd></div>
+          </dl>
+          <p className="profile-help medical-history-note">Keep this information up to date. It does not replace professional medical advice.</p>
+        </section>
 
         <section className="profile-card bookings-card" aria-labelledby="my-bookings-title">
           <div className="bookings-heading">
@@ -220,87 +198,6 @@ export default function ProfilePage() {
                 })}</div>}
         </section>
 
-        <form className="profile-card" onSubmit={saveProfile}>
-          {success && <p className="profile-message profile-message-success" role="status">{success}</p>}
-          {error && <p className="profile-message profile-message-error" role="alert">{error}</p>}
-          {logoutError && <p className="profile-message profile-message-error" role="alert">{logoutError}</p>}
-
-          <section className="profile-section">
-            <h2>Account information</h2>
-            <div className="profile-grid">
-              <label className="profile-field">
-                <span>Full name</span>
-                <input name="name" value={profile.name} onChange={updateField} autoComplete="name" required />
-                {fieldErrors.name && <small>{fieldErrors.name[0]}</small>}
-              </label>
-              <label className="profile-field">
-                <span>Email address</span>
-                <input name="email" type="email" value={profile.email} onChange={updateField} autoComplete="email" required />
-                {fieldErrors.email && <small>{fieldErrors.email[0]}</small>}
-              </label>
-            </div>
-          </section>
-
-          <section className="profile-section">
-            <h2>Patient information</h2>
-            <div className="profile-grid">
-              <label className="profile-field">
-                <span>National number</span>
-                <input name="national_number" value={profile.national_number} onChange={updateField} autoComplete="off" required />
-                {fieldErrors.national_number && <small>{fieldErrors.national_number[0]}</small>}
-              </label>
-              <label className="profile-field">
-                <span>Date of birth</span>
-                <input name="date_of_birth" type="date" value={profile.date_of_birth} onChange={updateField} required />
-                {fieldErrors.date_of_birth && <small>{fieldErrors.date_of_birth[0]}</small>}
-              </label>
-              <label className="profile-field">
-                <span>Phone number</span>
-                <input name="phone" type="tel" value={profile.phone} onChange={updateField} autoComplete="tel" required />
-                {fieldErrors.phone && <small>{fieldErrors.phone[0]}</small>}
-              </label>
-              <label className="profile-field">
-                <span>Sex</span>
-                <select name="sex" value={profile.sex} onChange={updateField}>
-                  <option value="">Prefer not to say</option>
-                  <option value="female">Female</option>
-                  <option value="male">Male</option>
-                </select>
-                {fieldErrors.sex && <small>{fieldErrors.sex[0]}</small>}
-              </label>
-              <label className="profile-field profile-field-wide">
-                <span>Address</span>
-                <input name="address" value={profile.address} onChange={updateField} autoComplete="street-address" />
-                {fieldErrors.address && <small>{fieldErrors.address[0]}</small>}
-              </label>
-            </div>
-          </section>
-
-          <section className="profile-section">
-            <h2>Change password</h2>
-            <p className="profile-help">Leave these fields blank to keep your current password.</p>
-            <div className="profile-grid">
-              <label className="profile-field">
-                <span>Current password</span>
-                <input name="current_password" type="password" autoComplete="current-password" />
-                {fieldErrors.current_password && <small>{fieldErrors.current_password[0]}</small>}
-              </label>
-              <label className="profile-field">
-                <span>New password</span>
-                <input name="password" type="password" autoComplete="new-password" />
-                {fieldErrors.password && <small>{fieldErrors.password[0]}</small>}
-              </label>
-              <label className="profile-field">
-                <span>Confirm new password</span>
-                <input name="password_confirmation" type="password" autoComplete="new-password" />
-              </label>
-            </div>
-          </section>
-
-          <div className="profile-actions">
-            <button className="profile-save" type="submit" disabled={saving}>{saving ? 'Saving…' : 'Save changes'}</button>
-          </div>
-        </form>
       </section>
     </SiteLayout>
   )

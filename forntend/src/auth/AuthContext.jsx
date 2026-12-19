@@ -28,6 +28,7 @@ export function AuthProvider({ children }) {
       const { data } = await api.post('/patient/login', credentials)
       setUser(data.user)
       setAuthError('')
+      return data.user
     },
     register: async (details) => {
       await prepareCsrf()

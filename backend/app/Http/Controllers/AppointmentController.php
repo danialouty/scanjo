@@ -20,10 +20,10 @@ class AppointmentController extends Controller
             'center_id' => ['sometimes', 'integer', 'exists:medical_centers,id'],
         ]);
 
-        return Appointment::query()
+        $query = Appointment::query()
             ->with([
-                'patient:id,user_id,national_number',
-                'patient.user:id,name,email',
+                'patient:id,user_id',
+                'patient.user:id,name',
                 'procedure:id,name',
                 'slot:id,center_device_id,starts_at,ends_at,status',
                 'slot.centerDevice:id,medical_center_id,medical_device_id',
@@ -31,7 +31,11 @@ class AppointmentController extends Controller
                 'slot.centerDevice.medicalDevice:id,name',
                 'payments:id,appointment_id,amount,currency,status',
             ])
-            ->when($filters['status'] ?? null, fn ($query, string $status) => $query->where('status', $status))
+            ->when($filters['status'] ?? null, fn ($query, string $status) => $query->where('status', $status));
+
+        $this->scopeCenterAdmin($request, $query);
+
+        return $query
             ->when($filters['search'] ?? null, function ($query, string $search) {
                 $query->where(function ($query) use ($search) {
                     $query->whereHas('patient.user', fn ($users) => $users->where('name', 'like', "%{$search}%"))
@@ -48,11 +52,12 @@ class AppointmentController extends Controller
             ->paginate(15);
     }
 
-    public function show(Appointment $appointment): JsonResponse
+    public function show(Request $request, Appointment $appointment): JsonResponse
     {
+        $this->authorizeCenterAdmin($request, $appointment);
+
         return response()->json(['data' => $appointment->load([
-            'patient.user',
-            'patient.allergies',
+            'patient.user:id,name',
             'procedure',
             'slot.centerDevice.medicalCenter',
             'slot.centerDevice.medicalDevice',
@@ -62,13 +67,20 @@ class AppointmentController extends Controller
 
     public function update(Request $request, Appointment $appointment): JsonResponse
     {
+        $this->authorizeCenterAdmin($request, $appointment);
         $data = $request->validate([
             'status' => ['sometimes', Rule::in(['pending', 'confirmed', 'rejected', 'cancelled', 'completed'])],
             'notes' => ['sometimes', 'nullable', 'string'],
         ]);
 
+        if ($request->user()->role !== 'super_admin') {
+            abort_unless(! isset($data['status']) || $data['status'] === 'confirmed', 403, 'Use the center portal to decline a paid booking and refund its deposit.');
+        }
+
         DB::transaction(function () use ($appointment, $data) {
             if (isset($data['status']) && $data['status'] === 'confirmed') {
+                abort_unless($appointment->payments()->where('status', 'successful')->exists(), 409, 'لا يمكن تأكيد الموعد قبل نجاح دفع العربون.');
+
                 $hasAnotherActiveAppointment = Appointment::query()
                     ->where('appointment_slot_id', $appointment->appointment_slot_id)
                     ->whereKeyNot($appointment->id)
@@ -100,5 +112,21 @@ class AppointmentController extends Controller
         });
 
         return response()->json(['data' => $appointment->fresh()->load(['patient.user', 'procedure', 'slot.centerDevice.medicalCenter'])]);
+    }
+
+    private function scopeCenterAdmin(Request $request, $query): void
+    {
+        if ($request->user()->role === 'super_admin') return;
+        $centerIds = $request->user()->managedMedicalCenters()->pluck('medical_centers.id');
+        abort_if($centerIds->isEmpty(), 403, 'No medical center is assigned to this account.');
+        $query->whereHas('slot.centerDevice', fn ($devices) => $devices->whereIn('medical_center_id', $centerIds));
+    }
+
+    private function authorizeCenterAdmin(Request $request, Appointment $appointment): void
+    {
+        if ($request->user()->role === 'super_admin') return;
+        $appointment->loadMissing('slot.centerDevice');
+        $centerId = $appointment->slot?->centerDevice?->medical_center_id;
+        abort_unless($centerId && $request->user()->managedMedicalCenters()->whereKey($centerId)->exists(), 403);
     }
 }

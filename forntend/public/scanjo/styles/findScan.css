@@ -478,6 +478,10 @@ nav a.active::after {
   font-size: 7px;
 }
 
+.availability-unconfirmed {
+  color: #9a6a16;
+}
+
 .result-location {
   color: var(--muted);
   font-size: 12px;

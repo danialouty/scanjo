@@ -75,6 +75,7 @@ export default function CentersPage() {
                 <div className="card-tags">{center.procedures.length ? center.procedures.map((procedure) => <span key={procedure.id}>{procedure.name}</span>) : <span>No procedures listed</span>}</div>
                 <p className="center-counts">{center.available_devices_count} available devices · {center.available_slots_count} upcoming time slots</p>
                 <div className="card-actions">
+                  <Link to={`/centers/${center.id}`} className="btn-link">View center profile</Link>
                   <Link to={`/find-scan?center_id=${center.id}`} className="btn-primary">View available scans</Link>
                   <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${center.address || ''}, ${center.city || ''}`)}`} className="btn-link" target="_blank" rel="noopener noreferrer"><i className="fa-solid fa-diamond-turn-right" /> Directions</a>
                   <Link to={`/compare-options?centers%5B%5D=${center.id}`} className="btn-link">Compare</Link>
