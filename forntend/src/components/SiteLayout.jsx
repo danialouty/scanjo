@@ -1,3 +1,4 @@
+import { useLanguage } from '../useLanguage'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { getErrorMessage } from '../api'
@@ -61,7 +62,7 @@ function PageStyles() {
         : 'ScanJO | Healthcare made simple'
 
     if (window.scanJoTranslatePage) {
-      window.scanJoTranslatePage(localStorage.getItem('scanjo-language') || 'ar')
+      window.scanJoTranslatePage()
     }
   }, [pathname])
 
@@ -77,12 +78,10 @@ function PageStyles() {
 }
 
 function LanguageButton({ floating = false }) {
-  const [language, setLanguage] = useState(() => localStorage.getItem('scanjo-language') || 'ar')
+  const language = useLanguage()
 
   function toggleLanguage() {
     const nextLanguage = language === 'ar' ? 'en' : 'ar'
-    localStorage.setItem('scanjo-language', nextLanguage)
-    setLanguage(nextLanguage)
     window.scanJoSetLanguage?.(nextLanguage)
   }
 
@@ -151,7 +150,7 @@ function Header() {
               <summary>Services <span aria-hidden="true">⌄</span></summary>
               <div className="services-dropdown">
                 <Link to="/find-scan">Find a scan</Link>
-                <Link to="/understand-prescription">Understand your prescription</Link>
+                <Link to="/understand-prescription">Scan Guide</Link>
                 <Link to="/discover-centers">Discover nearby centers</Link>
                 <Link to="/compare-options">Compare options</Link>
               </div>

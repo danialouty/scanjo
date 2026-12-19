@@ -6,3 +6,8 @@ html[dir="rtl"] .comparison-scroll, html[dir="rtl"] table { direction: rtl; }
 html[dir="rtl"] .floating-icons { direction: ltr; }
 .language-button { cursor: pointer; }
 .language-floating { position: fixed; z-index: 1000; top: 16px; inset-inline-end: 18px; padding: 9px 12px; border: 1px solid #d9e2f0; border-radius: 999px; background: #fff; color: #18314b; font: 700 13px Arial, sans-serif; box-shadow: 0 4px 16px #17324d22; }
+html[dir="rtl"] body, html[dir="rtl"] :is(h1,h2,h3,h4,h5,h6,p,button,label,input,textarea,select) { letter-spacing:normal !important; }
+html[dir="rtl"] :is(input[type="email"],input[type="tel"])::placeholder { direction:rtl; }
+html[dir="rtl"] :is(.profile-field,.information-item,.scan-guide,.profile-card) { text-align:start; }
+.scan-explanation { border-inline-start:3px solid #245fd4; padding-inline-start:12px; text-align:start; }
+html[dir="rtl"] .language-button { direction:ltr; }

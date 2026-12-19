@@ -1,11 +1,14 @@
+import { useLocale } from '../useLanguage'
 import { useEffect, useMemo, useState } from 'react'
 import api, { getErrorMessage } from '../api'
 import { useAuth } from '../auth/useAuth'
 import { SiteLayout } from '../components/SiteLayout'
 
-const formatDate = (date) => new Intl.DateTimeFormat('en-JO', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(date))
+
 
 export default function CenterManagementPage() {
+  const locale = useLocale()
+  const formatDate = (date) => new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(date))
   const { user, authLoading } = useAuth()
   const [centers, setCenters] = useState([])
   const [centerId, setCenterId] = useState('')
@@ -17,18 +20,22 @@ export default function CenterManagementPage() {
   const bookingRequests = center?.devices.flatMap((device) => device.slots.flatMap((slot) => slot.appointments.map((appointment) => ({ ...appointment, slotId: slot.id, startsAt: slot.starts_at, deviceName: device.name })))) || []
   const bookableProcedures = center?.procedures.filter((procedure) => !procedure.is_generic) || []
 
-  async function load() {
-    try {
-      const { data } = await api.get('/center/management')
+  function load(signal) {
+    return api.get('/center/management', { signal }).then(({ data }) => {
       setCenters(data.centers || [])
       setCenterId((current) => current || String(data.centers?.[0]?.id || ''))
       setError('')
-    } catch (requestError) {
-      setError(getErrorMessage(requestError, 'Could not load your center schedule.'))
-    }
+    }).catch(requestError => {
+      if (!signal?.aborted) setError(getErrorMessage(requestError, 'Could not load your center schedule.'))
+    })
   }
 
-  useEffect(() => { if (user?.role === 'admin' || user?.role === 'super_admin') load() }, [user])
+  useEffect(() => {
+    if (!['admin', 'super_admin'].includes(user?.role)) return
+    const controller = new AbortController()
+    load(controller.signal)
+    return () => controller.abort()
+  }, [user])
 
   async function savePricing(event, procedure) {
     event.preventDefault()

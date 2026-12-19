@@ -133,6 +133,11 @@
                             <span x-show="validationErrors.longitude" class="mt-1 block text-sm text-red-600" x-text="validationErrors.longitude?.[0]"></span>
                         </label>
                         <label class="block sm:col-span-2">
+                            <span class="mb-1 block text-sm font-medium text-gray-700">معرّف المكان في خرائط Google</span>
+                            <input x-model.trim="form.google_place_id" dir="ltr" maxlength="255" class="w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                            <span x-show="validationErrors.google_place_id" class="mt-1 block text-sm text-red-600" x-text="validationErrors.google_place_id?.[0]"></span>
+                        </label>
+                        <label class="block sm:col-span-2">
                             <span class="mb-1 block text-sm font-medium text-gray-700">الوصف</span>
                             <textarea x-model="form.description" rows="3" class="w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"></textarea>
                         </label>

@@ -287,7 +287,7 @@ class PatientPortalController extends Controller
 
     public function uploadPrescription(Request $request): RedirectResponse|JsonResponse
     {
-        abort_unless($request->user()->patient()->exists(), 403, 'يجب ربط الحساب بملف مريض لرفع الإحالة.');
+        abort_unless($request->user()->patient()->exists(), 403, 'يجب ربط الحساب بملف مريض لرفع طلب الفحص.');
 
         $data = $request->validate([
             'referral' => ['required', 'file', 'mimes:jpg,jpeg,png,pdf', 'max:10240'],
@@ -308,9 +308,9 @@ class PatientPortalController extends Controller
         ]);
 
         if ($request->expectsJson()) {
-            return response()->json(['message' => 'تم حفظ الإحالة بأمان. سيبقى تحليلها بانتظار المعالجة، ويمكنك البحث عن اسم الفحص يدويًا.'], 201);
+            return response()->json(['message' => 'تم حفظ طلب الفحص بأمان. الحفظ منفصل عن تحليل طلب الفحص.'], 201);
         }
 
-        return redirect()->route('public.prescription')->with('status', 'تم حفظ الإحالة بأمان. سيبقى تحليلها بانتظار المعالجة، ويمكنك البحث عن اسم الفحص يدويًا.');
+        return redirect()->route('public.prescription')->with('status', 'تم حفظ طلب الفحص بأمان. الحفظ منفصل عن تحليل طلب الفحص.');
     }
 }

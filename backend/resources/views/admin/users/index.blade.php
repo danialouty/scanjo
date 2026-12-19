@@ -35,7 +35,7 @@
                                 <td class="whitespace-nowrap px-4 py-3.5 font-semibold text-slate-800" x-text="user.name"></td>
                                 <td class="whitespace-nowrap px-4 py-3.5 text-slate-600" x-text="user.email"></td>
                                 <td class="whitespace-nowrap px-4 py-3.5 text-slate-600" x-text="user.managed_medical_centers?.map(center => center.name).join('، ') || '—'"></td>
-                                <td class="whitespace-nowrap px-4 py-3.5 text-slate-500" x-text="new Date(user.created_at).toLocaleDateString('ar-JO')"></td>
+                                <td class="whitespace-nowrap px-4 py-3.5 text-slate-500" x-text="new Date(user.created_at).toLocaleDateString(portalLocale)"></td>
                             </tr>
                         </template>
                         <tr x-show="!loading && rows.length === 0"><td colspan="4" class="px-4 py-12 text-center text-slate-500">لا يوجد مدراء مراكز مطابقون. جرّبي تغيير البحث أو اختيار مركز آخر.</td></tr>

@@ -16,6 +16,7 @@
     <body class="min-h-screen antialiased text-slate-800">
         <div class="flex min-h-screen flex-col">
             <header class="mx-auto flex w-full max-w-7xl items-center justify-between px-5 py-6 sm:px-8">
+                @include('layouts.language')
                 <a href="{{ route('login') }}" class="inline-flex items-center gap-3" aria-label="SCAN JO">
                     <span class="text-2xl font-black tracking-tight text-slate-900"><span class="text-sky-600">SCAN</span> JO</span>
                     <span class="hidden h-8 border-r border-slate-300 sm:block"></span>

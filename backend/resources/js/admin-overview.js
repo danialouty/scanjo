@@ -48,7 +48,7 @@ export function adminOverview() {
         },
 
         formatDate(value) {
-            return value ? new Date(value).toLocaleString('ar-JO') : 'غير محدد';
+            return value ? new Date(value).toLocaleString(this.portalLocale || document.documentElement.lang + '-JO') : 'غير محدد';
         },
 
         barHeight(amount) {

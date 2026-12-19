@@ -29,6 +29,7 @@ export function medicalCenters() {
             latitude: '',
             longitude: '',
             description: '',
+            google_place_id: '',
         },
 
         async request(url, options = {}) {
@@ -140,6 +141,7 @@ export function medicalCenters() {
                 latitude: center.latitude ?? '',
                 longitude: center.longitude ?? '',
                 description: center.description ?? '',
+                google_place_id: center.google_place_id ?? '',
             };
             this.validationErrors = {};
             this.error = '';
@@ -149,7 +151,7 @@ export function medicalCenters() {
         emptyForm() {
             return {
                 name: '', city: '', address: '', phone: '', email: '',
-                latitude: '', longitude: '', description: '',
+                latitude: '', longitude: '', description: '', google_place_id: '',
             };
         },
 
@@ -159,7 +161,7 @@ export function medicalCenters() {
             this.validationErrors = {};
 
             const payload = { ...this.form };
-            for (const key of ['phone', 'email', 'latitude', 'longitude', 'description']) {
+            for (const key of ['phone', 'email', 'latitude', 'longitude', 'description', 'google_place_id']) {
                 if (payload[key] === '') payload[key] = null;
             }
 
@@ -183,7 +185,7 @@ export function medicalCenters() {
         },
 
         async remove(center) {
-            if (!window.confirm(`هل تريدين حذف ${center.name}؟`)) return;
+            if (!window.confirm(document.documentElement.lang === 'en' ? `Delete ${center.name}?` : `هل تريد حذف ${center.name}؟`)) return;
 
             this.error = '';
             try {

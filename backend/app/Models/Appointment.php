@@ -15,6 +15,6 @@ class Appointment extends Model
 
     public function patient(): BelongsTo { return $this->belongsTo(Patient::class); }
     public function slot(): BelongsTo { return $this->belongsTo(AppointmentSlot::class, 'appointment_slot_id'); }
-    public function procedure(): BelongsTo { return $this->belongsTo(MedicalProcedure::class); }
+    public function procedure(): BelongsTo { return $this->belongsTo(MedicalProcedure::class, 'medical_procedure_id'); }
     public function payments(): HasMany { return $this->hasMany(Payment::class); }
 }

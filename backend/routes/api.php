@@ -14,6 +14,8 @@ use App\Http\Controllers\PatientController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\PatientPortalController;
 use App\Http\Controllers\PublicSiteController;
+use App\Http\Controllers\ReferralController;
+use App\Http\Controllers\GoogleImagingPlacesController;
 use App\Http\Controllers\StripeCheckoutController;
 use Illuminate\Support\Facades\Auth;
 
@@ -22,6 +24,7 @@ Route::get('/user', function (Request $request) {
 })->middleware('auth:sanctum');
 
 Route::prefix('public')->group(function () {
+    Route::get('/referral-options', [ReferralController::class, 'publicOptions']);
     Route::get('/find-scans', [PublicSiteController::class, 'findScans']);
     Route::get('/centers', [PublicSiteController::class, 'centers']);
     Route::get('/centers/{center}', [PublicSiteController::class, 'centerProfile']);
@@ -43,6 +46,8 @@ Route::middleware(['auth:sanctum', 'role:patient'])->group(function () {
     Route::get('/patient/checkout-status', [StripeCheckoutController::class, 'status']);
     Route::post('/patient/checkout-cancel', [StripeCheckoutController::class, 'cancel']);
     Route::post('/patient/prescriptions', [PatientPortalController::class, 'uploadPrescription']);
+    Route::get('/patient/referral-options', [ReferralController::class, 'options']);
+    Route::get('/patient/imaging-places', GoogleImagingPlacesController::class)->middleware('throttle:6,1');
 });
 
 Route::middleware(['auth:sanctum', 'role:admin,super_admin'])->prefix('center/management')->group(function () {

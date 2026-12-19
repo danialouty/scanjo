@@ -1,6 +1,11 @@
 <?php
 
 return [
+    'google_places' => [
+        'enabled' => env('GOOGLE_PLACES_ENABLED', false),
+        'key' => env('GOOGLE_PLACES_API_KEY'),
+    ],
+
 
     /*
     |--------------------------------------------------------------------------

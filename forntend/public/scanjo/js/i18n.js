@@ -3,7 +3,7 @@
     'YOUR HEALTH, SIMPLIFIED': 'صحتك، ببساطة', 'Your health, simplified. Sign in to continue your healthcare journey.': 'صحتك ببساطة. سجّل الدخول لمتابعة رحلتك الصحية.',
     'ScanJO helps you find the right medical scan and connect with trusted healthcare centers.': 'يساعدك ScanJO في العثور على الفحص الطبي المناسب والتواصل مع مراكز طبية موثوقة.',
     'Get started': 'ابدأ الآن', 'Explore services': 'استكشف الخدمات', 'Home': 'الرئيسية', 'About us': 'من نحن', 'Services': 'الخدمات',
-    'Find a scan': 'ابحث عن فحص', 'Understand your prescription': 'افهم وصفتك الطبية', 'Discover nearby centers': 'اكتشف المراكز القريبة', 'Compare options': 'قارن الخيارات', 'FAQ': 'الأسئلة الشائعة',
+    'Find a scan': 'ابحث عن فحص', 'Scan Guide': 'دليل الفحوصات', 'Discover nearby centers': 'اكتشف المراكز القريبة', 'Compare options': 'قارن الخيارات', 'FAQ': 'الأسئلة الشائعة',
     'ScanJO | Healthcare made simple': 'ScanJO | الرعاية الصحية ببساطة', 'ScanJO · Sign in': 'ScanJO · تسجيل الدخول', 'ScanJO · Create account': 'ScanJO · إنشاء حساب',
     'Find Your Scan': 'ابحث عن فحصك', 'Discover Nearby Centers': 'اكتشف المراكز القريبة', 'Compare medical centers': 'قارن المراكز الطبية', 'Compare Your Options': 'قارن خياراتك',
     'Discover medical centers across Jordan, explore their services, and discover where to get the care you need.': 'اكتشف المراكز الطبية في الأردن وخدماتها، واعثر على الرعاية التي تحتاجها.',
@@ -30,8 +30,8 @@
     'Center': 'مركز',
     'Actions': 'الإجراءات',
     'Device information': 'معلومات الجهاز', 'Back to available devices': 'العودة إلى الأجهزة المتاحة', 'Estimated price': 'السعر التقديري', 'Not provided by center': 'لم يحدده المركز', 'Available slots': 'المواعيد المتاحة', 'upcoming': 'قادمة', 'Current status': 'الحالة الحالية', 'Preparation instructions': 'تعليمات التحضير', 'The center has not added a device description yet.': 'لم يضف المركز وصفًا لهذا الجهاز بعد.', 'Please contact the center for preparation instructions.': 'يرجى التواصل مع المركز لمعرفة تعليمات التحضير.', 'Next step': 'الخطوة التالية', 'Request an appointment': 'اطلب موعدًا', 'Select an available slot. The center will confirm your appointment.': 'اختر موعدًا متاحًا، وسيؤكد المركز طلبك.', 'Medical procedure': 'الإجراء الطبي', 'Select a procedure': 'اختر الإجراء', 'Available appointment': 'الموعد المتاح', 'Select a date and time': 'اختر التاريخ والوقت', 'Notes (optional)': 'ملاحظات (اختياري)', 'Add a note for the center': 'أضف ملاحظة للمركز', 'No bookable appointment slots are currently available for this device.': 'لا توجد مواعيد متاحة للحجز لهذا الجهاز حاليًا.', 'Send booking request': 'إرسال طلب الحجز', 'Sign in with a patient account to request an appointment.': 'سجّل الدخول بحساب مريض لطلب موعد.', 'Sign in as a patient': 'دخول المرضى', 'to request an appointment.': 'لطلب موعد.', 'Create an account': 'إنشاء حساب',
-    'Understand Your Prescription': 'افهم وصفتك الطبية', 'Not sure what your doctor ordered? Upload your referral to help identify the scan, understand medical terms, and discover your next step.': 'لست متأكدًا من الفحص المطلوب؟ ارفع الإحالة الطبية لمعرفة اسم الفحص وفهم المصطلحات الطبية والخطوة التالية.',
-    "Upload Your Doctor's Referral": 'ارفع الإحالة الطبية', 'Upload a clear photo or PDF of your medical referral (maximum 10 MB).': 'ارفع صورة واضحة أو ملف PDF للإحالة الطبية (بحد أقصى 10 ميغابايت).', 'Choose a File': 'اختر ملفًا', 'Scan name (optional)': 'اسم الفحص (اختياري)', 'Save referral': 'حفظ الإحالة', 'Private referrals': 'إحالات خاصة', 'Your saved referrals will appear here after you sign in and upload one.': 'ستظهر إحالاتك المحفوظة هنا بعد تسجيل الدخول ورفع إحالة.', 'Uploaded:': 'تاريخ الرفع:', 'Scan name:': 'اسم الفحص:', 'Status:': 'الحالة:', 'Already know the scan name?': 'هل تعرف اسم الفحص؟', 'Search': 'بحث', 'e.g. MRI Lumbar Spine': 'مثال: رنين مغناطيسي للعمود الفقري القطني', 'Referral analysis is not enabled yet. You can enter a known scan name to search the catalog.': 'تحليل الإحالات غير مفعّل حاليًا. يمكنك كتابة اسم الفحص للبحث عنه.', 'How It Works': 'كيف تعمل الخدمة', 'Upload': 'ارفع', 'Understand': 'افهم', 'Find Your Scan': 'اعثر على فحصك', 'Share a clear image or PDF of your referral.': 'شارك صورة واضحة أو ملف PDF للإحالة.', 'Referral analysis is not enabled yet. You can enter a known scan name to search the catalog.': 'تحليل الإحالات غير مفعّل حاليًا. اكتب اسم الفحص للبحث عنه.', 'Confirm the scan details and explore medical centers that offer it.': 'تأكد من تفاصيل الفحص واستكشف المراكز التي توفره.', 'Your Scan, Explained': 'فحصك موضحًا', 'Uploaded referrals are stored privately. ScanJO does not currently analyze their contents; confirm medical instructions with your healthcare provider.': 'تُحفظ الإحالات بسرية. لا يحلل ScanJO محتواها حاليًا؛ يرجى تأكيد التعليمات الطبية مع مقدم الرعاية الصحية.', 'Ready to Find Your Scan?': 'هل أنت مستعد للعثور على فحصك؟', 'Use your confirmed scan name to explore medical centers and equipment availability.': 'استخدم اسم الفحص للعثور على المراكز والأجهزة المتاحة.', 'Find Available Centers': 'اعثر على المراكز المتاحة', 'ScanJO helps explain medical terminology and locate healthcare services. It does not provide diagnoses or replace medical advice. Confirm your referral details and preparation instructions with your healthcare provider.': 'يساعدك ScanJO على فهم المصطلحات الطبية والعثور على الخدمات الصحية. لا يقدم تشخيصًا ولا يغني عن المشورة الطبية. أكد تفاصيل الإحالة وتعليمات التحضير مع مقدم الرعاية الصحية.',
+    'Not sure what your doctor ordered? Upload your referral to help identify the scan, understand medical terms, and discover your next step.': 'لست متأكدًا من الفحص المطلوب؟ ارفع الإحالة الطبية لمعرفة اسم الفحص وفهم المصطلحات الطبية والخطوة التالية.',
+    "Upload Your Doctor's Referral": 'ارفع الإحالة الطبية', 'Upload a clear photo or PDF of your medical referral (maximum 10 MB).': 'ارفع صورة واضحة أو ملف PDF للإحالة الطبية (بحد أقصى 10 ميغابايت).', 'Choose a File': 'اختر ملفًا', 'Scan name (optional)': 'اسم الفحص (اختياري)', 'Save scan request': 'حفظ طلب الفحص', 'Private referrals': 'إحالات خاصة', 'Your saved referrals will appear here after you sign in and upload one.': 'ستظهر إحالاتك المحفوظة هنا بعد تسجيل الدخول ورفع إحالة.', 'Uploaded:': 'تاريخ الرفع:', 'Scan name:': 'اسم الفحص:', 'Status:': 'الحالة:', 'Already know the scan name?': 'هل تعرف اسم الفحص؟', 'Search': 'بحث', 'e.g. MRI Lumbar Spine': 'مثال: رنين مغناطيسي للعمود الفقري القطني', 'Referral analysis is not enabled yet. You can enter a known scan name to search the catalog.': 'تحليل الإحالات غير مفعّل حاليًا. يمكنك كتابة اسم الفحص للبحث عنه.', 'How It Works': 'كيف تعمل الخدمة', 'Upload': 'ارفع', 'Understand': 'افهم', 'Find Your Scan': 'اعثر على فحصك', 'Share a clear image or PDF of your referral.': 'شارك صورة واضحة أو ملف PDF للإحالة.', 'Referral analysis is not enabled yet. You can enter a known scan name to search the catalog.': 'تحليل الإحالات غير مفعّل حاليًا. اكتب اسم الفحص للبحث عنه.', 'Confirm the scan details and explore medical centers that offer it.': 'تأكد من تفاصيل الفحص واستكشف المراكز التي توفره.', 'Your Scan, Explained': 'فحصك موضحًا', 'Uploaded referrals are stored privately. ScanJO does not currently analyze their contents; confirm medical instructions with your healthcare provider.': 'تُحفظ الإحالات بسرية. لا يحلل ScanJO محتواها حاليًا؛ يرجى تأكيد التعليمات الطبية مع مقدم الرعاية الصحية.', 'Ready to Find Your Scan?': 'هل أنت مستعد للعثور على فحصك؟', 'Use your confirmed scan name to explore medical centers and equipment availability.': 'استخدم اسم الفحص للعثور على المراكز والأجهزة المتاحة.', 'Find Available Centers': 'اعثر على المراكز المتاحة', 'ScanJO helps explain medical terminology and locate healthcare services. It does not provide diagnoses or replace medical advice. Confirm your referral details and preparation instructions with your healthcare provider.': 'يساعدك ScanJO على فهم المصطلحات الطبية والعثور على الخدمات الصحية. لا يقدم تشخيصًا ولا يغني عن المشورة الطبية. أكد تفاصيل الإحالة وتعليمات التحضير مع مقدم الرعاية الصحية.',
     'Email or Patient ID': 'البريد الإلكتروني', 'Password': 'كلمة المرور', 'Keep me signed in': 'تذكرني', 'Forgot password?': 'هل نسيت كلمة المرور؟', 'Login to ScanJO': 'تسجيل الدخول إلى ScanJO', 'or continue with': 'أو تابع باستخدام', 'Create account': 'إنشاء حساب', 'Admin login': 'دخول الإدارة',
     'Create your account and make your healthcare journey clearer.': 'أنشئ حسابك واجعل رحلتك الصحية أوضح.', 'Full name': 'الاسم الكامل', 'Your full name': 'اسمك الكامل', 'National number': 'الرقم الوطني', 'Date of birth': 'تاريخ الميلاد', 'Sex': 'الجنس', 'Select sex': 'اختر الجنس', 'Female': 'أنثى', 'Male': 'ذكر', 'Email': 'البريد الإلكتروني', 'Phone number': 'رقم الهاتف', 'Confirm password': 'تأكيد كلمة المرور', 'Confirm your password': 'أعد كتابة كلمة المرور', 'Address': 'العنوان', 'City, area, and street': 'المدينة والمنطقة والشارع',     'Create ScanJO account': 'إنشاء حساب ScanJO', 'Already have an account?': 'لديك حساب بالفعل؟', "Don't have an account?": 'ليس لديك حساب؟', 'log in': 'سجّل الدخول',
     'Back to top': 'العودة للأعلى', 'All rights reserved.': 'جميع الحقوق محفوظة.', 'Explore': 'استكشف', 'Connect with us': 'تواصل معنا', 'Follow ScanJO for clearer healthcare guidance.': 'تابع ScanJO للحصول على إرشادات صحية أوضح.', 'Find a scan': 'ابحث عن فحص',
@@ -46,7 +46,7 @@
     'ScanJo — Know your next step.': 'ScanJO — اعرف خطوتك التالية.', 'WHAT YOU CAN DO WITH SCANJO': 'ماذا يمكنك أن تفعل مع ScanJO', 'Our services': 'خدماتنا',
     'Find the right scan, explore your options, and take the next step with confidence.': 'اعثر على الفحص المناسب واستكشف خياراتك واتخذ خطوتك التالية بثقة.',
     'Search for MRI, CT, ultrasound, and other diagnostic imaging services.': 'ابحث عن خدمات الرنين المغناطيسي والأشعة المقطعية والألتراساوند وغيرها من خدمات التصوير التشخيصي.', 'Explore scans': 'استكشف الفحوصات',
-    'Understand Your Prescription': 'افهم وصفتك الطبية', "Get help identifying the scan written on your doctor's referral.": 'احصل على المساعدة لمعرفة الفحص المذكور في إحالة الطبيب.', 'Upload now': 'ارفع الآن',
+    "Get help identifying the scan written on your doctor's referral.": 'احصل على المساعدة لمعرفة الفحص المذكور في طلب الفحص.', 'Upload now': 'ارفع الآن',
     'Discover Nearby Centers': 'اكتشف المراكز القريبة', 'Find diagnostic imaging centers across Jordan and explore their locations.': 'اعثر على مراكز التصوير التشخيصي في الأردن واستكشف مواقعها.', 'View centers': 'عرض المراكز',
     'Compare Your Options': 'قارن خياراتك', 'Compare available center information, services, and appointment options in one place.': 'قارن معلومات المراكز وخدماتها والمواعيد المتاحة في مكان واحد.', 'Learn more': 'اعرف المزيد',
     'FREQUENTLY ASKED QUESTIONS': 'الأسئلة الشائعة', 'What is ScanJO?': 'ما هو ScanJO؟', 'ScanJO is a simple healthcare tool that helps you identify the right diagnostic scan, compare centers, and take the next step with more confidence.': 'ScanJO أداة صحية تساعدك على معرفة الفحص التشخيصي المناسب ومقارنة المراكز واتخاذ خطوتك التالية بثقة أكبر.',
@@ -60,75 +60,703 @@
     'No medical centers have been added yet.': 'لم تتم إضافة مراكز طبية بعد.', 'devices': 'أجهزة', 'device(s) with upcoming slots': 'جهازًا لديه مواعيد قادمة', 'No bookable appointment slots are currently available for this device.': 'لا توجد مواعيد متاحة للحجز لهذا الجهاز حاليًا.', 'Send booking request': 'إرسال طلب الحجز', 'Select a date and time': 'اختر التاريخ والوقت',
     'What scan or procedure do you need?': 'ما الفحص أو الإجراء الذي تحتاجه؟', 'Select Directions on a center to open its location in maps.': 'اضغط على الاتجاهات لفتح موقع المركز على الخريطة.',
     'Not sure what your doctor ordered? Upload your referral to help identify the scan, understand medical terms, and discover your next step.': 'لست متأكدًا من الفحص المطلوب؟ ارفع الإحالة الطبية لمعرفة الفحص وفهم المصطلحات الطبية والخطوة التالية.',
-    'Upload Your Doctor\'s Referral': 'ارفع إحالة الطبيب', 'Upload a clear photo or PDF of your medical referral (maximum 10 MB).': 'ارفع صورة واضحة أو ملف PDF للإحالة الطبية (بحد أقصى 10 ميغابايت).',
+    'Upload Your Doctor\'s Referral': 'ارفع طلب الفحص', 'Upload a clear photo or PDF of your medical referral (maximum 10 MB).': 'ارفع صورة واضحة أو ملف PDF للإحالة الطبية (بحد أقصى 10 ميغابايت).',
     'How It Works': 'كيف تعمل الخدمة', 'Share a clear image or PDF of your referral.': 'شارك صورة واضحة أو ملف PDF للإحالة.', 'Referral analysis is not enabled yet. You can enter a known scan name to search the catalog.': 'تحليل الإحالات غير مفعّل حاليًا. يمكنك كتابة اسم الفحص للبحث عنه.', 'Confirm the scan details and explore medical centers that offer it.': 'تأكد من تفاصيل الفحص واستكشف المراكز التي توفره.', 'Your Scan, Explained': 'فحصك موضحًا',
     'Ready to Find Your Scan?': 'هل أنت مستعد للعثور على فحصك؟', 'Use your confirmed scan name to explore medical centers and equipment availability.': 'استخدم اسم الفحص للعثور على المراكز والأجهزة المتاحة.',
     'ScanJO helps explain medical terminology and locate healthcare services. It does not provide diagnoses or replace medical advice. Confirm your referral details and preparation instructions with your healthcare provider.': 'يساعدك ScanJO على فهم المصطلحات الطبية والعثور على الخدمات الصحية. لا يقدم تشخيصًا ولا يغني عن المشورة الطبية. أكد تفاصيل الإحالة وتعليمات التحضير مع مقدم الرعاية الصحية.'
   };
 
-  const originals = new WeakMap();
-  const language = () => localStorage.getItem('scanjo-language') || 'ar';
-  let activeLanguage = language();
-
-  function translatePage(lng) {
-    const english = lng === 'en';
-    document.documentElement.lang = lng;
-    document.documentElement.dir = english ? 'ltr' : 'rtl';
-    document.querySelectorAll('body *').forEach((element) => {
-      for (const attribute of ['placeholder', 'title', 'aria-label']) {
-        if (element.hasAttribute(attribute)) {
-          if (!originals.has(element)) originals.set(element, {});
-          const saved = originals.get(element);
-          saved[attribute] ??= element.getAttribute(attribute);
-          const value = saved[attribute];
-          element.setAttribute(attribute, english ? value : (window.i18next?.t(value) || translations[value] || value));
-        }
-      }
-      if (element.matches('.language-button')) {
-        const active = element.querySelector('.language-active');
-        const options = [...element.querySelectorAll('span')].filter((span) => !span.classList.contains('language-divider'));
-        const activeText = english ? 'EN' : 'ع';
-        const alternateText = english ? 'ع' : 'EN';
-        if (active && active.textContent !== activeText) active.textContent = activeText;
-        if (options[1] && options[1].textContent !== alternateText) options[1].textContent = alternateText;
-        element.setAttribute('aria-label', english ? 'Switch to Arabic' : 'Switch to English');
-      }
-    });
-
-    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-    let node;
-    while ((node = walker.nextNode())) {
-      const current = node.nodeValue;
-      const previous = originals.get(node);
-      const original = previous && current === previous.translated ? previous.original : current;
-      const trimmed = original.replace(/\s+/g, ' ').trim();
-      if (!trimmed) continue;
-      const translated = english ? trimmed : (window.i18next?.t(trimmed) || translations[trimmed] || trimmed);
-      const leading = original.match(/^\s*/)?.[0] || '';
-      const trailing = original.match(/\s*$/)?.[0] || '';
-      const translatedValue = `${leading}${translated}${trailing}`;
-      originals.set(node, { original, translated: translatedValue });
-      if (current !== translatedValue) node.nodeValue = translatedValue;
-    }
-  }
-
-  function setLanguage(lng) {
-    activeLanguage = lng;
-    localStorage.setItem('scanjo-language', lng);
-    if (window.i18next) window.i18next.changeLanguage(lng).then(() => translatePage(lng));
-    else translatePage(lng);
-  }
-
-  window.scanJoSetLanguage = setLanguage;
-  window.scanJoTranslatePage = (lng) => translatePage(lng || activeLanguage);
-
-  document.addEventListener('DOMContentLoaded', () => {
-    const initial = activeLanguage;
-    if (window.i18next) {
-      window.i18next.init({ lng: initial, fallbackLng: 'en', resources: { ar: { translation: translations }, en: { translation: {} } } }, () => translatePage(initial));
-    } else translatePage(initial);
-
-    new MutationObserver(() => translatePage(activeLanguage))
-      .observe(document.body, { childList: true, subtree: true });
+  Object.assign(translations, {
+    "15–60 min": "١٥–٦٠ دقيقة",
+    "A strong magnet and radio waves create detailed pictures of organs and soft tissues.": "يستخدم الرنين مجالًا مغناطيسيًا قويًا وموجات راديو لتصوير الأعضاء والأنسجة الرخوة بالتفصيل.",
+    "Leave jewellery at home. Before your visit, tell the team about implants, metal fragments, kidney problems or possible pregnancy. Ask whether you need contrast or special meal instructions.": "اترك الحُلي في البيت. أخبر المركز مسبقًا عن أي أجهزة مزروعة أو شظايا معدنية أو مشاكل بالكلى أو احتمال حمل. اسأل عن الحاجة للصبغة وتعليمات الأكل.",
+    "You lie still inside a scanner. It makes loud knocking sounds. Tell the team in advance if enclosed spaces make you anxious.": "تستلقي دون حركة داخل الجهاز وتسمع أصوات طرق عالية. أخبر الفريق مسبقًا إذا كانت الأماكن المغلقة تسبّب لك القلق.",
+    "10–20 min": "١٠–٢٠ دقيقة",
+    "CT combines X-rays taken from different angles to show cross-sections of the body.": "يجمع التصوير المقطعي صور أشعة سينية من زوايا مختلفة لإظهار مقاطع من داخل الجسم.",
+    "Ask whether you need to fast or receive contrast. Mention kidney problems, possible pregnancy or previous reactions to contrast.": "اسأل عن الحاجة للصيام أو الصبغة. أخبر الفريق بأي مشاكل في الكلى أو احتمال حمل أو تفاعل سابق مع الصبغة.",
+    "The table moves through a wide ring. You may be asked to hold your breath briefly.": "يتحرك السرير عبر حلقة واسعة، وقد يُطلب منك حبس النفس لثوانٍ.",
+    "A few minutes": "بضع دقائق",
+    "X-rays show structures such as bones and the chest. The images help clinicians check for changes or injuries.": "تُظهر الأشعة السينية تراكيب مثل العظام والصدر، وتساعد الطبيب على تقييم التغيّرات والإصابات.",
+    "Wear clothes without metal near the area being examined. Tell the team if you might be pregnant. Ask about special instructions if contrast is planned.": "ارتدِ ملابس خالية من المعدن قرب موضع الفحص. أخبر الفريق في حال احتمال الحمل واسأل عن التحضير إذا تقرر استخدام صبغة.",
+    "You may stand, sit or lie down. Stay still while the images are taken, sometimes from several angles.": "قد تقف أو تجلس أو تستلقي. حافظ على ثباتك أثناء التقاط الصور، وقد يلزم التصوير من عدّة زوايا.",
+    "10–45 min": "١٠–٤٥ دقيقة",
+    "Ultrasound uses sound waves to show organs and other structures in real time.": "يستخدم السونار موجات صوتية لعرض الأعضاء والتراكيب الداخلية مباشرة.",
+    "Preparation depends on the area. Ask the center if you need a full bladder, fasting or neither before your visit.": "يعتمد التحضير على موضع الفحص. اسأل المركز إذا كنت تحتاج إلى امتلاء المثانة أو الصيام أو لا تحتاج لأيّ منهما.",
+    "For an external scan, the clinician applies gel and moves a probe over the skin. Some scans use an internal probe.": "في الفحص الخارجي يضع المختص جلًّا ويحرّك المسبار على الجلد. بعض الفحوصات تحتاج إلى مسبار داخلي.",
+    "30–60 min + preparation": "٣٠–٦٠ دقيقة إضافة للتحضير",
+    "PET shows how tissues are working. CT helps locate that activity in the body.": "يُظهر التصوير البوزيتروني نشاط الأنسجة، ويحدّد التصوير المقطعي مكان هذا النشاط في الجسم.",
+    "Ask about food, exercise and medication instructions in advance. Tell the team about diabetes, breastfeeding or possible pregnancy.": "اسأل مسبقًا عن تعليمات الطعام والرياضة والأدوية. أخبر الفريق عن السكري أو الرضاعة أو احتمال الحمل.",
+    "A tracer is usually injected about an hour before imaging. Allow extra time to rest before the scan.": "عادةً تُحقن مادة تتبّع قبل التصوير بنحو ساعة. خصّص وقتًا إضافيًا للراحة قبل الفحص.",
+    "A few minutes per screening": "بضع دقائق للتصوير",
+    "A mammogram uses X-rays to look for changes in breast tissue.": "يستخدم الماموغرام الأشعة السينية للبحث عن تغيّرات في أنسجة الثدي.",
+    "Wear a separate top and avoid deodorant or powder on the breasts and underarms that day. Tell the center about breast implants.": "ارتدي قطعة علوية منفصلة وتجنّبي مزيل العرق والبودرة على الثديين وتحت الإبطين يوم الفحص. أخبري المركز عن أي غرسات بالثدي.",
+    "Each breast is briefly compressed between plates for imaging. Tell the radiographer if it hurts.": "يُضغط كل ثدي برفق بين لوحين لفترة قصيرة لالتقاط الصور. أخبري أخصائية التصوير إذا شعرتِ بألم.",
+    "How to prepare": "كيف تستعد للفحص",
+    "During the scan": "أثناء الفحص",
+    "NHS patient guide ↗": "دليل المريض من NHS ↗",
+    "Your scan guide": "دليل فحوصاتك",
+    "Check the scan names against your scan request. Times are approximate. Follow your center’s instructions for your specific exam.": "طابق أسماء الفحوصات مع طلب الفحص. المدة تقريبية، واتبع تعليمات المركز الخاصة بفحصك.",
+    "Try cloud reading instead": "تجربة القراءة السحابية",
+    "Only use a de-identified copy. Continuing sends the entire scan request to": "استخدم نسخة منزوعة البيانات الشخصية فقط. المتابعة ترسل طلب الفحص كاملًا إلى",
+    "and its model provider.": "ومزوّد النموذج.",
+    "Agree and send scan request": "أوافق على إرسال طلب الفحص",
+    "Reading on this device…": "جارٍ القراءة على جهازك…",
+    "Reading in the cloud…": "جارٍ التحليل السحابي…",
+    'Upload the full image. We detect the lines automatically and suggest centers based on your home address.':'ارفع الصورة كاملة دون قصّ. نحدّد السطور تلقائيًا ونقترح مراكز حسب عنوان سكنك.',
+    'Local reading supports print and some English handwriting. Check the scan type against the original order.':'نقرأ النص المطبوع وبعض الخطوط اليدوية بالإنجليزية على جهازك. طابق نوع الفحص مع طلب الفحص الأصلي.',
+    'Optional cloud reading':'قراءة سحابية اختيارية',
+    'Could not read the order reliably. Try a sharper photo or a printed copy.':'تعذّرت قراءة طلب الفحص بدقّة. جرّب صورة أوضح أو نسخة مطبوعة.',
+    'No supported scan name found. Check the order with your provider.':'لم نتعرّف على اسم فحص مدعوم. راجع الطلب مع طبيبك.',
+    'I agree to send the full referral to OpenRouter and its model provider. Use a synthetic or de-identified copy only.':'أوافق على إرسال طلب الفحص كاملة إلى OpenRouter ومزوّد النموذج. استخدم نسخة تجريبية أو منزوعة البيانات الشخصية فقط.',
+    'Verify every result before booking.':'تحقّق من كل نتيجة قبل الحجز.',
+    'The service changed. Please review consent again.':'تغيّرت الخدمة. يرجى مراجعة الموافقة مجددًا.',
+    'Handwritten referral?':'الإحالة بخط اليد؟',
+    'OpenAI can try to read handwriting. Verify every result before booking.':'يمكن تجربة قراءة الخط اليدوي عبر OpenAI. تحقّق من كل نتيجة قبل الحجز.',
+    'The order is unclear. Confirm it with your provider before booking.':'طلب الفحص غير واضح. راجع طبيبك قبل الحجز.',
+    'Handwriting analysis is not connected. Local reading works best with printed orders.':'خدمة قراءة الخط اليدوي غير متصلة. استخدم إحالة مطبوعة للقراءة المحلية.',
+    'Local reading is for printed referrals only.':'القراءة المحلية مخصّصة للإحالات المطبوعة فقط.',
+    'Confirm the exact scan protocol with the center before booking.':'تأكد من توفر تفاصيل الفحص المطلوب لدى المركز قبل الحجز.',
+    'Cloud analysis is temporarily unavailable. No result was generated.':'التحليل السحابي غير متاح مؤقتًا. لم تصدر نتيجة.',
+    'Text is hard to read. For handwriting, ask for a typed referral. For printed text, upload a sharp photo of just the order.':'تعذّرت قراءة النص بوضوح. إذا كانت الإحالة بخط اليد، اطلب نسخة مطبوعة. إذا كانت مطبوعة، ارفع صورة واضحة لطلب الفحص وحده.',
+    'No supported scan name found. Check that the printed request includes the scan type.':'لم نجد اسم فحص مدعوم. تأكد من أن نوع الفحص مذكور في الطلب المطبوع.',
+    'Upload a PDF with up to five pages.':'ارفع ملف PDF لا يتجاوز خمس صفحات.',
+    'The reader could not open this file. Try again or upload a JPG or PNG.':'تعذّر فتح الملف. حاول مرة أخرى أو ارفع صورة JPG أو PNG.',
+    'Upload your referral to find centers based on your home address.':'ارفع إحالتك لنقترح عليك المراكز حسب عنوان سكنك المسجّل.',
+    'JPG, PNG or PDF · 10 MB · up to 5 pages':'صورة JPG أو PNG أو ملف PDF حتى ٥ صفحات و١٠ ميغابايت',
+    'Local analysis stays on this device. Saving a copy is optional.':'تتم القراءة المحلية على جهازك. حفظ نسخة في حسابك اختياري.',
+    'Automatic recommendations':'اقتراحات حسب عنوانك',
+    'We read printed scan names in Arabic or English and match them with centers using your profile address.':'نقرأ أسماء الفحوصات المطبوعة بالعربي أو الإنجليزي ونبحث تلقائيًا عن مراكز توفّرها في منطقة سكنك.',
+    'Read scan request & find centers':'اقرأ طلب الفحص واقترح المراكز',
+    'Printed referrals only. Handwriting and unclear images may be misread.':'للإحالات المطبوعة فقط. قد تحدث أخطاء في قراءة الخط اليدوي والصور غير الواضحة.',
+    'Sample referral · Fictional address, centers and prices. No booking.':'إحالة تجريبية بعنوان ومراكز وأسعار افتراضية. الحجز غير متاح.',
+    'Check your home address in your profile':'راجع عنوان السكن في ملفك الشخصي',
+    'Detected scan types':'أنواع الفحوصات التي تعرّفنا عليها',
+    'Check these suggestions against your referral. Other exams may have been missed.':'طابق الفحوصات مع إحالتك فقد لا تظهر جميع الفحوصات المطلوبة.',
+    'No catalog match':'لا يوجد فحص مطابق في الدليل',
+    'Home area ·':'منطقة السكن ·',
+    'Home area':'في منطقة السكن',
+    '· Home area':'· في منطقة السكن',
+    'Home area unknown. Showing all areas without proximity ranking.':'تعذّر تحديد منطقة السكن. نعرض جميع المناطق دون ترتيب حسب القرب.',
+    'No matching center in your area. Showing alternatives where available.':'لا يوجد مركز مطابق في منطقتك. نعرض بدائل من مناطق أخرى إن توفّرت.',
+    'Could not identify scans. Try a clearer printed referral or contact your provider.':'تعذّر تحديد الفحوصات. جرّب صورة أوضح لإحالة مطبوعة أو راجع طبيبك.',
+    'Referral planner':'تخطيط الفحوصات',
+    'Upload a referral or pick your scans. Find a center that offers them together.':'ارفع الإحالة أو اختر فحوصاتك للعثور على مركز يوفّرها معًا.',
+    'Scan request':'طلب الفحص',
+    'Optional · JPG, PNG or PDF up to 10 MB':'اختياري · صورة JPG أو PNG أو ملف PDF حتى 10 ميغابايت',
+    'Sign in to upload a scan request':'سجّل الدخول لرفع طلب الفحص',
+    'Patient sign in →':'تسجيل دخول المريض ←',
+    'Create account':'إنشاء حساب',
+    'You can compare centers without uploading a file.':'يمكنك مقارنة المراكز دون رفع ملف.',
+    'Choose your scans':'اختر فحوصاتك',
+    'Demo · Fictional centers and prices. No AI or booking.':'مثال بمراكز وأسعار افتراضية، دون تحليل أو حجز.',
+    'Demo results · Fictional centers':'نتائج المثال · مراكز افتراضية',
+    'Select all that apply ·':'يمكن اختيار أكثر من فحص ·',
+    'selected':'محدّد',
+    'Preferred city':'المدينة المفضلة',
+    'Use current location':'استخدم موقعي الحالي',
+    'Clear location':'مسح الموقع',
+    'Locating…':'جارٍ تحديد الموقع…',
+    'Location unavailable. Choose a city instead.':'تعذّر تحديد الموقع. اختر المدينة يدويًا.',
+    'Using straight-line distance from this device.':'المسافة التقديرية بخط مستقيم من موقع الجهاز.',
+    'Confirm scans & find centers':'تأكيد الفحوصات والبحث عن المراكز',
+    '→':'←',
+    'Search by name instead →':'البحث بالاسم ←',
+    'Confirm the exact exam, body part, side and contrast with your provider. Each scan needs its own appointment.':'تأكد مع طبيبك من نوع الفحص والعضو والجهة والحاجة إلى صبغة. كل فحص يحتاج موعدًا منفصلًا.',
+    'Recommended centers':'المراكز المقترحة',
+    'I agree to send this copy to OpenRouter and its model provider for reading. Use a copy without personal details.':'أوافق على إرسال هذه النسخة إلى OpenRouter ومزوّد النموذج لقراءتها. استخدم نسخة من دون بيانات شخصية.',
+    'Read on this device':'اقرأ على هذا الجهاز',
+    'OpenRouter was unavailable. This result was read on your device.':'كانت خدمة OpenRouter غير متاحة، فتمت قراءة هذا الطلب على جهازك.',
+    'Looking up imaging centers in your city…':'جارٍ البحث عن مراكز التصوير بمدينتك…',
+    'Google Maps search is temporarily unavailable. Showing what is in the ScanJO directory.':'البحث بخرائط Google غير متاح مؤقتًا. نعرض البيانات الموجودة في دليل ScanJO.',
+    'Add your city to your home address to search Google Maps.':'أضف اسم مدينتك إلى عنوان السكن للبحث بخرائط Google.',
+    'More imaging locations in your city':'مراكز تصوير إضافية بمدينتك',
+    'Google Maps terms and privacy for center search':'شروط وخصوصية البحث عن المراكز بخرائط Google',
+    'When center search is enabled, ScanJO sends Google Maps the city, search language and a general search for imaging centers. Prices, deposits and appointments are managed in ScanJO.':'عند تفعيل البحث عن المراكز، يرسل ScanJO لخرائط Google اسم المدينة ولغة البحث وطلبًا عامًا للبحث عن مراكز تصوير. الأسعار والعربون والمواعيد يديرها المركز في ScanJO.',
+    'Google Maps Terms of Service':'شروط استخدام خرائط Google',
+    'Google Privacy Policy':'سياسة خصوصية Google',
+    'Update your home address to see centers in your city':'حدّث عنوان السكن في ملفك لعرض مراكز مدينتك',
+    'No center in your city has listed the requested scan for online booking.':'ما في مركز بمدينتك عارض الفحص المطلوب للحجز الإلكتروني.',
+    'Imaging directory in your city':'دليل مراكز التصوير في مدينتك',
+    'Contact the center to confirm the requested scan, price and appointment.':'تواصل مع المركز للتأكد من توفّر الفحص المطلوب والسعر والموعد.',
+    'Why this center?':'ليش اقترحنا هذا المركز؟',
+    'Offers all requested scans.':'بيقدّم كل الفحوصات المطلوبة.',
+    'Offers some of your requested scans.':'بيقدّم بعض الفحوصات المطلوبة.',
+    'It’s in your home area.':'المركز ضمن منطقة سكنك.',
+    'Next available appointment':'أقرب موعد متاح',
+    'No online appointments listed':'ما في مواعيد منشورة إلكترونيًا',
+    'Scan price':'سعر الفحص',
+    'Deposit':'العربون',
+    'Not listed by center':'المركز ما أضافه لسه',
+    'View booking details':'عرض تفاصيل الحجز',
+    'Centers covering all selected scans come first, then your preferred city. Other cities and partial matches are included.':'الأولوية للمراكز التي توفّر كل الفحوصات، ثم للمدينة المفضلة. نعرض أيضًا البدائل المتاحة.',
+    'Then sort by':'ثم رتّب حسب',
+    'Earliest availability across scans':'أقرب مواعيد للفحوصات',
+    'Lowest listed total':'أقل مجموع أسعار',
+    'Nearest':'الأقرب',
+    'All selected scans':'جميع الفحوصات المطلوبة',
+    '· Preferred city':'· المدينة المفضلة',
+    'Listed total for matched scans ·':'مجموع أسعار الفحوصات المتوفرة ·',
+    'View details & booking →':'التفاصيل والحجز ←',
+    'View on map ↗':'عرض على الخريطة ↗',
+    'No open slots':'لا يوجد موعد متاح',
+    'Ask for price':'استفسر عن السعر',
+    'No single center lists all selected scans. Check each scan separately.':'لا يوجد مركز يوفّر جميع الفحوصات المحددة. تحقق من كل فحص على حدة.',
+    'No available device listed for':'لا يوجد جهاز متاح لفحص',
+    'AI is unavailable. Select your scans manually.':'التحليل الآلي غير متاح حاليًا. اختر الفحوصات يدويًا.',
+    'Analyze with AI':'تحليل بالذكاء الاصطناعي',
+    'Choose a photo or PDF':'اختر صورة أو ملف PDF',
+    'Change file':'تغيير الملف',
+    'Upload scan request': 'ارفع طلب الفحص',
+    'Choose a file above. Analysis is separate from saving.':'اختر صورة أو ملف PDF. التحليل والحفظ خطوتان منفصلتان.',
+    'I agree to send this entire referral, including any personal health information, to OpenAI for analysis. Remove identifying details first if possible.':'أوافق على إرسال كامل الإحالة بما فيها المعلومات الصحية الشخصية إلى OpenAI للتحليل. يُفضّل إزالة بيانات التعريف أولًا إن أمكن.',
+    'Save a private copy':'حفظ نسخة خاصة',
+    'Save scan request':'حفظ طلب الفحص',
+    'Optional scan name':'اسم الفحص (اختياري)',
+    'Saved scan requests (':'طلبات الفحص المحفوظة (',
+    'No saved scan requests yet.':'ما في طلبات فحص محفوظة.',
+    'Reading referral…':'جارٍ قراءة الإحالة…',
+    'Check against your referral':'طابق النتائج مع الإحالة',
+    'X-ray':'الأشعة السينية',
+    'PET-CT Scan':'التصوير البوزيتروني المقطعي',
+    'Mammography':'تصوير الثدي',
+    'Ultrasound':'الموجات فوق الصوتية',
+    'CT Scan':'التصوير المقطعي',
+    'JOD':'د.أ',
+    'Understand your scan request and find your next step.':'افهم طلب الفحص واختر خطوتك التالية بثقة.',
   });
-})();
+
+  Object.assign(translations, {
+    "Something went wrong. Please try again.": "حدث خطأ. حاول مرة أخرى.",
+    "Could not verify your sign-in session.": "تعذّر التحقق من جلسة تسجيل الدخول.",
+    "Example A": "المركز التجريبي أ",
+    "Khalda": "خلدا",
+    "Example B": "المركز التجريبي ب",
+    "University Street": "شارع الجامعة",
+    "Example C": "المركز التجريبي ج",
+    "Shmeisani": "الشميساني",
+    "Amman": "عمّان",
+    "Sample referral": "إحالة تجريبية",
+    "(Jordan)": "(بتوقيت الأردن)",
+    "Care that feels clear. Find your next step with confidence.": "رعاية أوضح. اختر خطوتك التالية بثقة.",
+    "Footer navigation": "روابط أسفل الصفحة",
+    "Social media": "وسائل التواصل الاجتماعي",
+    "Facebook": "فيسبوك",
+    "Twitter": "تويتر",
+    "Instagram": "إنستغرام",
+    "ScanJO. All rights reserved.": "ScanJO. جميع الحقوق محفوظة.",
+    "ScanJO · Profile": "ScanJO · الملف الشخصي",
+    "ScanJO · Settings": "ScanJO · الإعدادات",
+    "ScanJO · Center profile": "ScanJO · ملف المركز",
+    "Could not sign out. Please try again.": "تعذّر تسجيل الخروج. حاول مرة أخرى.",
+    "Open profile menu": "فتح قائمة الحساب",
+    "Profile": "الملف الشخصي",
+    "Settings": "الإعدادات",
+    "Logout": "تسجيل الخروج",
+    "Center schedule": "جدول المركز",
+    "Sign out": "تسجيل الخروج",
+    "Could not load your center schedule.": "تعذّر تحميل جدول المركز.",
+    "Pricing and deposit updated.": "تم تحديث السعر والعربون.",
+    "Could not update scan pricing.": "تعذّر تحديث سعر الفحص.",
+    "Appointment slot published.": "تم نشر الموعد.",
+    "Could not publish this slot.": "تعذّر نشر الموعد.",
+    "Could not add this scan type.": "تعذّرت إضافة نوع الفحص.",
+    "Could not update the device status.": "تعذّر تحديث حالة الجهاز.",
+    "Appointment slot removed.": "تم حذف الموعد.",
+    "Could not remove this slot.": "تعذّر حذف الموعد.",
+    "Could not update this booking.": "تعذّر تحديث الحجز.",
+    "Loading…": "جارٍ التحميل…",
+    "Center staff sign in": "دخول موظفي المركز",
+    "Sign in with the center administrator account to manage published appointments and pricing.": "سجّل الدخول بحساب مسؤول المركز لإدارة المواعيد والأسعار.",
+    "CENTER PORTAL": "بوابة المركز",
+    "Appointments & deposits": "المواعيد والعربون",
+    "Publish available times and set the deposit percentage for each scan.": "انشر المواعيد المتاحة وحدّد نسبة العربون لكل فحص.",
+    "No center is assigned to this account": "لا يوجد مركز مرتبط بهذا الحساب",
+    "Ask the ScanJO administrator to link your account to a medical center.": "اطلب من مسؤول ScanJO ربط حسابك بمركز طبي.",
+    "DEVICES & SCAN TYPES": "الأجهزة وأنواع الفحوصات",
+    "Confirm what your center offers": "حدّد الفحوصات التي يوفّرها المركز",
+    "For a general radiology device, add only the specific examinations the center actually performs. Patients can only book a listed scan type.": "لأجهزة الأشعة العامة، أضف فقط الفحوصات التي يجريها المركز فعليًا. يمكن للمريض حجز الفحوصات المدرجة فقط.",
+    "Available": "متاح",
+    "Maintenance": "قيد الصيانة",
+    "Unavailable": "غير متاح",
+    "Save status": "حفظ الحالة",
+    "Add a scan type": "إضافة نوع فحص",
+    "Select an examination": "اختر فحصًا",
+    "Add scan type": "إضافة الفحص",
+    "All compatible catalog scan types are already assigned.": "تم ربط جميع الفحوصات المتوافقة مع هذا الجهاز.",
+    "SCAN PRICES": "أسعار الفحوصات",
+    "Set the first payment": "حدّد الدفعة الأولى",
+    "Customers pay the deposit online before the center confirms the appointment. Values are in JOD.": "يدفع المريض العربون إلكترونيًا قبل تأكيد المركز للموعد. الأسعار بالدينار الأردني.",
+    "Full scan price and deposit rate": "سعر الفحص الكامل ونسبة العربون",
+    "Full price (JOD)": "السعر الكامل (د.أ)",
+    "Deposit %": "نسبة العربون ٪",
+    "Save": "حفظ",
+    "Add an exact scan type above before setting a price or accepting online bookings.": "أضف نوع الفحص أعلاه قبل تحديد السعر أو استقبال الحجوزات الإلكترونية.",
+    "AVAILABILITY": "المواعيد المتاحة",
+    "Publish appointment times": "نشر مواعيد الحجز",
+    "Each device can have one booking per time slot.": "يُسمح بحجز واحد لكل جهاز في الفترة الواحدة.",
+    "Device": "الجهاز",
+    "Select a device": "اختر جهازًا",
+    "Start": "البداية",
+    "End": "النهاية",
+    "Publish time": "نشر الموعد",
+    "No appointment times have been published yet.": "لم تُنشر أي مواعيد بعد.",
+    "Remove": "إزالة",
+    "PATIENT REQUESTS": "طلبات المرضى",
+    "Booking requests": "طلبات الحجز",
+    "Review paid deposits, then confirm or decline the request. Declining triggers a test refund.": "راجع العربون المدفوع ثم أكّد الطلب أو ارفضه. الرفض يؤدي إلى استرداد تجريبي للمبلغ.",
+    "No booking requests yet.": "لا توجد طلبات حجز بعد.",
+    "· Payment:": "· الدفع:",
+    "Confirm": "تأكيد",
+    "Decline & refund": "رفض واسترداد المبلغ",
+    "Could not load this center profile.": "تعذّر تحميل ملف المركز.",
+    "Back to Find a scan": "العودة للبحث عن فحص",
+    "Loading center profile…": "جارٍ تحميل ملف المركز…",
+    "Jordan": "الأردن",
+    "All centers": "جميع المراكز",
+    "Illustrative MRI imaging room; not a photo of this center": "صورة توضيحية لغرفة رنين مغناطيسي ولا تعود لهذا المركز",
+    "Illustrative image": "صورة توضيحية",
+    "Center photo": "صورة المركز",
+    "SCANJO CENTER PROFILE": "ملف المركز على ScanJO",
+    "Call center": "اتصل بالمركز",
+    "Official website": "الموقع الرسمي",
+    "ABOUT THE CENTER": "عن المركز",
+    "About this center": "نبذة عن المركز",
+    "For exact scan types, preparation requirements, and current availability, please contact the center directly.": "تواصل مع المركز للتأكد من نوع الفحص والتحضير المطلوب والمواعيد المتاحة.",
+    "CARE OPTIONS": "خيارات الرعاية",
+    "Services at this center": "خدمات المركز",
+    "Service details have not been added yet. Contact the center to ask about available scans.": "لم تُضف تفاصيل الخدمات بعد. اسأل المركز عن الفحوصات المتاحة.",
+    "Imaging equipment": "أجهزة التصوير",
+    "online slots": "مواعيد للحجز الإلكتروني",
+    "Call to confirm availability": "اتصل للتأكد من التوفّر",
+    "PLAN YOUR VISIT": "خطّط لزيارتك",
+    "Contact and location": "الموقع والتواصل",
+    "Contact the center for its address": "تواصل مع المركز لمعرفة العنوان",
+    "Governorate": "المحافظة",
+    "Phone": "الهاتف",
+    "Map showing": "خريطة تعرض",
+    "Open directions in Google Maps": "فتح الاتجاهات في خرائط جوجل",
+    "Listed services and contact information are provided for planning. Please call the center to confirm services, preparation instructions, and appointment availability.": "معلومات الخدمات والتواصل لمساعدتك في التخطيط. اتصل بالمركز لتأكيد الخدمة وتعليمات التحضير وتوفّر المواعيد.",
+    "Could not load medical centers.": "تعذّر تحميل المراكز الطبية.",
+    "Find medical centers across Jordan, explore their services, and discover where to get the care you need.": "استكشف المراكز الطبية في الأردن وخدماتها واعرف أين يمكنك الحصول على الرعاية التي تحتاجها.",
+    "available devices ·": "أجهزة متاحة ·",
+    "View center profile": "عرض ملف المركز",
+    "Center pages": "صفحات المراكز",
+    "Previous": "السابق",
+    "Page": "الصفحة",
+    "of": "من",
+    "Next": "التالي",
+    "Missing Stripe checkout session.": "جلسة الدفع عبر سترايب مفقودة.",
+    "Could not check payment status.": "تعذّر التحقق من حالة الدفع.",
+    "STRIPE TEST CHECKOUT": "الدفع التجريبي عبر سترايب",
+    "Checking your payment…": "جارٍ التحقق من الدفع…",
+    "Deposit paid": "تم دفع العربون",
+    "Payment not completed": "لم يكتمل الدفع",
+    "Payment is processing": "جارٍ معالجة الدفع",
+    "Your deposit was received in test mode. Your appointment request is now waiting for the center to confirm.": "استلمنا العربون في الوضع التجريبي. طلب الحجز بانتظار تأكيد المركز.",
+    "No successful payment was recorded. You can return to the scan page and choose another available time.": "لم تُسجّل دفعة ناجحة. يمكنك العودة إلى صفحة الفحص واختيار موعد آخر.",
+    "We are verifying your payment with Stripe. Please refresh this page in a moment if the status does not update.": "نتحقق من الدفعة عبر سترايب. إذا لم تتغيّر الحالة، حدّث الصفحة بعد قليل.",
+    "View my bookings": "عرض حجوزاتي",
+    "Could not load center comparisons.": "تعذّر تحميل مقارنة المراكز.",
+    "Could not load device information.": "تعذّر تحميل معلومات الجهاز.",
+    "Could not send your booking request.": "تعذّر إرسال طلب الحجز.",
+    "Loading device information…": "جارٍ تحميل معلومات الجهاز…",
+    "Full scan price": "سعر الفحص الكامل",
+    "Not set by center": "لم يحدّده المركز",
+    "Deposit due online": "العربون المطلوب إلكترونيًا",
+    "JOD (": "د.أ (",
+    "Choose an available day": "اختر يومًا متاحًا",
+    "Available appointment days": "أيام الحجز المتاحة",
+    "times": "مواعيد",
+    "Available appointment times": "أوقات الحجز المتاحة",
+    "Sample appointment times are seeded for testing and are not confirmed by the center.": "هذه مواعيد تجريبية ولم يؤكّدها المركز.",
+    "Deposit due now:": "العربون المطلوب الآن:",
+    "% of the": "٪ من",
+    "JOD scan price. Your appointment stays pending until the center confirms it.": "د.أ من سعر الفحص. يبقى الحجز معلّقًا لحين تأكيد المركز.",
+    "Secure online card payment through Stripe only. Cash is not accepted.": "الدفع الآمن بالبطاقة عبر سترايب فقط. لا يُقبل الدفع النقدي.",
+    "Stripe test mode: no real money will be charged. If the center declines, the test deposit is refunded.": "وضع سترايب التجريبي. لن تُخصم أموال حقيقية، وإذا رفض المركز الطلب يُسترد العربون التجريبي.",
+    "The center has not listed a specific scan type yet. Contact the center before booking.": "لم يحدّد المركز نوع الفحص بعد. تواصل معه قبل الحجز.",
+    "The center has not set the full scan price and deposit for this procedure yet.": "لم يحدّد المركز سعر هذا الفحص وعربونه بعد.",
+    "No online appointment times are currently available.": "لا توجد مواعيد متاحة للحجز الإلكتروني حاليًا.",
+    "Call the center to request a time": "اتصل بالمركز لطلب موعد",
+    "Opening secure checkout…": "جارٍ فتح صفحة الدفع الآمن…",
+    "Continue to secure Stripe payment": "المتابعة للدفع الآمن عبر سترايب",
+    "Checking your sign-in…": "جارٍ التحقق من تسجيل الدخول…",
+    "Search result pages": "صفحات نتائج البحث",
+    "Could not load available scans.": "تعذّر تحميل الفحوصات المتاحة.",
+    "Find Jordanian medical centers that list the scan or procedure you need. Contact the center to confirm current appointment availability.": "ابحث عن مراكز في الأردن تقدّم الفحص أو الإجراء المطلوب. تواصل مع المركز لتأكيد المواعيد المتاحة.",
+    "Find Centers": "البحث عن مراكز",
+    "SCAN PROVIDERS": "مقدّمو الخدمة",
+    "Centers offering scans": "المراكز التي توفّر الفحوصات",
+    "About this device": "عن الجهاز",
+    "Medical imaging equipment available at this center.": "جهاز تصوير طبي متوفّر في هذا المركز.",
+    "appointment slots": "مواعيد للحجز",
+    "Contact center to confirm availability": "تواصل مع المركز لتأكيد التوفّر",
+    "Device name": "اسم الجهاز",
+    "Ask the center about preparation instructions for your appointment.": "اسأل المركز عن تعليمات التحضير قبل الموعد.",
+    "View center details": "عرض تفاصيل المركز",
+    "Book this device": "حجز هذا الجهاز",
+    "View service details": "عرض تفاصيل الخدمة",
+    "No centers match these filters. Try a different city or search term.": "لا توجد مراكز مطابقة. جرّب مدينة أو عبارة بحث أخرى.",
+    "Detailed imaging of organs and soft tissues.": "تصوير تفصيلي للأعضاء والأنسجة الرخوة.",
+    "Cross-sectional images of the body.": "صور مقطعية للجسم.",
+    "Specialized imaging for certain diagnostic needs.": "تصوير متخصّص لاحتياجات تشخيصية محدّدة.",
+    "Imaging that uses sound waves.": "تصوير باستخدام الموجات الصوتية.",
+    "Your Care Journey, Made Simpler": "رحلة رعاية أسهل",
+    "Find Medical Centers": "البحث عن مراكز طبية",
+    "Locate trusted centers offering your specific scan.": "اعثر على مراكز موثوقة توفّر الفحص المطلوب.",
+    "Check Equipment Availability": "التحقق من توفّر الأجهزة",
+    "Explore reported equipment availability to plan your visit.": "راجع حالة الأجهزة للتخطيط لزيارتك.",
+    "Understand Preparation": "التحضير للفحص",
+    "Learn about preparation requirements before your appointment.": "تعرّف على التحضيرات المطلوبة قبل موعدك.",
+    "Important:": "مهم:",
+    "Always confirm specific preparation instructions with your healthcare provider or the medical center before your scan.": "تأكّد من تعليمات التحضير الخاصة بفحصك مع طبيبك أو المركز الطبي قبل الموعد.",
+    "MRI scan image": "صورة رنين مغناطيسي",
+    "Doctor reviewing a medical prescription": "طبيب يراجع وصفة طبية",
+    "Bright healthcare center hallway": "ممرّ في مركز صحي",
+    "Healthcare professional discussing options with a patient": "مختص يناقش الخيارات مع المريض",
+    "Medical services preview": "معاينة الخدمات الطبية",
+    "e.g. Dana Ahmad": "مثال: دانا أحمد",
+    "e.g. 1234567890": "مثال: 1234567890",
+    "e.g. name@example.com": "مثال: name@example.com",
+    "e.g. +962 7X XXX XXXX": "مثال: ‎+962 7X XXX XXXX",
+    "Choose a password (8+ characters)": "اختر كلمة مرور من ٨ خانات على الأقل",
+    "Type the same password again": "أعد كتابة كلمة المرور",
+    "You are already signed in. Opening your dashboard…": "أنت مسجّل الدخول. جارٍ فتح لوحة التحكم…",
+    "You are already signed in. Taking you to ScanJO…": "أنت مسجّل الدخول. جارٍ الانتقال إلى ScanJO…",
+    "ScanJO home": "الرئيسية في ScanJO",
+    "Could not sign in. Please try again.": "تعذّر تسجيل الدخول. حاول مجددًا.",
+    "Could not create your account. Please try again.": "تعذّر إنشاء الحساب. حاول مجددًا.",
+    "Enter your own details. Any “e.g.” text is only an example and will not be submitted.": "أدخل بياناتك الشخصية. النصوص التي تبدأ بكلمة «مثال» للتوضيح فقط ولن تُرسل.",
+    "Creating account…": "جارٍ إنشاء الحساب…",
+    "Your health, simplified. Sign in to continue to your ScanJO account.": "سجّل الدخول للمتابعة إلى حسابك في ScanJO.",
+    "Account created successfully. Please log in to continue.": "تم إنشاء الحساب بنجاح. سجّل الدخول للمتابعة.",
+    "Enter your password": "أدخل كلمة المرور",
+    "Signing in…": "جارٍ تسجيل الدخول…",
+    "Could not load your saved scan requests.": "تعذّر تحميل طلبات الفحص المحفوظة.",
+    "Could not save your scan request.": "تعذّر حفظ طلب الفحص.",
+    "Choose a JPG, PNG or PDF up to 10 MB.": "اختر صورة JPG أو PNG أو ملف PDF حتى ١٠ ميغابايت.",
+    "Saving…": "جارٍ الحفظ…",
+    "Checking sign-in…": "جارٍ التحقق من تسجيل الدخول…",
+    "Referral": "إحالة",
+    "Could not load your profile.": "تعذّر تحميل الملف الشخصي.",
+    "Could not load your bookings.": "تعذّر تحميل الحجوزات.",
+    "Could not load your payments.": "تعذّر تحميل المدفوعات.",
+    "Loading your profile…": "جارٍ تحميل الملف الشخصي…",
+    "Not scheduled": "غير مجدول",
+    "'s profile photo": "الصورة الشخصية",
+    "YOUR ACCOUNT": "حسابك",
+    "My profile": "ملفي الشخصي",
+    "Your account overview, bookings, and payments.": "نظرة عامة على حسابك وحجوزاتك ومدفوعاتك.",
+    "YOUR DETAILS": "بياناتك",
+    "Account information": "معلومات الحساب",
+    "Edit settings": "تعديل الإعدادات",
+    "Email address": "البريد الإلكتروني",
+    "YOUR HEALTH": "صحتك",
+    "Medical history": "التاريخ الطبي",
+    "Edit medical history": "تعديل التاريخ الطبي",
+    "Conditions and diseases": "الحالات الصحية والأمراض",
+    "None added": "لم تُضف معلومات",
+    "Allergies": "الحساسية",
+    "Previous surgeries": "العمليات السابقة",
+    "Current medications": "الأدوية الحالية",
+    "Keep this information up to date. It does not replace professional medical advice.": "حافظ على تحديث هذه المعلومات. وهي لا تغني عن الاستشارة الطبية.",
+    "YOUR APPOINTMENTS": "مواعيدك",
+    "My bookings": "حجوزاتي",
+    "Loading your bookings…": "جارٍ تحميل الحجوزات…",
+    "You do not have any bookings yet.": "لا توجد لديك حجوزات حتى الآن.",
+    "Medical scan": "فحص طبي",
+    "Center information unavailable": "معلومات المركز غير متاحة",
+    "City": "المدينة",
+    "Starts": "يبدأ",
+    "Ends": "ينتهي",
+    "Notes": "ملاحظات",
+    "YOUR TRANSACTIONS": "معاملاتك",
+    "My payments": "مدفوعاتي",
+    "Loading your payments…": "جارٍ تحميل المدفوعات…",
+    "There are no payments linked to your bookings yet.": "لا توجد مدفوعات مرتبطة بحجوزاتك حتى الآن.",
+    "For": "مقابل",
+    "Medical scan booking": "حجز فحص طبي",
+    "Payment method": "طريقة الدفع",
+    "Not specified": "غير محدّد",
+    "Payment date": "تاريخ الدفع",
+    "Reference": "الرقم المرجعي",
+    "Could not load your settings.": "تعذّر تحميل الإعدادات.",
+    "Loading your settings…": "جارٍ تحميل الإعدادات…",
+    "Your settings have been saved.": "تم حفظ الإعدادات.",
+    "Could not save your settings. Please try again.": "تعذّر حفظ الإعدادات. حاول مجددًا.",
+    "ACCOUNT PREFERENCES": "تفضيلات الحساب",
+    "Update your personal details, medical history, and account security.": "حدّث بياناتك الشخصية وتاريخك الطبي وإعدادات الأمان.",
+    "Back to profile": "العودة للملف الشخصي",
+    "Personal information": "المعلومات الشخصية",
+    "These details are used for your patient account.": "هذه بيانات حسابك كمريض.",
+    "Prefer not to say": "أفضل عدم الإفصاح",
+    "This information belongs to your private patient profile. Enter one item per line.": "هذه المعلومات ضمن ملفك الطبي الخاص. أدخل كل بند في سطر مستقل.",
+    "For example: asthma, diabetes": "مثال: الربو، السكري",
+    "For example: penicillin, peanuts": "مثال: البنسلين، الفول السوداني",
+    "Add surgery name and year if known": "أدخل اسم العملية والسنة إن أمكن",
+    "For example: medicine name and dose": "مثال: اسم الدواء والجرعة",
+    "Password and security": "كلمة المرور والأمان",
+    "Leave the password fields blank if you do not want to change it.": "اترك حقول كلمة المرور فارغة إذا لم ترغب بتغييرها.",
+    "Current password": "كلمة المرور الحالية",
+    "New password": "كلمة المرور الجديدة",
+    "Confirm new password": "تأكيد كلمة المرور الجديدة",
+    "Save settings": "حفظ الإعدادات",
+    "available": "متاح",
+    "unavailable": "غير متاح",
+    "maintenance": "قيد الصيانة",
+    "successful": "ناجحة",
+    "paid": "مدفوع",
+    "unpaid": "غير مدفوع",
+    "pending": "قيد الانتظار",
+    "confirmed": "مؤكد",
+    "cancelled": "ملغى",
+    "canceled": "ملغى",
+    "refunded": "تم رد المبلغ",
+    "failed": "فشلت العملية",
+    "completed": "مكتمل",
+    "rejected": "مرفوض",
+    "booked": "محجوز",
+    "blocked": "محظور",
+    "cash": "نقدًا",
+    "card": "بطاقة",
+    "online": "إلكتروني",
+    "male": "ذكر",
+    "female": "أنثى",
+    "Radiology": "الأشعة",
+    "MRI": "الرنين المغناطيسي",
+    "CT": "التصوير المقطعي",
+    "PET-CT": "التصوير البوزيتروني المقطعي",
+    "MRI scanner": "جهاز الرنين المغناطيسي",
+    "CT scanner": "جهاز التصوير المقطعي",
+    "Digital X-ray equipment": "جهاز الأشعة السينية الرقمية",
+    "Ultrasound equipment": "جهاز الموجات فوق الصوتية",
+    "Mammography equipment": "جهاز تصوير الثدي",
+    "PET-CT scanner": "جهاز التصوير البوزيتروني المقطعي",
+    "Diagnostic radiology service": "خدمة الأشعة التشخيصية",
+    "Computed tomography service listed by this provider.": "يقدّم هذا المركز خدمة التصوير المقطعي.",
+    "Ultrasound imaging service listed by this provider.": "يقدّم المركز التصوير بالموجات فوق الصوتية.",
+    "General X-ray imaging service listed by this provider.": "يوفّر المركز التصوير بالأشعة السينية.",
+    "Breast imaging service listed by this provider.": "يوفّر المركز خدمة تصوير الثدي.",
+    "PET-CT imaging service listed by this provider.": "يوفّر المركز التصوير البوزيتروني المقطعي.",
+    "Diagnostic radiology center listed in the 2026 Jordan medical network directory. Contact the center to confirm the specific modality.": "مركز أشعة تشخيصية مدرج في دليل الشبكة الطبية الأردنية لعام ٢٠٢٦. تواصل معه لتأكيد نوع الفحص.",
+    "Preparation depends on the scan. Confirm instructions with the center.": "يختلف التحضير حسب الفحص. راجع تعليمات المركز.",
+    "Preparation depends on the examination. Confirm instructions with the center.": "يعتمد التحضير على الفحص. تأكد من التعليمات مع المركز.",
+    "Confirm any preparation with the imaging center.": "تأكد من التحضير المطلوب مع مركز التصوير.",
+    "Confirm preparation and appointment details with the center.": "راجع التحضير وتفاصيل الموعد مع المركز.",
+    "Contact the center to confirm the scan type and preparation instructions.": "اتصل بالمركز لتأكيد نوع الفحص وتعليمات التحضير.",
+    "Cloud analysis failed. Try a clearer image or use local reading for printed referrals.": "تعذّر التحليل السحابي. جرّب صورة أوضح أو القراءة المحلية.",
+    "Images exceed 10 MB.": "حجم الصور يتجاوز ١٠ ميغابايت.",
+    "Cloud analysis is unavailable. Try local reading for printed referrals.": "التحليل السحابي غير متاح. جرّب القراءة المحلية.",
+    "A free OpenRouter model is required.": "يلزم اختيار نموذج مجاني لخدمة التحليل.",
+    "Your referral details": "تفاصيل الإحالة",
+    "Unlisted scan": "فحص غير مدرج",
+    "results found": "نتائج بحث",
+    "JOD": "د.أ",
+    "km": "كم"
+})
+  const english = {
+    "خلدا": "Khalda",
+    "الشميساني": "Shmeisani",
+    "شارع الجامعة": "University Street",
+    "تصوير تشخيصي بالرنين المغناطيسي. يحدد المركز الفحوصات المتاحة وتعليمات التحضير.": "Diagnostic MRI. The center confirms available exams and preparation instructions.",
+    "اتبع التعليمات التي يزوّدك بها مركز التصوير.": "Follow the instructions from your imaging center.",
+    "تواصل مع المركز لمعرفة أنواع التصوير المتاحة لديه.": "Contact the center for available imaging services.",
+    "مركز غزلان للأشعة والرنين المغناطيسي": "Ghazlan Radiology and MRI Center",
+    "المركز الوطني الاستشاري للأشعة": "National Consultative Radiology Center",
+    "مركز ضياء السماء للأشعة": "Diaa Al Sama Radiology Center",
+    "مركز أبو سارة للأشعة": "Abu Sara Radiology Center",
+    "شركة الأثير للتصوير الشعاعي": "Al Atheer Radiology Company",
+    "مركز جرش للأشعة التشخيصية": "Jerash Diagnostic Radiology Center",
+    "مركز الجنوب للأشعة": "Al Janoub Radiology Center",
+    "عيادة الدكتور بلال البدادية للأشعة التشخيصية": "Dr. Bilal Al Badadiya Diagnostic Radiology Clinic",
+    "مركز معان للأشعة التشخيصية": "Maan Diagnostic Radiology Center",
+    "مركز الأشعة التخصصي": "Specialized Radiology Center",
+    "شارع الملكة رانيا، بجانب الجامعة الأردنية، عمّان": "Queen Rania Street, next to the University of Jordan, Amman",
+    "شارع ابن خلدون 39، الدوار الرابع، جبل عمّان": "39 Ibn Khaldoun Street, Fourth Circle, Jabal Amman",
+    "جبل عمّان، شارع الملكة نور، عمّان 11152": "Jabal Amman, Queen Noor Street, Amman 11152",
+    "الرمثا، إربد، الأردن": "Ramtha, Irbid, Jordan",
+    "الوحدات، عمّان": "Wehdat, Amman",
+    "شارع الملك حسين، الزرقاء": "King Hussein Street, Zarqa",
+    "شارع الأمير حسن، إربد": "Prince Hassan Street, Irbid",
+    "قرب الاتصالات القديمة، جرش": "Near the former telecom office, Jerash",
+    "شارع الإيطالي، الكرك": "Al Itali Street, Karak",
+    "الحما السمرّا، الطفيلة": "Al Hama Al Samra, Tafilah",
+    "حي المستشفى، معان": "Hospital District, Maan",
+    "مقابل مستشفى الأميرة هيا العسكري، العقبة": "Opposite Princess Haya Military Hospital, Aqaba",
+    "عجلون، الأردن": "Ajloun, Jordan",
+    "المفرق، الأردن": "Mafraq, Jordan",
+    "يعلن المركز عن خدمات تصوير تشخيصي تشمل الرنين المغناطيسي، الطبقي المحوري، الألتراساوند، والأشعة العامة.": "The center lists MRI, CT, ultrasound and general X-ray services.",
+    "يعلن قسم الأشعة عن خدمات MRI 3T وCT متعدد الشرائح والأشعة الرقمية والألتراساوند وتصوير الثدي.": "The radiology department lists 3T MRI, multislice CT, digital X-ray, ultrasound and breast imaging.",
+    "يعلن المستشفى عن خدمات رنين مغناطيسي 3T ومفراس طبقي. تواصل مع المستشفى لتأكيد نوع الفحص والتوفر.": "The hospital lists 3T MRI and CT. Contact the hospital to confirm exam type and availability.",
+    "مستشفى جامعي في شمال الأردن. قسم الأشعة يعلن عن خدمات تصوير تشخيصي وتداخلي.": "A teaching hospital in northern Jordan offering diagnostic imaging and interventional radiology.",
+    "مركز تصوير طبي في منطقة الوحدات بعمّان، ويركّز بحسب بيانات الدليل على فحوصات الرنين المغناطيسي. يمكن للمريض التواصل معه للاستفسار عن نوع الفحص المناسب، المواعيد، تعليمات التحضير، والتكلفة قبل الزيارة.": "An imaging center in Wehdat, Amman, listed for MRI. Contact the center for exam types, appointments, preparation and prices.",
+    "مستشفى الإيمان مدرج لدى هيئة اعتماد المؤسسات الصحية كوحدة تصوير للثدي معتمدة. تواصل مع المستشفى لتأكيد الخدمات والمواعيد.": "Al Iman Hospital is listed by the Health Care Accreditation Council for breast imaging. Confirm services and appointments with the hospital.",
+    "وحدة تصوير الثدي بالمستشفى مدرجة ضمن وحدات تصوير الثدي المعتمدة لدى هيئة اعتماد المؤسسات الصحية. تواصل مع المستشفى لتأكيد الخدمات والمواعيد.": "The hospital’s breast imaging unit is listed by the Health Care Accreditation Council. Confirm services and appointments with the hospital.",
+    "أدخلي البريد الإلكتروني.": "Enter your email.",
+    "أدخلي بريدًا إلكترونيًا صحيحًا.": "Enter a valid email.",
+    "أدخلي كلمة المرور.": "Enter your password.",
+    "إلكتروني": "Online",
+    "اختاري الإجراء الطبي.": "Choose a medical procedure.",
+    "اختاري رقم صفحة من 1 إلى": "Choose a page from 1 to",
+    "اختاري موعدًا متاحًا.": "Select an available appointment.",
+    "اختاري نوع التصوير المحدد قبل الحجز.": "Choose the exact scan type before booking.",
+    "الإجراء المختار غير متاح لهذا الجهاز أو المركز.": "This procedure is not available on the selected device or at this center.",
+    "البريد الإلكتروني أو كلمة المرور غير صحيحة.": "Incorrect email or password.",
+    "بطاقة": "Card",
+    "تأكيد كلمة المرور غير مطابق.": "The password confirmation does not match.",
+    "تعذر إكمال الطلب.": "Could not complete the request.",
+    "تعذر تحميل ملخص لوحة التحكم.": "Could not load the dashboard summary.",
+    "تم إرسال طلب الحجز للمركز، وسيظهر بانتظار التأكيد.": "Booking request sent. Awaiting center confirmation.",
+    "تم إنشاء الحساب بنجاح. سجّلي الدخول للمتابعة.": "Account created. Sign in to continue.",
+    "تم إنشاء المستخدم بنجاح.": "User created successfully.",
+    "تم تأكيد الموعد.": "Appointment confirmed.",
+    "تم تحديث حالة الجهاز.": "Device status updated.",
+    "تم تحديث سعر الفحص ونسبة العربون.": "Scan price and deposit percentage updated.",
+    "تم حذف الموعد المتاح.": "Available slot removed.",
+    "تم رفض الطلب وإرجاع العربون التجريبي.": "Request declined and test deposit refunded.",
+    "تمت إضافة الفحص إلى الخدمات التي أكدها المركز.": "Scan added to the center’s confirmed services.",
+    "حجم الملف يجب ألا يتجاوز 10 ميغابايت.": "File size must not exceed 10 MB.",
+    "قيمة العربون غير صالحة.": "Invalid deposit amount.",
+    "لا يمكن حذف فترة مرتبطة بطلب حجز.": "Cannot remove a slot linked to a booking request.",
+    "لا يمكن مراجعة الطلب قبل نجاح دفع العربون.": "A successful deposit is required before review.",
+    "لا يمكن نشر مواعيد لجهاز غير متاح.": "Cannot publish slots for an unavailable device.",
+    "لا يملك هذا الحساب صلاحية تسجيل الدخول.": "This account cannot sign in.",
+    "لم يحدد المركز سعر الفحص ونسبة العربون بعد.": "The center has not yet set a price and deposit percentage.",
+    "نقدًا": "Cash",
+    "هذا البريد الإلكتروني مسجل من قبل.": "This email is already registered.",
+    "هذا الرقم الوطني مسجل من قبل.": "This national ID is already registered.",
+    "هذا الفحص غير متاح في المركز أو على الجهاز المختار.": "This scan is unavailable at the selected center or device.",
+    "هذا الموعد لم يعد متاحًا. اختاري موعدًا آخر.": "This slot is no longer available. Choose another.",
+    "هذا الموعد مرتبط بطلب آخر.": "This slot is linked to another request.",
+    "يتعارض هذا الموعد مع فترة أخرى على الجهاز نفسه.": "This slot overlaps another one on the same device.",
+    "يجب تسجيل الدخول بحساب مريض لإتمام الحجز.": "Sign in as a patient to complete the booking.",
+    "يجب ربط الحساب بملف مريض لإتمام الحجز.": "Link your account to a patient profile before booking.",
+    "يجب ربط الحساب بملف مريض لرفع طلب الفحص.": "Link your account to a patient profile before uploading a scan request.",
+    "عمّان": "Amman",
+    "عمان": "Amman",
+    "إربد": "Irbid",
+    "البلقاء": "Balqa",
+    "الزرقاء": "Zarqa",
+    "الطفيلة": "Tafilah",
+    "العقبة": "Aqaba",
+    "الكرك": "Karak",
+    "المفرق": "Mafraq",
+    "جرش": "Jerash",
+    "عجلون": "Ajloun",
+    "مادبا": "Madaba",
+    "معان": "Maan",
+    "الأشعة التشخيصية": "Diagnostic radiology",
+    "خدمات الأشعة التشخيصية": "Diagnostic radiology services",
+    "خدمة تصوير بالرنين المغناطيسي مدرجة لدى المركز. اتصل للتأكد من نوع الفحص والتوفر.": "This center lists MRI services. Call to confirm your scan and availability.",
+    "تعليمات التحضير تختلف حسب الفحص؛ يرجى التأكد من المركز.": "Preparation varies by exam. Confirm with the center.",
+    "خدمات تصوير وأشعة تشخيصية مدرجة لهذا المركز. اتصل بالمركز للتأكد من نوع الجهاز والفحص المتاح.": "This center lists diagnostic imaging services. Call to confirm the equipment and available exams.",
+    "يرجى التواصل مع المركز للتأكد من نوع الفحص وتعليمات التحضير.": "Contact the center to confirm scan type and preparation.",
+    "تم حفظ طلب الفحص بأمان. الحفظ منفصل عن تحليل الإحالة.": "Referral saved. Analysis is separate from saving.",
+    "السلط، وادي الشجرة": "Salt, Wadi Al Shajara"
+}
+  Object.assign(translations, {
+    "Care that feels clear. Find the right scan and your next step with confidence.": "اعثر على الفحص المناسب واختر خطوتك التالية بثقة.",
+    "Explore trusted imaging centers across Jordan.": "استكشف مراكز التصوير الطبي في الأردن.",
+    "Keep your ScanJO account details up to date.": "حافظ على تحديث بيانات حسابك في ScanJO.",
+    "Manage your ScanJO account details and security settings.": "إدارة بيانات حسابك وإعدادات الأمان في ScanJO.",
+    "Diagnostic Radiology": "الأشعة التشخيصية",
+    "Contact the center to confirm available imaging modalities.": "تواصل مع المركز للتأكد من أنواع التصوير المتاحة.",
+    "Computed tomography imaging.": "التصوير المقطعي المحوسب.",
+    "Diagnostic ultrasound imaging.": "التصوير التشخيصي بالموجات فوق الصوتية.",
+    "General X-ray imaging.": "التصوير العام بالأشعة السينية.",
+    "Diagnostic breast imaging.": "تصوير الثدي التشخيصي.",
+    "Combined positron emission tomography and computed tomography imaging.": "تصوير يجمع بين التصوير البوزيتروني والتصوير المقطعي المحوسب.",
+    "Follow the instructions provided by the imaging center.": "اتبع تعليمات مركز التصوير.",
+    "Follow instructions provided by the imaging center.": "اتبع تعليمات مركز التصوير.",
+    "The provided credentials are incorrect.": "بيانات تسجيل الدخول غير صحيحة.",
+    "The email field is required.": "البريد الإلكتروني مطلوب.",
+    "The password field is required.": "كلمة المرور مطلوبة.",
+    "The email has already been taken.": "البريد الإلكتروني مسجّل مسبقًا.",
+    "The password field confirmation does not match.": "تأكيد كلمة المرور غير مطابق.",
+    "The name field is required.": "الاسم مطلوب.",
+    "The password field must be at least 8 characters.": "كلمة المرور يجب أن تكون من ٨ خانات على الأقل.",
+    "The email field must be a valid email address.": "أدخل بريدًا إلكترونيًا صحيحًا.",
+    "Unauthenticated.": "سجّل الدخول أولًا.",
+    "Too Many Attempts.": "محاولات كثيرة. حاول مجددًا لاحقًا.",
+    "Server Error": "حدث خطأ في الخادم.",
+    "Not Found": "غير موجود",
+    "stripe": "سترايب",
+    "Stripe": "سترايب",
+    "processing": "قيد المعالجة",
+  })
+  const originals = new WeakMap()
+  let active = localStorage.getItem('scanjo-language') === 'en' ? 'en' : 'ar'
+
+  function localize(value) {
+    const key = value.trim().replace(/\s+/g, ' ')
+    const dictionary = active === 'ar' ? translations : english
+    let result = Object.hasOwn(dictionary, key) ? dictionary[key] : key
+    if (/^[\u0600-\u06ff ].+ \| [A-Za-z]/.test(key)) result = key.split(' | ')[active === 'ar' ? 0 : 1]
+    if (active === 'ar' && result === key) {
+      result = key.replace(/^([^،,]+)(?:, |، )(.+)$/, (all, city, address) => Object.hasOwn(translations, city) ? translations[city] + '، ' + (translations[address] || address) : all)
+        .replace(/^(\d+) results found$/, 'نتائج البحث: $1')
+        .replace(/^(\d+) centers$/, 'عدد المراكز: $1')
+        .replace(/^(\d+) (online|appointment) slots$/, 'المواعيد المتاحة: $1')
+        .replace(/^(.+) facility$/, 'مبنى $1')
+        .replace(/\bJOD\b/g, 'د.أ').replace(/\bkm\b/g, 'كم')
+        .replace(/^(.+)'s profile photo$/, 'صورة $1 الشخصية')
+        .replace(/^Map showing (.+)$/, 'خريطة توضح $1')
+    }
+    if (active === 'en') result = result
+      .replace(/^مركز تصوير طبي وأشعة تشخيصية في ([^،]+)، مدرج في دليل الشبكة الطبية الأردنية لعام 2026\..+$/, (_, city) =>
+        'Diagnostic imaging center in ' + (english[city] || city) + ' listed in the 2026 Jordan medical network directory. Call to confirm your exam, preparation and appointment.')
+      .replace(/^([,·] )(.+)$/, (all, separator, address) => separator + (english[address] || address))
+      .replace(/^([^،,]+)(, |، )(.+)$/, (all, city, separator, address) => Object.hasOwn(english, city) ? english[city] + ', ' + (english[address] || address) : all)
+      .replace(/^تجاوزتِ عدد محاولات الدخول. حاولي مرة أخرى بعد (\d+) ثانية\.$/, 'Too many sign-in attempts. Try again in $1 seconds.')
+    return result === key ? value : value.replace(value.trim(), () => result)
+  }
+
+  function update(node, field, current, write) {
+    const saved = originals.get(node) || {}
+    const previous = saved[field]
+    const source = previous?.rendered === current ? previous.source : current
+    const rendered = localize(source)
+    saved[field] = { source, rendered }
+    originals.set(node, saved)
+    if (rendered !== current) write(rendered)
+  }
+
+  const attributes = ['placeholder', 'title', 'aria-label', 'alt']
+  function translate(root) {
+    if (!root || root.parentElement?.closest('[translate="no"],script,style,textarea,.language-button')) return
+    if (root.nodeType === Node.TEXT_NODE) {
+      if (root.nodeValue.trim()) update(root, 'text', root.nodeValue, text => { root.nodeValue = text })
+      return
+    }
+    if (root.nodeType !== Node.ELEMENT_NODE || root.matches('[translate="no"],script,style,textarea:not([placeholder]),.language-button')) return
+    for (const attr of attributes) {
+      if (root.hasAttribute(attr)) update(root, attr, root.getAttribute(attr), text => root.setAttribute(attr, text))
+    }
+    for (const child of root.childNodes) translate(child)
+  }
+
+  function refresh() {
+    document.documentElement.lang = active
+    document.documentElement.dir = active === 'ar' ? 'rtl' : 'ltr'
+    translate(document.querySelector('title'))
+    translate(document.body)
+  }
+  window.scanJoTranslatePage = refresh
+  window.scanJoSetLanguage = lng => {
+    active = lng === 'en' ? 'en' : 'ar'
+    localStorage.setItem('scanjo-language', active)
+    refresh()
+    window.dispatchEvent(new Event('scanjo-language'))
+  }
+  refresh()
+  const observer = new MutationObserver(records => {
+    for (const record of records) {
+      if (record.type === 'childList') record.addedNodes.forEach(translate)
+      else translate(record.target)
+    }
+  })
+  observer.observe(document.body, { childList:true, subtree:true, characterData:true, attributes:true, attributeFilter:attributes })
+  window.addEventListener('storage', e => {
+    if (e.key === 'scanjo-language') window.scanJoSetLanguage(e.newValue)
+  })
+})()

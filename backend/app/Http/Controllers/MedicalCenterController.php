@@ -6,6 +6,7 @@ use App\Models\MedicalCenter;
 use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Response;
+use Illuminate\Validation\Rule;
 
 class MedicalCenterController extends Controller
 {
@@ -50,6 +51,7 @@ class MedicalCenterController extends Controller
             'latitude' => ['nullable', 'numeric', 'between:-90,90'],
             'longitude' => ['nullable', 'numeric', 'between:-180,180'],
             'description' => ['nullable', 'string'],
+            'google_place_id' => ['nullable', 'string', 'max:255', Rule::unique('medical_centers')],
         ]);
 
         $medicalCenter = MedicalCenter::create($data);
@@ -79,6 +81,7 @@ class MedicalCenterController extends Controller
             'latitude' => ['sometimes', 'nullable', 'numeric', 'between:-90,90'],
             'longitude' => ['sometimes', 'nullable', 'numeric', 'between:-180,180'],
             'description' => ['sometimes', 'nullable', 'string'],
+            'google_place_id' => ['sometimes', 'nullable', 'string', 'max:255', Rule::unique('medical_centers')->ignore($medicalCenter->id)],
         ]);
 
         $medicalCenter->update($data);

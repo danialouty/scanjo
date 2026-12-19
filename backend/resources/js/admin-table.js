@@ -84,9 +84,9 @@ export function adminTable(config) {
             const value = this.value(row, column.key);
             if (value == null || value === '') return '—';
             if (column.format === 'status' || column.format === 'sex' || column.format === 'role') return labels[value] || value;
-            if (column.format === 'date') return new Date(value).toLocaleString('ar-JO');
+            if (column.format === 'date') return new Date(value).toLocaleString(this.portalLocale || document.documentElement.lang + '-JO');
             if (column.format === 'money') {
-                return new Intl.NumberFormat('ar-JO', { style: 'currency', currency: row.currency || 'JOD' }).format(Number(value));
+                return new Intl.NumberFormat(this.portalLocale || document.documentElement.lang + '-JO', { style: 'currency', currency: row.currency || 'JOD' }).format(Number(value));
             }
             return value;
         },

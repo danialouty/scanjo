@@ -78,7 +78,7 @@ export default function PatientAuthPage() {
     if (authLoading || !user) return
 
     if (['admin', 'super_admin'].includes(user.role)) {
-      window.location.replace(`${backendUrl}/dashboard`)
+      window.location.replace(user.role === "admin" ? "/center/manage" : `${backendUrl}/dashboard`)
       return
     }
 
@@ -128,7 +128,7 @@ export default function PatientAuthPage() {
     try {
       const signedInUser = await login(Object.fromEntries(new FormData(form)))
       if (['admin', 'super_admin'].includes(signedInUser.role)) {
-        window.location.assign(`${backendUrl}/dashboard`)
+        window.location.assign(signedInUser.role === "admin" ? "/center/manage" : `${backendUrl}/dashboard`)
       } else {
         navigate('/find-scan')
       }

@@ -20,8 +20,7 @@ class PublicSiteController extends Controller
             'center_id' => ['sometimes', 'nullable', 'integer', 'exists:medical_centers,id'],
         ]);
 
-        $publicCenterIds = MedicalCenter::query()
-            ->where('name', 'not like', 'مركز طبي تجريبي %')
+        $publicCenterIds = MedicalCenter::inDirectory()
             ->pluck('id');
 
         $results = CenterDevice::query()
@@ -95,8 +94,7 @@ class PublicSiteController extends Controller
             'availability' => ['sometimes', 'nullable', 'in:available,any'],
         ]);
 
-        $centers = MedicalCenter::query()
-            ->where('name', 'not like', 'مركز طبي تجريبي %')
+        $centers = MedicalCenter::inDirectory()
             ->with(['procedures:id,name'])
             ->withCount([
                 'centerDevices as available_devices_count' => fn ($devices) => $devices->where('status', 'available'),
@@ -118,9 +116,9 @@ class PublicSiteController extends Controller
             ->paginate(9)
             ->withQueryString();
 
-        $cities = MedicalCenter::query()->where('name', 'not like', 'مركز طبي تجريبي %')->whereNotNull('city')->distinct()->orderBy('city')->pluck('city');
+        $cities = MedicalCenter::inDirectory()->whereNotNull('city')->distinct()->orderBy('city')->pluck('city');
         $procedures = MedicalProcedure::query()
-            ->whereHas('centers', fn ($centers) => $centers->where('name', 'not like', 'مركز طبي تجريبي %'))
+            ->whereHas('centers', fn ($centers) => $centers->inDirectory())
             ->orderBy('name')
             ->get(['id', 'name']);
 
@@ -180,7 +178,7 @@ class PublicSiteController extends Controller
             ->take(3)
             ->values();
 
-        $centerQuery = MedicalCenter::query()
+        $centerQuery = MedicalCenter::inDirectory()
             ->with(['procedures:id,name'])
             ->withCount([
                 'centerDevices as available_devices_count' => fn ($devices) => $devices->where('status', 'available'),
@@ -192,7 +190,7 @@ class PublicSiteController extends Controller
             ? $centerQuery->orderBy('name')->limit(3)->get()
             : $centerQuery->whereIn('id', $selectedIds)->get())->values();
 
-        $allCenters = MedicalCenter::query()->orderBy('name')->get(['id', 'name']);
+        $allCenters = MedicalCenter::inDirectory()->orderBy('name')->get(['id', 'name']);
         $procedures = MedicalProcedure::query()->orderBy('name')->get(['id', 'name']);
 
         return response()->json([

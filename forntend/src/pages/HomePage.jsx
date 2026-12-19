@@ -21,7 +21,7 @@ const services = [
   {
     image: 'https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=900&q=85',
     alt: 'Doctor reviewing a medical prescription',
-    title: 'Understand Your Prescription',
+    title: 'Scan Guide',
     description: "Get help identifying the scan written on your doctor's referral.",
     action: 'Upload now',
     to: '/understand-prescription',

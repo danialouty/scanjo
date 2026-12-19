@@ -1,3 +1,4 @@
+import { useLocale } from '../useLanguage'
 import { useEffect, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import api, { getErrorMessage } from '../api'
@@ -5,6 +6,18 @@ import { useAuth } from '../auth/useAuth'
 import { SiteLayout } from '../components/SiteLayout'
 
 export default function DeviceInfoPage() {
+  const locale = useLocale()
+  function slotCount(count) {
+    if (!locale.startsWith('ar')) return count === 1 ? '1 slot' : count + ' slots'
+    const number = count.toLocaleString(locale)
+    switch (new Intl.PluralRules('ar').select(count)) {
+      case 'zero': return 'لا توجد مواعيد'
+      case 'one': return 'موعد واحد'
+      case 'two': return 'موعدان'
+      case 'few': return number + ' مواعيد'
+      default: return number + ' موعدًا'
+    }
+  }
   const { centerDeviceId } = useParams()
   const [searchParams] = useSearchParams()
   const { user, authLoading } = useAuth()
@@ -89,7 +102,7 @@ export default function DeviceInfoPage() {
                 <div className="information-item"><i className="fa-solid fa-location-dot" /><div><span>Location</span><strong>{[center.city, center.address].filter(Boolean).join(', ') || 'Not provided'}</strong></div></div>
                 <div className="information-item"><i className="fa-solid fa-tag" /><div><span>Full scan price</span><strong>{selectedProcedure?.full_price ? `${Number(selectedProcedure.full_price).toFixed(3)} JOD` : 'Not set by center'}</strong></div></div>
                 <div className="information-item"><i className="fa-solid fa-credit-card" /><div><span>Deposit due online</span><strong>{selectedProcedure?.deposit_amount ? `${Number(selectedProcedure.deposit_amount).toFixed(3)} JOD (${Number(selectedProcedure.deposit_percentage).toFixed(2)}%)` : 'Not set by center'}</strong></div></div>
-                <div className="information-item"><i className="fa-solid fa-calendar-check" /><div><span>Available slots</span><strong>{slots.length} upcoming</strong></div></div>
+                <div className="information-item"><i className="fa-solid fa-calendar-check" /><div><span>Available slots</span><strong>{slotCount(slots.length)}</strong></div></div>
                 <div className="information-item"><i className="fa-solid fa-circle-check" /><div><span>Current status</span><strong className={centerDevice.status === 'available' ? 'available' : ''}>{centerDevice.status.replaceAll('_', ' ')}</strong></div></div>
               </div>
               <div className="info-block"><h2><i className="fa-solid fa-clipboard-check" /> Preparation instructions</h2><p>{device.preparation_instructions || 'Please contact the center for preparation instructions.'}</p></div>
@@ -106,14 +119,14 @@ export default function DeviceInfoPage() {
                     <span className="booking-field-label">Choose an available day</span>
                     {availableDays.length ? <div className="booking-day-list" role="group" aria-label="Available appointment days">
                       {availableDays.map((day) => <button type="button" className={`booking-day${day === selectedDay ? ' is-selected' : ''}`} key={day} onClick={() => { setSelectedDay(day); setSelectedSlotId('') }}>
-                        <span>{new Date(`${day}T12:00:00`).toLocaleDateString(undefined, { weekday: 'short' })}</span>
-                        <strong>{new Date(`${day}T12:00:00`).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}</strong>
-                        <small>{slotsByDay[day].length} times</small>
+                        <span>{new Date(`${day}T12:00:00`).toLocaleDateString(locale, { weekday: 'short' })}</span>
+                        <strong>{new Date(`${day}T12:00:00`).toLocaleDateString(locale, { month: 'short', day: 'numeric' })}</strong>
+                        <small>{slotCount(slotsByDay[day].length)}</small>
                       </button>)}
                     </div> : null}
                     {selectedDaySlots.length > 0 && <div className="booking-time-list" role="group" aria-label="Available appointment times">
                       {selectedDaySlots.map((slot) => <button type="button" className={`booking-time${String(slot.id) === selectedSlotId ? ' is-selected' : ''}`} key={slot.id} onClick={() => setSelectedSlotId(String(slot.id))}>
-                        <i className="fa-regular fa-clock" />{new Date(slot.starts_at).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })}
+                        <i className="fa-regular fa-clock" />{new Date(slot.starts_at).toLocaleTimeString(locale, { hour: 'numeric', minute: '2-digit' })}
                       </button>)}
                     </div>}
                     <input type="hidden" name="appointment_slot_id" value={selectedSlotId} />

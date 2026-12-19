@@ -1,3 +1,4 @@
+import { useLocale } from '../useLanguage'
 import { useEffect, useState } from 'react'
 import { Link, Navigate } from 'react-router-dom'
 import api, { getErrorMessage } from '../api'
@@ -15,6 +16,7 @@ const emptyProfile = {
 }
 
 export default function ProfilePage() {
+  const locale = useLocale()
   const { user, authLoading } = useAuth()
   const [profile, setProfile] = useState(emptyProfile)
   const [loading, setLoading] = useState(true)
@@ -68,7 +70,7 @@ export default function ProfilePage() {
   function formatAppointmentDate(value) {
     if (!value) return 'Not scheduled'
     const date = new Date(value)
-    return Number.isNaN(date.getTime()) ? 'Not scheduled' : date.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })
+    return Number.isNaN(date.getTime()) ? 'Not scheduled' : date.toLocaleString(locale, { dateStyle: 'medium', timeStyle: 'short' })
   }
 
   function formatPaymentAmount(payment) {

@@ -31,6 +31,11 @@ class JordanMedicalDirectorySeeder extends Seeder
      */
     public function run(): void
     {
+        DB::transaction(fn () => $this->seedDirectory());
+    }
+
+    private function seedDirectory(): void
+    {
         $providers = [
             [
                 'name' => 'مركز الحسين للسرطان | King Hussein Cancer Center',
@@ -117,6 +122,8 @@ class JordanMedicalDirectorySeeder extends Seeder
             ],
         ];
 
+        MedicalCenter::where('email', 'like', '%@imaging.example.test')->update(['listed_in_directory' => false]);
+
         foreach ($providers as $providerData) {
             $services = $providerData['services'];
             unset($providerData['services']);
@@ -129,13 +136,14 @@ class JordanMedicalDirectorySeeder extends Seeder
                 ['name' => $providerData['name'], 'city' => $providerData['city']],
                 $providerData,
             );
+            $center->forceFill(['listed_in_directory' => true])->save();
 
             foreach ($services as $serviceKey) {
                 $service = $catalog[$serviceKey];
-                $device = MedicalDevice::query()->updateOrCreate(['name' => $service['device']['name']], $service['device']);
-                $procedure = MedicalProcedure::query()->updateOrCreate(['name' => $service['procedure']['name']], $service['procedure']);
+                $device = MedicalDevice::query()->firstOrCreate(['name' => $service['device']['name']], $service['device']);
+                $procedure = MedicalProcedure::query()->firstOrCreate(['name' => $service['procedure']['name']], $service['procedure']);
 
-                CenterDevice::query()->updateOrCreate(
+                CenterDevice::query()->firstOrCreate(
                     ['medical_center_id' => $center->id, 'medical_device_id' => $device->id],
                     ['status' => 'unavailable', 'notes' => 'Publicly listed service. Online appointment availability has not been provided to ScanJO.'],
                 );
@@ -152,19 +160,7 @@ class JordanMedicalDirectorySeeder extends Seeder
             }
         }
 
-        // Remove duplicate Arabic MRI aliases introduced during an earlier catalog edit.
-        $arabicMriProcedure = MedicalProcedure::query()->where('name', 'MRI Scan | تصوير بالرنين المغناطيسي')->first();
-        if ($arabicMriProcedure) {
-            DB::table('center_procedures')->where('medical_procedure_id', $arabicMriProcedure->id)->delete();
-            DB::table('procedure_devices')->where('medical_procedure_id', $arabicMriProcedure->id)->delete();
-            $arabicMriProcedure->delete();
-        }
-
-        $arabicMriDevice = MedicalDevice::query()->where('name', 'جهاز الرنين المغناطيسي MRI')->first();
-        if ($arabicMriDevice) {
-            DB::table('center_devices')->where('medical_device_id', $arabicMriDevice->id)->delete();
-            DB::table('procedure_devices')->where('medical_device_id', $arabicMriDevice->id)->delete();
-            $arabicMriDevice->delete();
-        }
+        // Sample slots attached to a real provider must not be offered as live bookings.
+        CenterDevice::where('notes', 'like', 'DEMO ONLY:%')->update(['status' => 'unavailable']);
     }
 }
